@@ -1,0 +1,1032 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "LumaPresence",
+        "description": "Name this instance and choose the lights the simulation may control.",
+        "data": {
+          "name": "Name",
+          "lights": "Simulation lights"
+        },
+        "data_description": {
+          "lights": "Lights and switches the simulation may control."
+        }
+      },
+      "facades": {
+        "title": "Facades",
+        "description": "Mark the simulation lights visible from the street (front) or from the back of the house (rear). The rest count as interior lights.",
+        "data": {
+          "front_lights": "Front lights",
+          "rear_lights": "Rear lights"
+        },
+        "data_description": {
+          "front_lights": "Visible from the street. A minimum of them is kept on while simulating.",
+          "rear_lights": "Visible from the back of the house. A minimum of them is kept on while simulating."
+        }
+      },
+      "learning": {
+        "title": "Learning",
+        "description": "Choose where LumaPresence learns how the house is really used. Every light in these floors and areas is learned, except disabled and hidden entities and configuration or diagnostic entities such as status LEDs. Simulation lights are always learned.",
+        "data": {
+          "learn_floors": "Indoor floors",
+          "learn_areas": "Indoor areas",
+          "learn_extra": "Extra entities",
+          "learn_exclude": "Excluded entities",
+          "learn_auto_exclude_indicators": "Automatically exclude indicator LEDs",
+          "learn_only_human": "Learn only from human actions"
+        },
+        "data_description": {
+          "learn_floors": "Lights in every area of these floors are learned.",
+          "learn_areas": "Indoor areas that do not belong to any of the floors above.",
+          "learn_extra": "For example relays exposed as switches, or lamps without an area.",
+          "learn_exclude": "These entities are never learned.",
+          "learn_auto_exclude_indicators": "Leave out a light whose device also has a main switch: smart plugs and relays often expose their status LED as a light. Setting switches (disabled, configuration or diagnostic) do not count, and lights with color or color temperature are never left out. Add a lamp that is wrongly left out to the extra entities.",
+          "learn_only_human": "Ignore light changes made by automations and scripts."
+        }
+      },
+      "learning_preview": {
+        "title": "Learning preview",
+        "description": "LumaPresence will learn from **{count}** entities. Showing {shown}:\n\n{entities}\n\n**Indicator LEDs left out automatically.** If one of them is a real lamp, add it to the extra entities:\n\n{indicators}"
+      },
+      "presence": {
+        "title": "People and alarm",
+        "description": "Learning pauses while the house is empty.",
+        "data": {
+          "persons": "People",
+          "alarm_entity": "Alarm panel",
+          "alarm_activate_states": "Alarm states that turn the simulation on",
+          "alarm_control": "Control the simulation with the alarm",
+          "margin_before_hours": "Learning margin before an absence",
+          "margin_after_hours": "Learning margin after returning"
+        },
+        "data_description": {
+          "persons": "When none of these people is home, the house counts as empty and learning stops.",
+          "alarm_entity": "Learning stops while this alarm is armed away.",
+          "alarm_activate_states": "Armed away and armed vacation by default. Other states, such as pending or triggered, never change the simulation.",
+          "alarm_control": "Arming the alarm in one of the states below turns the simulation on; disarming it turns it off and applies \"Lights when stopping\". Turning the simulation off by hand while armed is respected until the next arming. Your own arm/disarm automations doing the same keep working.",
+          "margin_before_hours": "Hours of activity discarded just before an absence is detected.",
+          "margin_after_hours": "Hours learning stays paused after coming back."
+        }
+      }
+    },
+    "error": {
+      "no_lights": "Select at least one light.",
+      "facade_not_subset": "Front and rear lights must also be simulation lights.",
+      "facade_overlap": "A light cannot be both a front and a rear light.",
+      "alarm_required": "Select the alarm panel to control the simulation with it.",
+      "activate_states_required": "Select at least one alarm state."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "LumaPresence",
+        "menu_options": {
+          "simulation_lights": "Simulation lights",
+          "facades": "Facades",
+          "learning": "Learning",
+          "learning_preview": "Learning preview",
+          "presence": "People and alarm",
+          "context": "Context",
+          "sequences": "Night sequences",
+          "dream": "Dream",
+          "covers": "Covers",
+          "ambience": "Ambience",
+          "deterrence": "Deterrence",
+          "ai": "AI",
+          "monitoring": "Monitoring",
+          "save": "Save"
+        },
+        "description": "{notice}"
+      },
+      "simulation_lights": {
+        "title": "Simulation lights",
+        "data": {
+          "lights": "Simulation lights"
+        },
+        "data_description": {
+          "lights": "Lights and switches the simulation may control."
+        }
+      },
+      "facades": {
+        "title": "Facades",
+        "description": "Mark the simulation lights visible from the street (front) or from the back of the house (rear). The rest count as interior lights.",
+        "data": {
+          "front_lights": "Front lights",
+          "rear_lights": "Rear lights"
+        },
+        "data_description": {
+          "front_lights": "Visible from the street. A minimum of them is kept on while simulating.",
+          "rear_lights": "Visible from the back of the house. A minimum of them is kept on while simulating."
+        }
+      },
+      "learning": {
+        "title": "Learning",
+        "description": "Choose where LumaPresence learns how the house is really used. Every light in these floors and areas is learned, except disabled and hidden entities and configuration or diagnostic entities such as status LEDs. Simulation lights are always learned.",
+        "data": {
+          "learn_floors": "Indoor floors",
+          "learn_areas": "Indoor areas",
+          "learn_extra": "Extra entities",
+          "learn_exclude": "Excluded entities",
+          "learn_auto_exclude_indicators": "Automatically exclude indicator LEDs",
+          "learn_only_human": "Learn only from human actions"
+        },
+        "data_description": {
+          "learn_floors": "Lights in every area of these floors are learned.",
+          "learn_areas": "Indoor areas that do not belong to any of the floors above.",
+          "learn_extra": "For example relays exposed as switches, or lamps without an area.",
+          "learn_exclude": "These entities are never learned.",
+          "learn_auto_exclude_indicators": "Leave out a light whose device also has a main switch: smart plugs and relays often expose their status LED as a light. Setting switches (disabled, configuration or diagnostic) do not count, and lights with color or color temperature are never left out. Add a lamp that is wrongly left out to the extra entities.",
+          "learn_only_human": "Ignore light changes made by automations and scripts."
+        }
+      },
+      "learning_preview": {
+        "title": "Learning preview",
+        "description": "LumaPresence will learn from **{count}** entities. Showing {shown}:\n\n{entities}\n\n**Indicator LEDs left out automatically.** If one of them is a real lamp, add it to the extra entities:\n\n{indicators}"
+      },
+      "presence": {
+        "title": "People and alarm",
+        "description": "Learning pauses while the house is empty.",
+        "data": {
+          "persons": "People",
+          "alarm_entity": "Alarm panel",
+          "alarm_activate_states": "Alarm states that turn the simulation on",
+          "alarm_control": "Control the simulation with the alarm",
+          "margin_before_hours": "Learning margin before an absence",
+          "margin_after_hours": "Learning margin after returning"
+        },
+        "data_description": {
+          "persons": "When none of these people is home, the house counts as empty and learning stops.",
+          "alarm_entity": "Learning stops while this alarm is armed away.",
+          "alarm_activate_states": "Armed away and armed vacation by default. Other states, such as pending or triggered, never change the simulation.",
+          "alarm_control": "Arming the alarm in one of the states below turns the simulation on; disarming it turns it off and applies \"Lights when stopping\". Turning the simulation off by hand while armed is respected until the next arming. Your own arm/disarm automations doing the same keep working.",
+          "margin_before_hours": "Hours of activity discarded just before an absence is detected.",
+          "margin_after_hours": "Hours learning stays paused after coming back."
+        }
+      },
+      "sequences": {
+        "title": "Night sequences",
+        "description": "Timing of each night route. Each wait is a random value between its minimum and its maximum.",
+        "data": {
+          "step_delay_min": "Minimum delay between steps",
+          "step_delay_max": "Maximum delay between steps",
+          "dwell_min": "Minimum time at the destination",
+          "dwell_max": "Maximum time at the destination"
+        },
+        "data_description": {
+          "step_delay_min": "Time between one light and the next while walking.",
+          "step_delay_max": "Time between one light and the next while walking.",
+          "dwell_min": "Time the destination light stays on before walking back.",
+          "dwell_max": "Time the destination light stays on before walking back."
+        }
+      },
+      "monitoring": {
+        "title": "Monitoring",
+        "description": "Raise a Repairs issue, and fire the `luma_presence_light_unavailable` event, when a simulation or route light stays unavailable.",
+        "data": {
+          "unavailable_alert_minutes": "Alert if a light is unavailable for (minutes)",
+          "report_notify": "Send the morning report to",
+          "verify_timeout": "Wait for a light to obey (seconds)"
+        },
+        "data_description": {
+          "unavailable_alert_minutes": "0 turns the alerts off.",
+          "report_notify": "A notify entity (notify.my_phone) or service (notify.mobile_app_my_phone). Leave it empty to only fire the luma_presence_night_report event.",
+          "verify_timeout": "After each command LumaPresence checks that the light reached the expected state, retries once, and otherwise uses another light of the same room. 0 turns the check off."
+        }
+      },
+      "dream": {
+        "title": "Dream",
+        "description": "Dream generates new nights from what LumaPresence has learned about your house. Each night it creates several candidates and keeps the most realistic one that is not too similar to the last nights.",
+        "data": {
+          "dream_candidates": "Candidates per night",
+          "dream_max_similarity": "Maximum similarity with recent nights"
+        },
+        "data_description": {
+          "dream_candidates": "Nights generated before choosing the most realistic one.",
+          "dream_max_similarity": "A candidate more similar than this to one of the last 7 nights (share of the same rooms at the same times) is discarded."
+        }
+      },
+      "context": {
+        "title": "Context",
+        "description": "Optional context for the simulation: start the evening when it gets dark, wake the house up before dawn, use workdays and holidays for the type of each night and morning, and add light when the weather is bad. With an illuminance sensor, a daylight guard also stops everything and switches the lights off as soon as it is day.",
+        "data": {
+          "darkness_sensor": "Illuminance sensor",
+          "darkness_threshold_lx": "Darkness threshold",
+          "darkness_earliest_min": "Earliest start (minutes from sunset)",
+          "darkness_latest_min": "Latest start (minutes from sunset)",
+          "morning_enabled": "Wake-up in Sun and Time modes",
+          "morning_learned_enabled": "Wake-up in Replay and Dream modes",
+          "morning_start": "Wake-up start",
+          "morning_nonworkday_mode": "Wake-up on non-workdays",
+          "morning_nonworkday_start": "Wake-up start on non-workdays",
+          "morning_latest_min": "Wake-up may last after sunrise (minutes)",
+          "workday_sensor": "Workday sensor",
+          "holiday_calendar": "Holiday calendar",
+          "weather_entity": "Weather",
+          "bad_weather_boost": "Bad weather boost"
+        },
+        "data_description": {
+          "darkness_sensor": "The evening starts when it has stayed below the threshold for 5 minutes, between the earliest and the latest start. Without readings, at sunset.",
+          "darkness_threshold_lx": "Below this illuminance it counts as dark.",
+          "darkness_earliest_min": "Negative values are before sunset.",
+          "darkness_latest_min": "If it is not dark by then, the evening starts anyway.",
+          "morning_enabled": "Sun and Time: lights on from the wake-up start until it is light.",
+          "morning_learned_enabled": "Replay and Dream: from the time the house usually wakes up (learned), never before the wake-up start, until it is light.",
+          "morning_start": "Earliest wake-up. If the simulation is switched on during the wake-up, it starts a few minutes later.",
+          "morning_nonworkday_mode": "Sun and Time only (Replay and Dream follow what they learned). Later: start at the non-workday wake-up time. Do not simulate: no wake-up on Saturdays, Sundays and holidays.",
+          "morning_nonworkday_start": "Used with Later. Must be later than the wake-up start. If it is already light by then, there is no wake-up that day.",
+          "morning_latest_min": "With an illuminance sensor, the wake-up ends when it has been light for 5 minutes; if it is still dark, up to this long after sunrise. Without a sensor it ends at sunrise.",
+          "workday_sensor": "A Workday integration sensor: decides which days are workdays (preferred over the holiday calendar).",
+          "holiday_calendar": "All-day events (or events covering midday) are holidays: the night before one is a weekend night. Do not use the Workday calendar here (its events are workdays): use the Workday sensor instead.",
+          "weather_entity": "Rain, snow, storms, hail or less than 8 °C count as bad weather.",
+          "bad_weather_boost": "Dream: the two busiest evening rooms start this much more often. Sun and Time: one more light on."
+        }
+      },
+      "covers": {
+        "title": "Covers",
+        "description": "Blinds, shutters and curtains open in the morning and close at dusk, only during a real absence (alarm armed away or vacation, or nobody home), never during a test. Awnings, garage doors, gates and doors are never used: awnings can be damaged by wind, and doors, garages and gates are a security risk. Covers are not blocked by the daylight guard.",
+        "data": {
+          "covers": "Covers",
+          "covers_mode": "Opening and closing times",
+          "covers_open_position": "Open to",
+          "covers_open_workday": "Open on workdays at",
+          "covers_open_nonworkday": "Open on non-workdays at",
+          "covers_close_delay_min": "Close up to this long after dark (minutes)"
+        },
+        "data_description": {
+          "covers": "Blinds, shutters, curtains, shades and windows. Awnings, garage doors, gates and doors are not offered.",
+          "covers_mode": "Schedule: the times below. Learned: the times your household opens and closes each cover (Replay plays its source night, otherwise they are sampled per day type); the schedule is used while a cover has fewer than 7 observed days.",
+          "covers_open_position": "Position used to open covers that support it (100 = fully open).",
+          "covers_open_workday": "Never before sunrise.",
+          "covers_open_nonworkday": "Saturdays, Sundays and holidays (Workday sensor or holiday calendar from the Context section). Never before sunrise.",
+          "covers_close_delay_min": "Covers close when the evening gets dark (the darkness decision of the Context section, or sunset), each one after a random delay up to this long."
+        }
+      },
+      "ambience": {
+        "title": "Ambience",
+        "description": "Optional sound: a media player plays while its room is occupied in tonight's simulation, only during a real absence, never after the quiet time and never while it is day. The previous volume and source are restored afterwards. The TV backlight (WLED or similar) needs nothing here: add it as a simulation light.",
+        "data": {
+          "ambience_players": "Media players",
+          "ambience_media": "What to play",
+          "ambience_volume": "Volume",
+          "ambience_quiet_after": "Quiet after"
+        },
+        "data_description": {
+          "ambience_players": "Each player must be in an area: it plays while a simulation light of that area is on.",
+          "ambience_media": "One line per player, `media_player.living_room = MEDIA_ID` (for example a radio stream). A line without a player is used for every player without a line of its own.",
+          "ambience_volume": "Volume while it plays (0–1).",
+          "ambience_quiet_after": "No sound from this time until noon."
+        }
+      },
+      "deterrence": {
+        "title": "Deterrence",
+        "description": "When a trigger outside detects someone at night during a real absence, the house reacts like people waking up: a light of that facade, then the lights toward the door, for a few minutes. Lights only: never sirens, locks or doors. Add triggers from the integration page (Add deterrence trigger).",
+        "data": {
+          "deterrence_enabled": "Deterrence",
+          "deterrence_cooldown_min": "Cooldown per trigger (minutes)",
+          "deterrence_max_per_night": "Reactions per night at most"
+        },
+        "data_description": {
+          "deterrence_enabled": "Off by default. Active while it is dark: from the evening darkness decision (or sunset) until it is day, whether or not the simulation window is running.",
+          "deterrence_cooldown_min": "A trigger does not react again until this long after its last reaction.",
+          "deterrence_max_per_night": "Further detections are ignored until the next night."
+        }
+      },
+      "ai": {
+        "title": "AI (optional)",
+        "description": "Optional generative AI through an AI task entity (for example a cloud or local model you have set up). It can add a scenario to some Dream evenings and write the morning report. What is sent, and nothing else: the night type, month and season, sunset rounded to 15 minutes, bad-weather and holiday flags, and for each room an opaque key (room_1, room_2...) with a generic type (bedroom, bathroom, kitchen, living, office, hall, other), its expected occupancy per hour, typical hours and typical visit length; for the report, last night's simulation with the same keys. Never sent: entity IDs, room or area names, people, learned events, dates of real days, location, alarm states or cameras. Room names are put back locally. Leave the entity empty to turn everything off.",
+        "data": {
+          "ai_task_entity": "AI task entity",
+          "ai_scenario_probability": "Dream evenings with a scenario",
+          "ai_report": "Write the morning report with AI",
+          "ai_max_calls_per_day": "AI calls per day at most"
+        },
+        "data_description": {
+          "ai_task_entity": "Empty: AI features off.",
+          "ai_scenario_probability": "Share of Dream evenings that get a scenario (guests for dinner, movie night...). The wake-up is never changed.",
+          "ai_report": "The notification text is written by the AI; the event keeps its data. If the AI fails, the usual text is sent.",
+          "ai_max_calls_per_day": "When the limit is reached, AI features are skipped until the next day."
+        }
+      }
+    },
+    "error": {
+      "no_lights": "Select at least one light.",
+      "facade_not_subset": "Front and rear lights must also be simulation lights.",
+      "facade_overlap": "A light cannot be both a front and a rear light.",
+      "alarm_required": "Select the alarm panel to control the simulation with it.",
+      "activate_states_required": "Select at least one alarm state.",
+      "darkness_range": "The latest start must not be before the earliest start.",
+      "calendar_is_workday": "This calendar comes from the Workday integration and its events are workdays, not holidays. Choose it as the Workday sensor instead.",
+      "nonworkday_start_not_later": "With Later, the non-workday wake-up must start later than the wake-up start.",
+      "cover_forbidden_class": "Awnings, garage doors, gates and doors cannot be simulated: awnings can be damaged by wind, and doors, garages and gates are a security risk.",
+      "ambience_media_required": "Say what each media player should play.",
+      "ambience_media_invalid": "Each line must be `media_player.name = media id` for one of the chosen players, or just a media id for all of them.",
+      "ambience_player_area": "Every media player must be in an area."
+    }
+  },
+  "config_subentries": {
+    "route": {
+      "entry_type": "Route",
+      "initiate_flow": {
+        "user": "Add route"
+      },
+      "step": {
+        "user": {
+          "title": "Route",
+          "description": "A path someone walks at night: from the origin (for example the bedroom), along the path lights in order, to the destination (for example the bathroom), and back. Route lights do not need to be simulation lights.",
+          "data": {
+            "name": "Name",
+            "origin": "Origin",
+            "path": "Path",
+            "destination": "Destination"
+          },
+          "data_description": {
+            "origin": "Light turned on first, for example the bedroom light.",
+            "path": "Lights in between, in walking order, for example the hallway.",
+            "destination": "Light where the walk ends, for example the bathroom light."
+          }
+        },
+        "reconfigure": {
+          "title": "Route",
+          "description": "A path someone walks at night: from the origin (for example the bedroom), along the path lights in order, to the destination (for example the bathroom), and back. Route lights do not need to be simulation lights.",
+          "data": {
+            "name": "Name",
+            "origin": "Origin",
+            "path": "Path",
+            "destination": "Destination"
+          },
+          "data_description": {
+            "origin": "Light turned on first, for example the bedroom light.",
+            "path": "Lights in between, in walking order, for example the hallway.",
+            "destination": "Light where the walk ends, for example the bathroom light."
+          }
+        }
+      },
+      "error": {
+        "same_origin_destination": "The origin and the destination must be different lights.",
+        "duplicate_light": "Each light can appear only once in a route."
+      }
+    },
+    "deterrence_trigger": {
+      "entry_type": "Deterrence trigger",
+      "initiate_flow": {
+        "user": "Add deterrence trigger"
+      },
+      "step": {
+        "user": {
+          "title": "Deterrence trigger",
+          "description": "A sensor outside (motion, occupancy or presence) or an event entity such as a doorbell. When it fires at night during a real absence, a light of its facade goes on, then the path lights in order.",
+          "data": {
+            "trigger_entity": "Trigger",
+            "facade": "Facade",
+            "path": "Path"
+          },
+          "data_description": {
+            "trigger_entity": "A binary sensor with device class motion, occupancy or presence, or an event entity.",
+            "facade": "One off simulation light of this facade goes on first.",
+            "path": "Lights toward the door, in order, for example the hallway."
+          }
+        },
+        "reconfigure": {
+          "title": "Deterrence trigger",
+          "description": "A sensor outside (motion, occupancy or presence) or an event entity such as a doorbell. When it fires at night during a real absence, a light of its facade goes on, then the path lights in order.",
+          "data": {
+            "trigger_entity": "Trigger",
+            "facade": "Facade",
+            "path": "Path"
+          },
+          "data_description": {
+            "trigger_entity": "A binary sensor with device class motion, occupancy or presence, or an event entity.",
+            "facade": "One off simulation light of this facade goes on first.",
+            "path": "Lights toward the door, in order, for example the hallway."
+          }
+        },
+        "event_types": {
+          "title": "Event types",
+          "description": "Which events of {entity} make the house react. Leave it empty to react to any event. With cameras (for example UniFi Protect smart detection) choose only people: generic motion also fires for cars and animals.",
+          "data": {
+            "event_types": "React only to"
+          },
+          "data_description": {
+            "event_types": "The event types this entity reports are offered; you can also type others. Empty: any event."
+          }
+        }
+      },
+      "error": {
+        "trigger_not_allowed": "Use a motion, occupancy or presence binary sensor, or an event entity.",
+        "duplicate_light": "Each light can appear only once in the path."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_sequence": {
+        "name": "Test sequence"
+      },
+      "dream_night": {
+        "name": "Dream a night"
+      },
+      "test_deterrence": {
+        "name": "Test deterrence"
+      }
+    },
+    "switch": {
+      "simulation": {
+        "name": "Simulation",
+        "state_attributes": {
+          "owned_lights": {
+            "name": "Owned lights"
+          },
+          "activated_by": {
+            "name": "Activated by",
+            "state": {
+              "alarm": "Alarm",
+              "manual": "Manual",
+              "service": "Service",
+              "restore": "Restored after a restart"
+            }
+          },
+          "activated_at": {
+            "name": "Activated at"
+          }
+        }
+      },
+      "late_arrival": {
+        "name": "Late arrival"
+      },
+      "delayed_start": {
+        "name": "Random start delay"
+      },
+      "delayed_end": {
+        "name": "Random end delay"
+      },
+      "learning_paused": {
+        "name": "Pause learning"
+      },
+      "sequences": {
+        "name": "Night sequences"
+      },
+      "replay_by_room": {
+        "name": "Map by room"
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Mode",
+        "state": {
+          "sun": "Sun",
+          "time": "Time",
+          "replay": "Replay",
+          "dream": "Dream"
+        }
+      },
+      "stop_behavior": {
+        "name": "Lights when stopping",
+        "state": {
+          "keep_on": "Keep them on",
+          "off_now": "Turn them off at once",
+          "off_gradual": "Turn them off gradually",
+          "keep_if_night": "Keep them on at night"
+        }
+      }
+    },
+    "number": {
+      "min_lights": {
+        "name": "Minimum lights on"
+      },
+      "max_lights": {
+        "name": "Maximum lights on"
+      },
+      "min_front_lights": {
+        "name": "Minimum front lights on"
+      },
+      "min_rear_lights": {
+        "name": "Minimum rear lights on"
+      },
+      "min_dwell": {
+        "name": "Minimum dwell time"
+      },
+      "max_dwell": {
+        "name": "Maximum dwell time"
+      },
+      "stop_interval": {
+        "name": "Maximum switch-off interval"
+      },
+      "sequence_min_interval": {
+        "name": "Minimum interval between sequences"
+      },
+      "sequence_max_interval": {
+        "name": "Maximum interval between sequences"
+      },
+      "replay_jitter": {
+        "name": "Replay time variation"
+      },
+      "replay_min_events": {
+        "name": "Minimum events for Replay"
+      },
+      "dream_min_days": {
+        "name": "Dream minimum nights"
+      },
+      "dream_min_score": {
+        "name": "Dream minimum realism"
+      },
+      "dream_half_life": {
+        "name": "Dream memory half-life"
+      }
+    },
+    "time": {
+      "start_time": {
+        "name": "Start time"
+      },
+      "end_time": {
+        "name": "End time"
+      },
+      "late_end_time": {
+        "name": "Late end time"
+      },
+      "sequence_start_time": {
+        "name": "Sequence start"
+      }
+    },
+    "binary_sensor": {
+      "simulating": {
+        "name": "Simulating"
+      },
+      "learning_active": {
+        "name": "Learning",
+        "state_attributes": {
+          "paused_reasons": {
+            "name": "Paused reasons",
+            "state": {
+              "simulation_enabled": "Simulation enabled",
+              "simulation_test": "Test with people at home",
+              "alarm_armed_away": "Alarm armed away",
+              "nobody_home": "Nobody at home",
+              "paused": "Paused manually",
+              "return_margin": "Return margin",
+              "alarm_armed_vacation": "Alarm armed vacation"
+            }
+          }
+        }
+      },
+      "sequence_running": {
+        "name": "Sequence running"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "idle": "Idle",
+          "waiting": "Waiting",
+          "simulating": "Simulating",
+          "stopping": "Stopping"
+        }
+      },
+      "next_event": {
+        "name": "Next event",
+        "state_attributes": {
+          "start_reason": {
+            "name": "Evening start",
+            "state": {
+              "darkness": "Darkness",
+              "sunset": "Sunset",
+              "clamped_earliest": "Earliest start (already dark)",
+              "clamped_latest": "Latest start",
+              "sensor_unavailable": "Sunset (sensor unavailable)",
+              "morning": "Wake-up",
+              "time": "Start time",
+              "pending": "Pending"
+            }
+          }
+        }
+      },
+      "last_action": {
+        "name": "Last action"
+      },
+      "learning_days": {
+        "name": "Valid learning days"
+      },
+      "simulation_lights": {
+        "name": "Simulation lights"
+      },
+      "learning_lights": {
+        "name": "Learning lights"
+      },
+      "next_sequence": {
+        "name": "Next sequence"
+      },
+      "replay_source": {
+        "name": "Replay source",
+        "state_attributes": {
+          "reason": {
+            "name": "Reason",
+            "state": {
+              "same_weekday": "Same weekday",
+              "same_day_type": "Same type of day",
+              "most_recent": "Most recent night",
+              "fallback_no_data": "Sun mode: no learned nights",
+              "fallback_not_enough_events": "Sun mode: not enough events",
+              "fallback_not_enough_exposure": "Sun mode: not enough observed time"
+            }
+          },
+          "events": {
+            "name": "Events"
+          },
+          "eligible_nights": {
+            "name": "Eligible nights"
+          },
+          "by_room": {
+            "name": "By room"
+          }
+        }
+      },
+      "realism": {
+        "name": "Realism",
+        "state_attributes": {
+          "source": {
+            "name": "Source",
+            "state": {
+              "dream": "Dream",
+              "replay": "Replay",
+              "fallback": "Sun mode"
+            }
+          },
+          "reason": {
+            "name": "Reason",
+            "state": {
+              "best_candidate": "Best realistic and new night",
+              "low_score": "Best night, below the minimum realism",
+              "not_enough_nights": "Not enough learned nights",
+              "no_window": "No window tonight"
+            }
+          },
+          "day_type": {
+            "name": "Day type",
+            "state": {
+              "weekday": "Weekday night",
+              "weekend": "Weekend night"
+            }
+          }
+        }
+      },
+      "tonight_plan": {
+        "name": "Tonight's plan"
+      },
+      "model": {
+        "name": "Dream model"
+      },
+      "context": {
+        "name": "Context",
+        "state": {
+          "normal": "Normal",
+          "modified": "Modified"
+        },
+        "state_attributes": {
+          "night_type": {
+            "name": "Night type",
+            "state": {
+              "weekday": "Weekday night",
+              "weekend": "Weekend night"
+            }
+          },
+          "night_type_source": {
+            "name": "Night type source",
+            "state": {
+              "calendar": "Holiday calendar",
+              "weekday_rule": "Day of the week",
+              "calendar_unavailable": "Calendar unavailable (day of the week)",
+              "workday": "Workday",
+              "workday_unavailable": "Workday unavailable (day of the week)"
+            }
+          },
+          "evening_start_reason": {
+            "name": "Evening start",
+            "state": {
+              "darkness": "Darkness",
+              "sunset": "Sunset",
+              "clamped_earliest": "Earliest start (already dark)",
+              "clamped_latest": "Latest start",
+              "sensor_unavailable": "Sunset (sensor unavailable)",
+              "morning": "Wake-up",
+              "time": "Start time",
+              "pending": "Pending"
+            }
+          }
+        }
+      },
+      "last_deterrence": {
+        "name": "Last deterrence",
+        "state_attributes": {
+          "trigger": {
+            "name": "Trigger"
+          },
+          "facade": {
+            "name": "Facade"
+          },
+          "lights": {
+            "name": "Lights"
+          },
+          "reactions_tonight": {
+            "name": "Reactions tonight"
+          },
+          "active": {
+            "name": "Active"
+          }
+        }
+      }
+    }
+  },
+  "selector": {
+    "stop_behavior": {
+      "options": {
+        "keep_on": "Keep them on",
+        "off_now": "Turn them off at once",
+        "off_gradual": "Turn them off gradually",
+        "keep_if_night": "Keep them on at night"
+      }
+    },
+    "light_role": {
+      "options": {
+        "simulation": "simulation light",
+        "route": "route",
+        "replay": "replay",
+        "dream": "dream"
+      }
+    },
+    "alarm_state": {
+      "options": {
+        "armed_away": "Armed away",
+        "armed_vacation": "Armed vacation",
+        "armed_home": "Armed home",
+        "armed_night": "Armed night",
+        "armed_custom_bypass": "Armed custom bypass"
+      }
+    },
+    "day_type": {
+      "options": {
+        "weekday": "Weekday night",
+        "weekend": "Weekend night"
+      }
+    },
+    "morning_nonworkday_mode": {
+      "options": {
+        "later": "Later",
+        "skip": "Do not simulate"
+      }
+    },
+    "covers_mode": {
+      "options": {
+        "schedule": "Schedule",
+        "learned": "Learned"
+      }
+    },
+    "facade": {
+      "options": {
+        "front": "Front",
+        "rear": "Rear"
+      }
+    }
+  },
+  "services": {
+    "start": {
+      "name": "Start simulation",
+      "description": "Turns the simulation master switch on.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Instance",
+          "description": "LumaPresence instance. All instances if empty."
+        }
+      }
+    },
+    "stop": {
+      "name": "Stop simulation",
+      "description": "Turns the simulation master switch off.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Instance",
+          "description": "LumaPresence instance. All instances if empty."
+        },
+        "lights_behavior": {
+          "name": "Lights",
+          "description": "Overrides the configured behaviour for the lights the simulation turned on."
+        }
+      }
+    },
+    "forget_period": {
+      "name": "Forget period",
+      "description": "Deletes the learned data between two dates (inclusive).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Instance",
+          "description": "LumaPresence instance. All instances if empty."
+        },
+        "start_date": {
+          "name": "Start date",
+          "description": "First day to forget."
+        },
+        "end_date": {
+          "name": "End date",
+          "description": "Last day to forget."
+        }
+      }
+    },
+    "run_sequence": {
+      "name": "Run sequence",
+      "description": "Runs one night route now, even if the simulation is off or outside the sequence window.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Instance",
+          "description": "LumaPresence instance. All instances if empty."
+        },
+        "route": {
+          "name": "Route",
+          "description": "Name of the route to run. A random route if empty."
+        }
+      }
+    },
+    "dream_preview": {
+      "name": "Dream preview",
+      "description": "Generates tonight's Dream plan without executing it and returns it.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Instance",
+          "description": "LumaPresence instance. The first one if empty."
+        }
+      }
+    },
+    "get_heatmap": {
+      "name": "Get heatmap",
+      "description": "Returns, for a day type, the real average occupancy per room and hour and the average of 7 dreamed nights, for dashboards.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Instance",
+          "description": "LumaPresence instance. The first one if empty."
+        },
+        "day_type": {
+          "name": "Day type",
+          "description": "Weekday nights start Sunday to Thursday; weekend nights start Friday and Saturday."
+        }
+      }
+    }
+  },
+  "issues": {
+    "missing_entity": {
+      "title": "LumaPresence: {entity_id} no longer exists",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "{entity_id} no longer exists",
+            "description": "{title} uses `{entity_id}`, which no longer exists (for example a replaced device):\n\n{usages}\n\nReplace it with another entity everywhere, or remove it everywhere. Tip: if the new device should simply take its place, you can instead give its entity the old entity ID in Home Assistant, and LumaPresence will pick it up automatically.",
+            "menu_options": {
+              "replace": "Replace it with another entity",
+              "remove": "Remove it everywhere"
+            }
+          },
+          "replace": {
+            "title": "Replace {entity_id}",
+            "description": "The new entity takes the place of `{entity_id}` in:\n\n{usages}\n\nThe learned events of `{entity_id}` are kept under the new entity, so Replay and Dream keep their history.",
+            "data": {
+              "replacement": "Replacement"
+            },
+            "data_description": {
+              "replacement": "An entity of the same kind (a light or switch for lights, a motion, occupancy or presence sensor or an event entity for deterrence triggers)."
+            }
+          },
+          "remove": {
+            "title": "Remove {entity_id}",
+            "description": "`{entity_id}` will be removed from:\n\n{usages}\n\n**This also deletes or turns off:**\n\n{consequences}\n\nIts learned events are kept. This cannot be undone from here."
+          }
+        },
+        "error": {
+          "replacement_not_allowed": "Choose a different entity of the same kind.",
+          "replacement_missing": "This entity does not exist either.",
+          "replacement_conflict": "The replacement is already used in a way that conflicts (for example on the other facade, or in the same route). Choose another entity, or fix it in the options or the route.",
+          "remove_last_light": "This is the only simulation light: replace it instead."
+        },
+        "abort": {
+          "not_used": "LumaPresence no longer uses this entity. Nothing to fix.",
+          "entity_back": "The entity exists again. Nothing to fix."
+        }
+      }
+    },
+    "light_unavailable": {
+      "title": "LumaPresence: \"{entity}\" is unavailable",
+      "description": "{entity} (`{entity_id}`) has been unavailable since {since}. LumaPresence uses it as: {roles}. While it is unavailable, the simulation cannot switch it. Check the device; this issue disappears as soon as the light is back."
+    },
+    "light_unresponsive": {
+      "title": "LumaPresence: \"{entity}\" does not obey",
+      "description": "{entity} (`{entity_id}`) reports that it is available but did not reach the requested state {failures} times tonight, even after a retry. Check the device or its integration. This issue disappears after a night without failures."
+    }
+  },
+  "exceptions": {
+    "no_entry": {
+      "message": "No loaded LumaPresence instance matches the request."
+    },
+    "unknown_route": {
+      "message": "There is no route named {route}."
+    },
+    "sequence_running": {
+      "message": "A night route is already running."
+    },
+    "no_routes": {
+      "message": "No route can run: add a route, or check that the origin and destination lights of the routes are available."
+    },
+    "dream_not_ready": {
+      "message": "Dream cannot plan tonight yet ({reason}). It needs enough learned nights of tonight's day type."
+    },
+    "night_report": {
+      "message": "Last night ({mode}): {lights} lights switched {switches} times. Rooms: {rooms}. Realism: {score}. Lights that did not obey: {failures}. Covers moved: {covers}. Audio sessions: {ambience}. Deterrence reactions: {deterrence}."
+    },
+    "daylight": {
+      "message": "It is day: LumaPresence does not switch lights on while it is light."
+    },
+    "no_deterrence_triggers": {
+      "message": "There are no deterrence triggers. Add one from the integration page."
+    },
+    "deterrence_running": {
+      "message": "A deterrence reaction is already running."
+    },
+    "removed_from_facades": {
+      "message": "Removed from facades (no longer simulation lights): {entities}."
+    },
+    "save_failed": {
+      "message": "Not saved yet. Fix **{section}**: {error}"
+    },
+    "missing_entity_label": {
+      "message": "{entity_id} (missing)"
+    },
+    "usage_lights": {
+      "message": "Simulation light"
+    },
+    "usage_front_lights": {
+      "message": "Front facade light"
+    },
+    "usage_rear_lights": {
+      "message": "Rear facade light"
+    },
+    "usage_learn_extra": {
+      "message": "Extra learned entity"
+    },
+    "usage_learn_exclude": {
+      "message": "Excluded from learning"
+    },
+    "usage_persons": {
+      "message": "Person (presence)"
+    },
+    "usage_alarm_entity": {
+      "message": "Alarm panel"
+    },
+    "usage_covers": {
+      "message": "Cover"
+    },
+    "usage_ambience_players": {
+      "message": "Ambience media player"
+    },
+    "usage_darkness_sensor": {
+      "message": "Illuminance sensor (context)"
+    },
+    "usage_workday_sensor": {
+      "message": "Workday sensor (context)"
+    },
+    "usage_holiday_calendar": {
+      "message": "Holiday calendar (context)"
+    },
+    "usage_weather_entity": {
+      "message": "Weather (context)"
+    },
+    "usage_ai_task_entity": {
+      "message": "AI task entity"
+    },
+    "usage_route_origin": {
+      "message": "Origin of the route “{name}”"
+    },
+    "usage_route_path": {
+      "message": "Path of the route “{name}”"
+    },
+    "usage_route_destination": {
+      "message": "Destination of the route “{name}”"
+    },
+    "usage_trigger": {
+      "message": "Deterrence trigger “{name}”"
+    },
+    "usage_trigger_path": {
+      "message": "Path of the deterrence trigger “{name}”"
+    },
+    "usage_learned": {
+      "message": "Learned data: {count} events"
+    },
+    "removes_route": {
+      "message": "The night route “{name}” (it is its origin or destination) is deleted."
+    },
+    "removes_trigger": {
+      "message": "The deterrence trigger “{name}” (it fires it) is deleted."
+    },
+    "removes_alarm_control": {
+      "message": "Alarm control is turned off (it is the alarm panel)."
+    },
+    "removes_nothing_else": {
+      "message": "Nothing else: no route or deterrence trigger is deleted."
+    }
+  }
+}

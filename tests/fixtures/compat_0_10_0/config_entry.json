@@ -1,0 +1,99 @@
+{
+ "data": {},
+ "domain": "luma_presence",
+ "entry_id": "01M8W927EFN0Z30HC3VFPFXPMC",
+ "minor_version": 1,
+ "options": {
+  "ai_max_calls_per_day": 4.0,
+  "ai_report": false,
+  "ai_scenario_probability": 25.0,
+  "alarm_activate_states": [],
+  "alarm_control": false,
+  "ambience_media": "",
+  "ambience_players": [],
+  "ambience_quiet_after": "23:30:00",
+  "ambience_volume": 0.15,
+  "bad_weather_boost": 20.0,
+  "covers": [],
+  "covers_close_delay_min": 20.0,
+  "covers_mode": "schedule",
+  "covers_open_nonworkday": "09:30:00",
+  "covers_open_position": 100.0,
+  "covers_open_workday": "08:00:00",
+  "darkness_earliest_min": -60.0,
+  "darkness_latest_min": 30.0,
+  "darkness_sensor": null,
+  "darkness_threshold_lx": 50.0,
+  "deterrence_cooldown_min": 10.0,
+  "deterrence_enabled": false,
+  "deterrence_max_per_night": 6.0,
+  "dream_candidates": 20,
+  "dream_max_similarity": 0.7,
+  "dwell_max": 5.0,
+  "dwell_min": 2.0,
+  "front_lights": [],
+  "holiday_calendar": null,
+  "learn_areas": [],
+  "learn_auto_exclude_indicators": true,
+  "learn_exclude": [],
+  "learn_extra": [],
+  "learn_floors": [],
+  "learn_only_human": true,
+  "lights": [
+   "light.salon",
+   "light.hall",
+   "switch.oficina",
+   "light.bedroom"
+  ],
+  "margin_after_hours": 2.0,
+  "margin_before_hours": 2.0,
+  "morning_enabled": false,
+  "morning_latest_min": 30.0,
+  "morning_learned_enabled": true,
+  "morning_nonworkday_mode": "later",
+  "morning_nonworkday_start": "08:30:00",
+  "morning_start": "06:30:00",
+  "persons": [],
+  "rear_lights": [],
+  "report_notify": "",
+  "step_delay_max": 30.0,
+  "step_delay_min": 10.0,
+  "unavailable_alert_minutes": 60.0,
+  "verify_timeout": 10.0,
+  "weather_entity": null,
+  "workday_sensor": null
+ },
+ "subentries": [
+  {
+   "data": {
+    "destination": "light.bedroom",
+    "origin": "switch.oficina",
+    "path": [
+     "light.hall"
+    ]
+   },
+   "subentry_id": "01M8W927PD50AQMCPAFC7P5G8A",
+   "subentry_type": "route",
+   "title": "Night route",
+   "unique_id": null
+  },
+  {
+   "data": {
+    "event_types": [],
+    "facade": "rear",
+    "path": [
+     "light.hall",
+     "light.salon"
+    ],
+    "trigger_entity": "binary_sensor.patio_motion"
+   },
+   "subentry_id": "01M8W927Q2SEX0V41602B2QWCX",
+   "subentry_type": "deterrence_trigger",
+   "title": "Patio",
+   "unique_id": null
+  }
+ ],
+ "title": "Home",
+ "unique_id": null,
+ "version": 3
+}

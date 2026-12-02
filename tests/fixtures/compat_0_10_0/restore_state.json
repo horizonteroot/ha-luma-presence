@@ -1,0 +1,739 @@
+[
+ {
+  "extra_data": null,
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home Test sequence",
+    "icon": "mdi:play-circle-outline"
+   },
+   "context": {
+    "id": "01M6R87WW0TN6PGVDB6ZBYY99H",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "button.luma_presence_test_sequence",
+   "last_changed": "2026-11-06T11:00:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-06T11:00:00+00:00",
+   "state": "unknown"
+  }
+ },
+ {
+  "extra_data": null,
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home Dream a night",
+    "icon": "mdi:creation"
+   },
+   "context": {
+    "id": "01M6R87WW0Y85FMXE5WY6SSVE7",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "button.luma_presence_dream_night",
+   "last_changed": "2026-11-06T11:00:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-06T11:00:00+00:00",
+   "state": "unknown"
+  }
+ },
+ {
+  "extra_data": null,
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home Test deterrence",
+    "icon": "mdi:shield-home-outline"
+   },
+   "context": {
+    "id": "01M6R87WW0HHRGR7DCE4C275VJ",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "button.luma_presence_test_deterrence",
+   "last_changed": "2026-11-06T11:00:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-06T11:00:00+00:00",
+   "state": "unknown"
+  }
+ },
+ {
+  "extra_data": {
+   "native_max_value": 20,
+   "native_min_value": 0,
+   "native_step": 1,
+   "native_unit_of_measurement": null,
+   "native_value": 2
+  },
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home Minimum lights on",
+    "max": 20,
+    "min": 0,
+    "mode": "box",
+    "step": 1
+   },
+   "context": {
+    "id": "01M6R87WW0W752CWGNDHKX93G2",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "number.luma_presence_min_lights",
+   "last_changed": "2026-11-06T11:00:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-06T11:00:00+00:00",
+   "state": "2"
+  }
+ },
+ {
+  "extra_data": {
+   "native_max_value": 20,
+   "native_min_value": 0,
+   "native_step": 1,
+   "native_unit_of_measurement": null,
+   "native_value": 4
+  },
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home Maximum lights on",
+    "max": 20,
+    "min": 0,
+    "mode": "box",
+    "step": 1
+   },
+   "context": {
+    "id": "01M8W927ZMXVF75KDHZ5T463YD",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "number.luma_presence_max_lights",
+   "last_changed": "2026-11-30T04:30:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-30T04:30:00+00:00",
+   "state": "4"
+  }
+ },
+ {
+  "extra_data": {
+   "native_max_value": 10,
+   "native_min_value": 0,
+   "native_step": 1,
+   "native_unit_of_measurement": null,
+   "native_value": 2
+  },
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home Minimum front lights on",
+    "max": 10,
+    "min": 0,
+    "mode": "box",
+    "step": 1
+   },
+   "context": {
+    "id": "01M6R87WW0JM5GBKED9R43Z9YH",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "number.luma_presence_min_front_lights",
+   "last_changed": "2026-11-06T11:00:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-06T11:00:00+00:00",
+   "state": "2"
+  }
+ },
+ {
+  "extra_data": {
+   "native_max_value": 10,
+   "native_min_value": 0,
+   "native_step": 1,
+   "native_unit_of_measurement": null,
+   "native_value": 0
+  },
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home Minimum rear lights on",
+    "max": 10,
+    "min": 0,
+    "mode": "box",
+    "step": 1
+   },
+   "context": {
+    "id": "01M6R87WW0NGRXJ9JQHNSD9BR8",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "number.luma_presence_min_rear_lights",
+   "last_changed": "2026-11-06T11:00:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-06T11:00:00+00:00",
+   "state": "0"
+  }
+ },
+ {
+  "extra_data": {
+   "native_max_value": 120,
+   "native_min_value": 1,
+   "native_step": 1,
+   "native_unit_of_measurement": "min",
+   "native_value": 5.0
+  },
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home Minimum dwell time",
+    "max": 120,
+    "min": 1,
+    "mode": "box",
+    "step": 1,
+    "unit_of_measurement": "min"
+   },
+   "context": {
+    "id": "01M6R87WW077QQKP999DZ70D6D",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "number.luma_presence_min_dwell",
+   "last_changed": "2026-11-06T11:00:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-06T11:00:00+00:00",
+   "state": "5.0"
+  }
+ },
+ {
+  "extra_data": {
+   "native_max_value": 120,
+   "native_min_value": 1,
+   "native_step": 1,
+   "native_unit_of_measurement": "min",
+   "native_value": 15.0
+  },
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home Maximum dwell time",
+    "max": 120,
+    "min": 1,
+    "mode": "box",
+    "step": 1,
+    "unit_of_measurement": "min"
+   },
+   "context": {
+    "id": "01M6R87WW0FYGRWJ9DQAAZQJYS",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "number.luma_presence_max_dwell",
+   "last_changed": "2026-11-06T11:00:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-06T11:00:00+00:00",
+   "state": "15.0"
+  }
+ },
+ {
+  "extra_data": {
+   "native_max_value": 600,
+   "native_min_value": 0,
+   "native_step": 5,
+   "native_unit_of_measurement": "s",
+   "native_value": 90.0
+  },
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home Maximum switch-off interval",
+    "max": 600,
+    "min": 0,
+    "mode": "box",
+    "step": 5,
+    "unit_of_measurement": "s"
+   },
+   "context": {
+    "id": "01M6R87WW0RZEFGSF3M3N4S0CR",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "number.luma_presence_stop_interval",
+   "last_changed": "2026-11-06T11:00:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-06T11:00:00+00:00",
+   "state": "90.0"
+  }
+ },
+ {
+  "extra_data": {
+   "native_max_value": 360,
+   "native_min_value": 5,
+   "native_step": 5,
+   "native_unit_of_measurement": "min",
+   "native_value": 45
+  },
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home Minimum interval between sequences",
+    "max": 360,
+    "min": 5,
+    "mode": "box",
+    "step": 5,
+    "unit_of_measurement": "min"
+   },
+   "context": {
+    "id": "01M6R87WW0V807VS4XNAVA6H5B",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "number.luma_presence_sequence_min_interval",
+   "last_changed": "2026-11-06T11:00:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-06T11:00:00+00:00",
+   "state": "45"
+  }
+ },
+ {
+  "extra_data": {
+   "native_max_value": 360,
+   "native_min_value": 5,
+   "native_step": 5,
+   "native_unit_of_measurement": "min",
+   "native_value": 90
+  },
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home Maximum interval between sequences",
+    "max": 360,
+    "min": 5,
+    "mode": "box",
+    "step": 5,
+    "unit_of_measurement": "min"
+   },
+   "context": {
+    "id": "01M6R87WW0613BW75CVRA9AY1P",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "number.luma_presence_sequence_max_interval",
+   "last_changed": "2026-11-06T11:00:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-06T11:00:00+00:00",
+   "state": "90"
+  }
+ },
+ {
+  "extra_data": {
+   "native_max_value": 30,
+   "native_min_value": 0,
+   "native_step": 1,
+   "native_unit_of_measurement": "min",
+   "native_value": 10
+  },
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home Replay time variation",
+    "max": 30,
+    "min": 0,
+    "mode": "box",
+    "step": 1,
+    "unit_of_measurement": "min"
+   },
+   "context": {
+    "id": "01M6R87WW08Z3NEKPWNBQ8XEZH",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "number.luma_presence_replay_jitter",
+   "last_changed": "2026-11-06T11:00:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-06T11:00:00+00:00",
+   "state": "10"
+  }
+ },
+ {
+  "extra_data": {
+   "native_max_value": 50,
+   "native_min_value": 0,
+   "native_step": 1,
+   "native_unit_of_measurement": null,
+   "native_value": 4
+  },
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home Minimum events for Replay",
+    "max": 50,
+    "min": 0,
+    "mode": "box",
+    "step": 1
+   },
+   "context": {
+    "id": "01M6R87WW0W1VTWX3ERMJD2EW3",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "number.luma_presence_replay_min_events",
+   "last_changed": "2026-11-06T11:00:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-06T11:00:00+00:00",
+   "state": "4"
+  }
+ },
+ {
+  "extra_data": {
+   "native_max_value": 60,
+   "native_min_value": 7,
+   "native_step": 1,
+   "native_unit_of_measurement": null,
+   "native_value": 7
+  },
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home Dream minimum nights",
+    "max": 60,
+    "min": 7,
+    "mode": "box",
+    "step": 1
+   },
+   "context": {
+    "id": "01M8W927ZKYDQPSANYFHD20G5K",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "number.luma_presence_dream_min_days",
+   "last_changed": "2026-11-30T04:30:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-30T04:30:00+00:00",
+   "state": "7"
+  }
+ },
+ {
+  "extra_data": {
+   "native_max_value": 100,
+   "native_min_value": 0,
+   "native_step": 1,
+   "native_unit_of_measurement": "%",
+   "native_value": 60
+  },
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home Dream minimum realism",
+    "max": 100,
+    "min": 0,
+    "mode": "box",
+    "step": 1,
+    "unit_of_measurement": "%"
+   },
+   "context": {
+    "id": "01M6R87WW08TQB3BBVYQNPNW4T",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "number.luma_presence_dream_min_score",
+   "last_changed": "2026-11-06T11:00:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-06T11:00:00+00:00",
+   "state": "60"
+  }
+ },
+ {
+  "extra_data": {
+   "native_max_value": 120,
+   "native_min_value": 1,
+   "native_step": 1,
+   "native_unit_of_measurement": "d",
+   "native_value": 21
+  },
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home Dream memory half-life",
+    "max": 120,
+    "min": 1,
+    "mode": "box",
+    "step": 1,
+    "unit_of_measurement": "d"
+   },
+   "context": {
+    "id": "01M6R87WW0HCSBM8451DN3CXV9",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "number.luma_presence_dream_half_life",
+   "last_changed": "2026-11-06T11:00:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-06T11:00:00+00:00",
+   "state": "21"
+  }
+ },
+ {
+  "extra_data": null,
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home Mode",
+    "options": [
+     "sun",
+     "time",
+     "replay",
+     "dream"
+    ]
+   },
+   "context": {
+    "id": "01M6R87WW05SF3MW0C6XEE9JZB",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "select.luma_presence_mode",
+   "last_changed": "2026-11-06T11:00:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-06T11:00:00+00:00",
+   "state": "sun"
+  }
+ },
+ {
+  "extra_data": null,
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home Lights when stopping",
+    "options": [
+     "keep_on",
+     "off_now",
+     "off_gradual",
+     "keep_if_night"
+    ]
+   },
+   "context": {
+    "id": "01M6R87WW0NCHX45V093YPQCE7",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "select.luma_presence_stop_behavior",
+   "last_changed": "2026-11-06T11:00:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-06T11:00:00+00:00",
+   "state": "keep_if_night"
+  }
+ },
+ {
+  "extra_data": null,
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "activated_at": null,
+    "activated_by": null,
+    "friendly_name": "Home Simulation",
+    "icon": "mdi:home-lightbulb-outline",
+    "owned_lights": []
+   },
+   "context": {
+    "id": "01M6R87WW0YZKHMJQJSWQR54N5",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "switch.luma_presence_simulation",
+   "last_changed": "2026-11-06T11:00:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-06T11:00:00+00:00",
+   "state": "off"
+  }
+ },
+ {
+  "extra_data": null,
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home Late arrival"
+   },
+   "context": {
+    "id": "01M6R87WW06FAEP67J6GKFMRYV",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "switch.luma_presence_late_arrival",
+   "last_changed": "2026-11-06T11:00:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-06T11:00:00+00:00",
+   "state": "off"
+  }
+ },
+ {
+  "extra_data": null,
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home Random start delay"
+   },
+   "context": {
+    "id": "01M6R87WW03FP2V2A1WW6XWH6A",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "switch.luma_presence_delayed_start",
+   "last_changed": "2026-11-06T11:00:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-06T11:00:00+00:00",
+   "state": "on"
+  }
+ },
+ {
+  "extra_data": null,
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home Random end delay"
+   },
+   "context": {
+    "id": "01M6R87WW0M069HFCP2RB5J633",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "switch.luma_presence_delayed_end",
+   "last_changed": "2026-11-06T11:00:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-06T11:00:00+00:00",
+   "state": "on"
+  }
+ },
+ {
+  "extra_data": null,
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home Pause learning"
+   },
+   "context": {
+    "id": "01M6R87WW0PEE4QRYVGG7MF5TG",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "switch.luma_presence_learning_paused",
+   "last_changed": "2026-11-06T11:00:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-06T11:00:00+00:00",
+   "state": "off"
+  }
+ },
+ {
+  "extra_data": null,
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home Night sequences"
+   },
+   "context": {
+    "id": "01M6R87WW0QF63PS8MRMQ00KJ6",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "switch.luma_presence_sequences",
+   "last_changed": "2026-11-06T11:00:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-06T11:00:00+00:00",
+   "state": "off"
+  }
+ },
+ {
+  "extra_data": null,
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home Map by room"
+   },
+   "context": {
+    "id": "01M6R87WW0BAF0862170RCWXN9",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "switch.luma_presence_replay_by_room",
+   "last_changed": "2026-11-06T11:00:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-06T11:00:00+00:00",
+   "state": "on"
+  }
+ },
+ {
+  "extra_data": null,
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home Start time"
+   },
+   "context": {
+    "id": "01M6R87WW024AXS675V0X4VG0Q",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "time.luma_presence_start_time",
+   "last_changed": "2026-11-06T11:00:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-06T11:00:00+00:00",
+   "state": "18:30:00"
+  }
+ },
+ {
+  "extra_data": null,
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home End time"
+   },
+   "context": {
+    "id": "01M6R87WW0ZKRZSXZ464S5WT99",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "time.luma_presence_end_time",
+   "last_changed": "2026-11-06T11:00:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-06T11:00:00+00:00",
+   "state": "00:30:00"
+  }
+ },
+ {
+  "extra_data": null,
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home Late end time"
+   },
+   "context": {
+    "id": "01M6R87WW06YA4KZGPTM6S7AG1",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "time.luma_presence_late_end_time",
+   "last_changed": "2026-11-06T11:00:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-06T11:00:00+00:00",
+   "state": "04:00:00"
+  }
+ },
+ {
+  "extra_data": null,
+  "last_seen": "2026-11-30T16:00:00+00:00",
+  "state": {
+   "attributes": {
+    "friendly_name": "Home Sequence start"
+   },
+   "context": {
+    "id": "01M6R87WW046A1PQPHK0VN89HF",
+    "parent_id": null,
+    "user_id": null
+   },
+   "entity_id": "time.luma_presence_sequence_start_time",
+   "last_changed": "2026-11-06T11:00:00+00:00",
+   "last_reported": "2026-11-30T16:00:00+00:00",
+   "last_updated": "2026-11-06T11:00:00+00:00",
+   "state": "00:45:00"
+  }
+ }
+]

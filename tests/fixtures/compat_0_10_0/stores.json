@@ -1,0 +1,1704 @@
+{
+ "saved_at": "2026-11-30T16:00:00+00:00",
+ "stores": {
+  "dream": {
+   "data": {
+    "history": [
+     {
+      "night": "2026-11-30",
+      "slots": [
+       [
+        "light:light.hall",
+        8
+       ],
+       [
+        "light:light.hall",
+        9
+       ],
+       [
+        "light:light.hall",
+        10
+       ],
+       [
+        "light:light.hall",
+        11
+       ],
+       [
+        "light:light.hall",
+        12
+       ],
+       [
+        "light:light.hall",
+        13
+       ],
+       [
+        "light:light.hall",
+        14
+       ],
+       [
+        "light:light.hall",
+        15
+       ],
+       [
+        "light:light.hall",
+        16
+       ],
+       [
+        "light:light.hall",
+        17
+       ],
+       [
+        "light:light.hall",
+        18
+       ],
+       [
+        "light:light.hall",
+        19
+       ],
+       [
+        "light:light.hall",
+        20
+       ],
+       [
+        "light:light.hall",
+        21
+       ],
+       [
+        "light:light.hall",
+        22
+       ],
+       [
+        "light:light.hall",
+        23
+       ],
+       [
+        "light:light.hall",
+        24
+       ],
+       [
+        "light:light.hall",
+        25
+       ],
+       [
+        "light:light.hall",
+        26
+       ],
+       [
+        "light:light.hall",
+        27
+       ],
+       [
+        "light:light.hall",
+        28
+       ],
+       [
+        "light:light.hall",
+        29
+       ],
+       [
+        "light:light.hall",
+        30
+       ],
+       [
+        "light:light.hall",
+        31
+       ],
+       [
+        "light:switch.oficina",
+        11
+       ],
+       [
+        "light:switch.oficina",
+        12
+       ],
+       [
+        "light:switch.oficina",
+        13
+       ],
+       [
+        "light:switch.oficina",
+        14
+       ],
+       [
+        "light:switch.oficina",
+        15
+       ],
+       [
+        "light:switch.oficina",
+        16
+       ],
+       [
+        "light:switch.oficina",
+        17
+       ],
+       [
+        "light:switch.oficina",
+        18
+       ],
+       [
+        "light:switch.oficina",
+        19
+       ],
+       [
+        "light:switch.oficina",
+        20
+       ],
+       [
+        "light:switch.oficina",
+        21
+       ],
+       [
+        "light:switch.oficina",
+        22
+       ],
+       [
+        "light:switch.oficina",
+        23
+       ],
+       [
+        "light:switch.oficina",
+        24
+       ],
+       [
+        "light:switch.oficina",
+        25
+       ],
+       [
+        "light:switch.oficina",
+        26
+       ],
+       [
+        "light:switch.oficina",
+        27
+       ],
+       [
+        "light:switch.oficina",
+        28
+       ],
+       [
+        "light:switch.oficina",
+        29
+       ],
+       [
+        "light:switch.oficina",
+        30
+       ],
+       [
+        "light:switch.oficina",
+        31
+       ]
+      ]
+     }
+    ],
+    "plan": {
+     "covers": [],
+     "explanation": null,
+     "initial": {
+      "light.hall": "off",
+      "switch.oficina": "off"
+     },
+     "names": {
+      "light:light.hall": "hall",
+      "light:switch.oficina": "oficina"
+     },
+     "night": "2026-11-30",
+     "reason": "best_candidate",
+     "scenario": null,
+     "score": 69.6,
+     "seed": 780819913,
+     "source": "dream",
+     "transitions": [
+      {
+       "original": null,
+       "room": "light:light.hall",
+       "seconds": 25238.942772440147,
+       "state": "on",
+       "target": "light.hall"
+      },
+      {
+       "original": null,
+       "room": "light:switch.oficina",
+       "seconds": 27005.30010297985,
+       "state": "on",
+       "target": "switch.oficina"
+      },
+      {
+       "original": null,
+       "room": "light:switch.oficina",
+       "seconds": 28013.97146618266,
+       "state": "off",
+       "target": "switch.oficina"
+      },
+      {
+       "original": null,
+       "room": "light:switch.oficina",
+       "seconds": 29856.788033724006,
+       "state": "on",
+       "target": "switch.oficina"
+      },
+      {
+       "original": null,
+       "room": "light:switch.oficina",
+       "seconds": 45753.878400952504,
+       "state": "off",
+       "target": "switch.oficina"
+      },
+      {
+       "original": null,
+       "room": "light:light.hall",
+       "seconds": 46282.9461953245,
+       "state": "off",
+       "target": "light.hall"
+      }
+     ],
+     "window": [
+      22386.379766,
+      46010.78177
+     ]
+    },
+    "status": {
+     "boost_applied": false,
+     "candidates": 20,
+     "context": [],
+     "day_type": "weekday",
+     "explanation": null,
+     "nights": null,
+     "reason": "best_candidate",
+     "scenario": null,
+     "scenario_reason": null,
+     "score": 69.6,
+     "similarity_max": 0.0,
+     "source": "dream"
+    }
+   },
+   "key": "luma_presence.01M8W927EFN0Z30HC3VFPFXPMC.dream",
+   "minor_version": 1,
+   "version": 1
+  },
+  "engine": {
+   "data": {
+    "owned": {},
+    "values": {}
+   },
+   "key": "luma_presence.01M8W927EFN0Z30HC3VFPFXPMC.engine",
+   "minor_version": 1,
+   "version": 1
+  },
+  "learning": {
+   "data": {
+    "days": {
+     "2026-11-06": {
+      "events": [
+       [
+        "light.hall",
+        "on",
+        68400,
+        null
+       ],
+       [
+        "light.salon",
+        "on",
+        70500,
+        null
+       ],
+       [
+        "light.salon",
+        "off",
+        71340,
+        null
+       ],
+       [
+        "light.salon",
+        "on",
+        73320,
+        null
+       ],
+       [
+        "light.hall",
+        "off",
+        75840,
+        null
+       ],
+       [
+        "light.salon",
+        "off",
+        76560,
+        null
+       ]
+      ],
+      "exposure": [
+       [
+        43200,
+        86400
+       ]
+      ]
+     },
+     "2026-11-07": {
+      "events": [
+       [
+        "light.bedroom",
+        "on",
+        68820,
+        null
+       ],
+       [
+        "light.hall",
+        "on",
+        69660,
+        null
+       ],
+       [
+        "light.bedroom",
+        "off",
+        70560,
+        null
+       ],
+       [
+        "light.salon",
+        "on",
+        71340,
+        null
+       ],
+       [
+        "light.salon",
+        "off",
+        72780,
+        null
+       ],
+       [
+        "light.bedroom",
+        "on",
+        75540,
+        null
+       ]
+      ],
+      "exposure": [
+       [
+        0,
+        86400
+       ]
+      ]
+     },
+     "2026-11-08": {
+      "events": [
+       [
+        "light.hall",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.bedroom",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.hall",
+        "on",
+        67380,
+        null
+       ],
+       [
+        "light.hall",
+        "off",
+        68100,
+        null
+       ],
+       [
+        "light.bedroom",
+        "on",
+        69780,
+        null
+       ],
+       [
+        "light.salon",
+        "on",
+        70920,
+        null
+       ],
+       [
+        "switch.oficina",
+        "on",
+        73680,
+        null
+       ],
+       [
+        "light.hall",
+        "on",
+        76380,
+        null
+       ]
+      ],
+      "exposure": [
+       [
+        0,
+        86400
+       ]
+      ]
+     },
+     "2026-11-09": {
+      "events": [
+       [
+        "light.salon",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.hall",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "switch.oficina",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.bedroom",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.hall",
+        "on",
+        67560,
+        null
+       ],
+       [
+        "light.salon",
+        "on",
+        69540,
+        null
+       ],
+       [
+        "light.salon",
+        "off",
+        72240,
+        null
+       ],
+       [
+        "light.salon",
+        "on",
+        75000,
+        null
+       ],
+       [
+        "light.hall",
+        "off",
+        77940,
+        null
+       ],
+       [
+        "light.bedroom",
+        "on",
+        80400,
+        null
+       ]
+      ],
+      "exposure": [
+       [
+        0,
+        86400
+       ]
+      ]
+     },
+     "2026-11-10": {
+      "events": [
+       [
+        "light.salon",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.bedroom",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.bedroom",
+        "on",
+        68400,
+        null
+       ],
+       [
+        "light.bedroom",
+        "off",
+        71220,
+        null
+       ],
+       [
+        "switch.oficina",
+        "on",
+        73200,
+        null
+       ],
+       [
+        "light.hall",
+        "on",
+        74700,
+        null
+       ],
+       [
+        "light.salon",
+        "on",
+        76200,
+        null
+       ],
+       [
+        "switch.oficina",
+        "off",
+        78960,
+        null
+       ]
+      ],
+      "exposure": [
+       [
+        0,
+        86400
+       ]
+      ]
+     },
+     "2026-11-11": {
+      "events": [
+       [
+        "light.salon",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.hall",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.bedroom",
+        "on",
+        69180,
+        null
+       ],
+       [
+        "light.bedroom",
+        "off",
+        71040,
+        null
+       ],
+       [
+        "light.salon",
+        "on",
+        72720,
+        null
+       ],
+       [
+        "light.bedroom",
+        "on",
+        73740,
+        null
+       ],
+       [
+        "switch.oficina",
+        "on",
+        74940,
+        null
+       ],
+       [
+        "light.bedroom",
+        "off",
+        76080,
+        null
+       ]
+      ],
+      "exposure": [
+       [
+        0,
+        86400
+       ]
+      ]
+     },
+     "2026-11-12": {
+      "events": [
+       [
+        "light.salon",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "switch.oficina",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.salon",
+        "on",
+        68760,
+        null
+       ],
+       [
+        "switch.oficina",
+        "on",
+        69600,
+        null
+       ],
+       [
+        "switch.oficina",
+        "off",
+        71460,
+        null
+       ],
+       [
+        "light.bedroom",
+        "on",
+        74340,
+        null
+       ],
+       [
+        "light.bedroom",
+        "off",
+        77160,
+        null
+       ],
+       [
+        "light.salon",
+        "off",
+        78000,
+        null
+       ]
+      ],
+      "exposure": [
+       [
+        0,
+        86400
+       ]
+      ]
+     },
+     "2026-11-13": {
+      "events": [
+       [
+        "light.bedroom",
+        "on",
+        68220,
+        null
+       ],
+       [
+        "light.salon",
+        "on",
+        69060,
+        null
+       ],
+       [
+        "light.bedroom",
+        "off",
+        70800,
+        null
+       ],
+       [
+        "light.bedroom",
+        "on",
+        72480,
+        null
+       ],
+       [
+        "light.salon",
+        "off",
+        74400,
+        null
+       ],
+       [
+        "switch.oficina",
+        "on",
+        76740,
+        null
+       ]
+      ],
+      "exposure": [
+       [
+        0,
+        86400
+       ]
+      ]
+     },
+     "2026-11-14": {
+      "events": [
+       [
+        "switch.oficina",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.bedroom",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.salon",
+        "on",
+        67800,
+        null
+       ],
+       [
+        "light.salon",
+        "off",
+        70260,
+        null
+       ],
+       [
+        "switch.oficina",
+        "on",
+        71640,
+        null
+       ],
+       [
+        "light.hall",
+        "on",
+        72720,
+        null
+       ],
+       [
+        "light.bedroom",
+        "on",
+        74820,
+        null
+       ],
+       [
+        "light.salon",
+        "on",
+        77280,
+        null
+       ]
+      ],
+      "exposure": [
+       [
+        0,
+        86400
+       ]
+      ]
+     },
+     "2026-11-15": {
+      "events": [
+       [
+        "light.salon",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.hall",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "switch.oficina",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.bedroom",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.bedroom",
+        "on",
+        67800,
+        null
+       ],
+       [
+        "switch.oficina",
+        "on",
+        69900,
+        null
+       ],
+       [
+        "light.bedroom",
+        "off",
+        70980,
+        null
+       ],
+       [
+        "switch.oficina",
+        "off",
+        73680,
+        null
+       ],
+       [
+        "switch.oficina",
+        "on",
+        75840,
+        null
+       ],
+       [
+        "light.hall",
+        "on",
+        77880,
+        null
+       ]
+      ],
+      "exposure": [
+       [
+        0,
+        86400
+       ]
+      ]
+     },
+     "2026-11-16": {
+      "events": [
+       [
+        "light.hall",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "switch.oficina",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.salon",
+        "on",
+        67740,
+        null
+       ],
+       [
+        "light.hall",
+        "on",
+        69000,
+        null
+       ],
+       [
+        "light.hall",
+        "off",
+        70440,
+        null
+       ],
+       [
+        "light.bedroom",
+        "on",
+        71040,
+        null
+       ],
+       [
+        "light.hall",
+        "on",
+        73860,
+        null
+       ],
+       [
+        "switch.oficina",
+        "on",
+        75420,
+        null
+       ]
+      ],
+      "exposure": [
+       [
+        0,
+        86400
+       ]
+      ]
+     },
+     "2026-11-17": {
+      "events": [
+       [
+        "light.salon",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.hall",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "switch.oficina",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.bedroom",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.hall",
+        "on",
+        67200,
+        null
+       ],
+       [
+        "switch.oficina",
+        "on",
+        69360,
+        null
+       ],
+       [
+        "switch.oficina",
+        "off",
+        72300,
+        null
+       ],
+       [
+        "light.salon",
+        "on",
+        73380,
+        null
+       ],
+       [
+        "light.bedroom",
+        "on",
+        75720,
+        null
+       ],
+       [
+        "light.bedroom",
+        "off",
+        77820,
+        null
+       ]
+      ],
+      "exposure": [
+       [
+        0,
+        86400
+       ]
+      ]
+     },
+     "2026-11-18": {
+      "events": [
+       [
+        "light.salon",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.hall",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.salon",
+        "on",
+        68700,
+        null
+       ],
+       [
+        "light.bedroom",
+        "on",
+        71100,
+        null
+       ],
+       [
+        "light.hall",
+        "on",
+        71880,
+        null
+       ],
+       [
+        "light.hall",
+        "off",
+        72720,
+        null
+       ],
+       [
+        "light.hall",
+        "on",
+        75000,
+        null
+       ],
+       [
+        "switch.oficina",
+        "on",
+        76020,
+        null
+       ]
+      ],
+      "exposure": [
+       [
+        0,
+        86400
+       ]
+      ]
+     },
+     "2026-11-19": {
+      "events": [
+       [
+        "light.salon",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.hall",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "switch.oficina",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.bedroom",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.salon",
+        "on",
+        69480,
+        null
+       ],
+       [
+        "light.salon",
+        "off",
+        70440,
+        null
+       ],
+       [
+        "light.hall",
+        "on",
+        73200,
+        null
+       ],
+       [
+        "light.salon",
+        "on",
+        75840,
+        null
+       ],
+       [
+        "light.salon",
+        "off",
+        77820,
+        null
+       ],
+       [
+        "light.hall",
+        "off",
+        78660,
+        null
+       ]
+      ],
+      "exposure": [
+       [
+        0,
+        86400
+       ]
+      ]
+     },
+     "2026-11-20": {
+      "events": [
+       [
+        "light.bedroom",
+        "on",
+        69540,
+        null
+       ],
+       [
+        "switch.oficina",
+        "on",
+        70680,
+        null
+       ],
+       [
+        "switch.oficina",
+        "off",
+        72600,
+        null
+       ],
+       [
+        "light.salon",
+        "on",
+        75000,
+        null
+       ],
+       [
+        "light.bedroom",
+        "off",
+        76020,
+        null
+       ],
+       [
+        "light.bedroom",
+        "on",
+        78360,
+        null
+       ]
+      ],
+      "exposure": [
+       [
+        0,
+        86400
+       ]
+      ]
+     },
+     "2026-11-21": {
+      "events": [
+       [
+        "light.salon",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.bedroom",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "switch.oficina",
+        "on",
+        69000,
+        null
+       ],
+       [
+        "light.hall",
+        "on",
+        69900,
+        null
+       ],
+       [
+        "switch.oficina",
+        "off",
+        70860,
+        null
+       ],
+       [
+        "light.bedroom",
+        "on",
+        72420,
+        null
+       ],
+       [
+        "light.salon",
+        "on",
+        73620,
+        null
+       ],
+       [
+        "switch.oficina",
+        "on",
+        75000,
+        null
+       ]
+      ],
+      "exposure": [
+       [
+        0,
+        86400
+       ]
+      ]
+     },
+     "2026-11-22": {
+      "events": [
+       [
+        "light.salon",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.hall",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "switch.oficina",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.bedroom",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.salon",
+        "on",
+        67740,
+        null
+       ],
+       [
+        "switch.oficina",
+        "on",
+        70320,
+        null
+       ],
+       [
+        "switch.oficina",
+        "off",
+        71220,
+        null
+       ],
+       [
+        "switch.oficina",
+        "on",
+        73800,
+        null
+       ],
+       [
+        "switch.oficina",
+        "off",
+        75000,
+        null
+       ],
+       [
+        "switch.oficina",
+        "on",
+        76440,
+        null
+       ]
+      ],
+      "exposure": [
+       [
+        0,
+        86400
+       ]
+      ]
+     },
+     "2026-11-23": {
+      "events": [
+       [
+        "light.salon",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "switch.oficina",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.hall",
+        "on",
+        69600,
+        null
+       ],
+       [
+        "light.hall",
+        "off",
+        72540,
+        null
+       ],
+       [
+        "light.bedroom",
+        "on",
+        74040,
+        null
+       ],
+       [
+        "light.hall",
+        "on",
+        75480,
+        null
+       ],
+       [
+        "light.bedroom",
+        "off",
+        78060,
+        null
+       ],
+       [
+        "light.salon",
+        "on",
+        79980,
+        null
+       ]
+      ],
+      "exposure": [
+       [
+        0,
+        86400
+       ]
+      ]
+     },
+     "2026-11-24": {
+      "events": [
+       [
+        "light.salon",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.hall",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "switch.oficina",
+        "on",
+        67260,
+        null
+       ],
+       [
+        "switch.oficina",
+        "off",
+        69660,
+        null
+       ],
+       [
+        "switch.oficina",
+        "on",
+        70980,
+        null
+       ],
+       [
+        "switch.oficina",
+        "off",
+        73260,
+        null
+       ],
+       [
+        "light.salon",
+        "on",
+        75240,
+        null
+       ],
+       [
+        "light.salon",
+        "off",
+        76680,
+        null
+       ]
+      ],
+      "exposure": [
+       [
+        0,
+        86400
+       ]
+      ]
+     },
+     "2026-11-25": {
+      "events": [
+       [
+        "light.bedroom",
+        "on",
+        68040,
+        null
+       ],
+       [
+        "switch.oficina",
+        "on",
+        69360,
+        null
+       ],
+       [
+        "light.bedroom",
+        "off",
+        70740,
+        null
+       ],
+       [
+        "light.salon",
+        "on",
+        73680,
+        null
+       ],
+       [
+        "switch.oficina",
+        "off",
+        76080,
+        null
+       ],
+       [
+        "light.salon",
+        "off",
+        76980,
+        null
+       ]
+      ],
+      "exposure": [
+       [
+        0,
+        86400
+       ]
+      ]
+     },
+     "2026-11-26": {
+      "events": [
+       [
+        "light.hall",
+        "on",
+        68640,
+        null
+       ],
+       [
+        "light.hall",
+        "off",
+        71040,
+        null
+       ],
+       [
+        "switch.oficina",
+        "on",
+        73260,
+        null
+       ],
+       [
+        "light.bedroom",
+        "on",
+        74160,
+        null
+       ],
+       [
+        "light.bedroom",
+        "off",
+        76500,
+        null
+       ],
+       [
+        "light.hall",
+        "on",
+        77400,
+        null
+       ]
+      ],
+      "exposure": [
+       [
+        0,
+        86400
+       ]
+      ]
+     },
+     "2026-11-27": {
+      "events": [
+       [
+        "light.hall",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "switch.oficina",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.hall",
+        "on",
+        67800,
+        null
+       ],
+       [
+        "light.hall",
+        "off",
+        68460,
+        null
+       ],
+       [
+        "light.bedroom",
+        "on",
+        71280,
+        null
+       ],
+       [
+        "light.bedroom",
+        "off",
+        72420,
+        null
+       ],
+       [
+        "light.hall",
+        "on",
+        74340,
+        null
+       ],
+       [
+        "light.hall",
+        "off",
+        77040,
+        null
+       ]
+      ],
+      "exposure": [
+       [
+        0,
+        86400
+       ]
+      ]
+     },
+     "2026-11-28": {
+      "events": [
+       [
+        "light.salon",
+        "on",
+        67260,
+        null
+       ],
+       [
+        "light.hall",
+        "on",
+        68220,
+        null
+       ],
+       [
+        "light.hall",
+        "off",
+        70440,
+        null
+       ],
+       [
+        "light.salon",
+        "off",
+        71820,
+        null
+       ],
+       [
+        "light.hall",
+        "on",
+        73380,
+        null
+       ],
+       [
+        "light.hall",
+        "off",
+        75060,
+        null
+       ]
+      ],
+      "exposure": [
+       [
+        0,
+        86400
+       ]
+      ]
+     },
+     "2026-11-29": {
+      "events": [
+       [
+        "switch.oficina",
+        "on",
+        69420,
+        null
+       ],
+       [
+        "light.bedroom",
+        "on",
+        70980,
+        null
+       ],
+       [
+        "light.salon",
+        "on",
+        72060,
+        null
+       ],
+       [
+        "light.bedroom",
+        "off",
+        73980,
+        null
+       ],
+       [
+        "light.bedroom",
+        "on",
+        76800,
+        null
+       ],
+       [
+        "light.hall",
+        "on",
+        79320,
+        null
+       ]
+      ],
+      "exposure": [
+       [
+        0,
+        86400
+       ]
+      ]
+     },
+     "2026-11-30": {
+      "events": [
+       [
+        "light.salon",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.hall",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "switch.oficina",
+        "off",
+        9000,
+        null
+       ],
+       [
+        "light.bedroom",
+        "off",
+        9000,
+        null
+       ]
+      ],
+      "exposure": [
+       [
+        0,
+        61200
+       ]
+      ]
+     }
+    },
+    "gate": {
+     "absence_since": null,
+     "blocked_until": null
+    }
+   },
+   "key": "luma_presence.01M8W927EFN0Z30HC3VFPFXPMC.learning",
+   "minor_version": 1,
+   "version": 1
+  },
+  "replay": {
+   "data": {
+    "eligible_nights": 24,
+    "events": 6,
+    "night": "2026-11-30",
+    "reason": "same_weekday",
+    "seed": 2186463390,
+    "source": "2026-11-23"
+   },
+   "key": "luma_presence.01M8W927EFN0Z30HC3VFPFXPMC.replay",
+   "minor_version": 1,
+   "version": 1
+  }
+ }
+}
