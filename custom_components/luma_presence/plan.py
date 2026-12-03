@@ -240,11 +240,31 @@ class NightPlan:
         return f"{self.names.get(key, key)} {clock_text(start)}–{clock_text(end)}"
 
     def compact(self) -> list[list[str]]:
-        """[time, target, state] of the window, for the plan sensor."""
-        return [
-            [clock_text(t.seconds), t.target, t.state]
-            for t in self.in_window()[:PLAN_SENSOR_MAX_ITEMS]
+        """[time, target, state] of the window, for the plan sensor.
+
+        Like the summary, it starts with the targets already on at the window
+        start and ends with the switch-off of those still on at its end. The
+        cap truncates the middle, never the edges.
+        """
+        start, end = self.window
+        inside = self.in_window()
+        states = self.state_at(start)
+        head = [
+            [clock_text(start), target, STATE_ON]
+            for target, value in sorted(states.items())
+            if value == STATE_ON
         ]
+        for transition in inside:
+            states[transition.target] = transition.state
+        tail = [
+            [clock_text(end), target, STATE_OFF]
+            for target, value in sorted(states.items())
+            if value == STATE_ON
+        ]
+        room = max(PLAN_SENSOR_MAX_ITEMS - len(head) - len(tail), 0)
+        middle = [[clock_text(t.seconds), t.target, t.state] for t in inside[:room]]
+        # Only with more lit targets than the cap could an edge be cut.
+        return [*head, *middle, *tail][:PLAN_SENSOR_MAX_ITEMS]
 
     def as_dict(self) -> dict[str, Any]:
         """Serialise for storage."""

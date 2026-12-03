@@ -237,7 +237,7 @@ Dream needs *Dream minimum nights* valid learned nights (14 by default, 7–60) 
 - `sensor.luma_presence_realism`: tonight's score, with `source` (`dream`, `replay` or `fallback`), `reason`, `candidates`, `similarity_max` and `day_type`.
 - `sensor.luma_presence_tonight_plan`: number of changes planned tonight, with the `timeline`, the `rooms` and a `summary` such as "Living room 20:10–23:40 · Kitchen 21:05–21:30".
 - `sensor.luma_presence_model`: valid nights in the model, with the nights, rooms and atypical nights of each day type.
-- `button.luma_presence_dream_night` and `luma_presence.dream_preview`: generate tonight's plan **without** switching anything; the plan sensor shows it with `preview: true`.
+- `button.luma_presence_dream_night` and `luma_presence.dream_preview`: generate tonight's plan **without** switching anything; the plan sensor shows it with `preview: true`. The preview shows its realism `score` next to `min_score` (and `sensor.luma_presence_realism` keeps it in its `preview` attribute), and its `timeline` includes the lights already on at the start and their switch-off at the end of the `window`.
 - `luma_presence.get_heatmap`: two room × hour matrices (real average occupancy and the average of 7 dreamed nights) to compare them in a dashboard.
 - **Morning report**: at sunrise after a night in which the simulation or a night sequence ran, the `luma_presence_night_report` event carries the mode, source, score, rooms, lights switched and failures. Set *Send the morning report to* (**Monitoring** section) to also get a short translated notification.
 

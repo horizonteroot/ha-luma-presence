@@ -667,11 +667,32 @@
               "weekday": "Noche entre semana",
               "weekend": "Noche de fin de semana"
             }
+          },
+          "preview": {
+            "name": "Vista previa"
           }
         }
       },
       "tonight_plan": {
-        "name": "Plan de esta noche"
+        "name": "Plan de esta noche",
+        "state_attributes": {
+          "score": {
+            "name": "Puntuación de realismo"
+          },
+          "reason": {
+            "name": "Motivo",
+            "state": {
+              "best_candidate": "Mejor noche realista y nueva",
+              "low_score": "Mejor noche, por debajo del realismo mínimo"
+            }
+          },
+          "min_score": {
+            "name": "Realismo mínimo"
+          },
+          "window": {
+            "name": "Ventana"
+          }
+        }
       },
       "model": {
         "name": "Modelo de Dream"

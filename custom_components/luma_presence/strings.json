@@ -667,11 +667,32 @@
               "weekday": "Weekday night",
               "weekend": "Weekend night"
             }
+          },
+          "preview": {
+            "name": "Preview"
           }
         }
       },
       "tonight_plan": {
-        "name": "Tonight's plan"
+        "name": "Tonight's plan",
+        "state_attributes": {
+          "score": {
+            "name": "Realism score"
+          },
+          "reason": {
+            "name": "Reason",
+            "state": {
+              "best_candidate": "Best realistic and new night",
+              "low_score": "Best night, below the minimum realism"
+            }
+          },
+          "min_score": {
+            "name": "Minimum realism"
+          },
+          "window": {
+            "name": "Window"
+          }
+        }
       },
       "model": {
         "name": "Dream model"

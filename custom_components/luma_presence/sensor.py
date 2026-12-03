@@ -26,7 +26,7 @@ from .const import (
 )
 from .entity import LumaEntity
 from .models import LumaConfigEntry
-from .plan import day_type, night_of
+from .plan import clock_text, day_type, night_of
 
 
 async def async_setup_entry(
@@ -150,6 +150,7 @@ class RealismSensor(LumaEntity, SensorEntity):
     _attr_icon = "mdi:creation"
     _attr_native_unit_of_measurement = PERCENTAGE
     _attr_state_class = SensorStateClass.MEASUREMENT
+    _unrecorded_attributes = frozenset({"preview"})
 
     def __init__(self, entry: LumaConfigEntry) -> None:
         """Initialize the sensor."""
@@ -180,6 +181,22 @@ class RealismSensor(LumaEntity, SensorEntity):
             "scenario": status.get("scenario"),
             "explanation": status.get("explanation"),
             "scenario_reason": status.get("scenario_reason"),
+            "preview": self._preview(),
+        }
+
+    def _preview(self) -> dict[str, Any] | None:
+        """Status of the Dream preview shown in the plan sensor, if any."""
+        runtime = self._runtime
+        if (
+            runtime.dream is None
+            or runtime.player is None
+            or runtime.player.preview is None
+        ):
+            return None
+        status = runtime.dream.preview_status
+        return {
+            key: status.get(key)
+            for key in ("score", "reason", "day_type", "candidates", "similarity_max")
         }
 
 
@@ -213,10 +230,15 @@ class TonightPlanSensor(LumaEntity, SensorEntity):
         )
         if plan is None:
             return {"preview": False, "covers": cover_moves}
+        start, end = plan.window
         return {
             "night": plan.night.isoformat(),
             "source": plan.source,
             "preview": plan.preview,
+            "score": round(plan.score, 1) if plan.score is not None else None,
+            "reason": plan.reason,
+            "min_score": self._runtime.settings.dream_min_score,
+            "window": [clock_text(start), clock_text(end)],
             "summary": plan.summary(),
             "rooms": plan.rooms,
             "timeline": plan.compact(),
