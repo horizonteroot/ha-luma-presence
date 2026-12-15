@@ -437,6 +437,29 @@ def build_model(
     )
 
 
+def hourly_profile(model: RoomModel) -> dict[str, list[float]]:
+    """Light intensity per clock hour of each day type, for the card.
+
+    24 values per day type, from 00:00 to 23:00: the rooms expected to be lit
+    during that hour (the occupied share of every room, added up), scaled so
+    that the busiest hour of the whole model is 1. Read from what the model
+    already holds; nothing is learned or stored for it.
+    """
+    lit = {
+        kind: [
+            sum(stats.hours[(clock - 12) % 24] for stats in day_model.rooms.values())
+            for clock in range(24)
+        ]
+        for kind, day_model in model.day_types.items()
+        if kind in DAY_TYPES
+    }
+    peak = max((value for values in lit.values() for value in values), default=0.0)
+    return {
+        kind: [round(value / peak, 3) if peak > 0 else 0.0 for value in values]
+        for kind, values in lit.items()
+    }
+
+
 def boost_model(model: DayTypeModel, boost: float, offset: float) -> DayTypeModel:
     """Copy of a model whose two rooms busiest in the evening start more often."""
     if boost <= 0 or not model.rooms:

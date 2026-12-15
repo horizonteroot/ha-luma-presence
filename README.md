@@ -31,14 +31,15 @@ Presence simulation for Home Assistant that makes an empty house look lived in. 
 3. **Choose the lights** the simulation may control, and mark the ones visible from the street or the back of the house as front or rear lights.
 4. **People and alarm:** choose the people of the house and your alarm panel, and turn on *Control the simulation with the alarm*.
 5. **Arm and go:** arm the alarm (away or vacation) when you leave. LumaPresence runs at night and stops when you disarm; while you are home, it learns.
+6. **Add the card:** edit a dashboard, **Add card → LumaPresence**. It shows tonight's simulation, the model and the learning, and can control them: see [Lovelace card](#lovelace-card).
 
 The sections below describe every option. More detail on installation: [Installation (HACS)](#installation-hacs).
 
 ## Screenshots
 
-| Configure menu | Dashboard |
-|---|---|
-| <img src="images/screenshots/config-menu.png" alt="The LumaPresence Configure menu, one entry per section" width="380"> | <img src="images/screenshots/dashboard.png" alt="A dashboard with the LumaPresence switches, schedule, lights by facade, learning and Dream" width="300"> |
+| Lovelace card | Configure menu | Dashboard |
+|---|---|---|
+| <img src="images/card/card-hero.png" alt="The LumaPresence card while simulating: a house at night with two lit windows, 3 of 7 lights on, realism gauge, timeline of the night and learning figures" width="260"> | <img src="images/screenshots/config-menu.png" alt="The LumaPresence Configure menu, one entry per section" width="380"> | <img src="images/screenshots/dashboard.png" alt="A dashboard with the LumaPresence switches, schedule, lights by facade, learning and Dream" width="300"> |
 
 ## Known limitations
 
@@ -294,12 +295,158 @@ To try a route at home, press **Test sequence** (`button.luma_presence_test_sequ
   - `sensor.luma_presence_learning_lights`: number of learned entities, with the `entities` list and the `auto_excluded` mapping as attributes. `auto_excluded` gives, for each indoor light left out automatically, the reason: `disabled`, `hidden`, `entity_category` or `indicator_led`.
 - Deterrence: `sensor.luma_presence_last_deterrence` and `button.luma_presence_test_deterrence` (see [Deterrence](#deterrence)).
 - Night sequences: `switch.luma_presence_sequences`, `time.luma_presence_sequence_start_time`, `number.luma_presence_sequence_min_interval`, `number.luma_presence_sequence_max_interval`, `binary_sensor.luma_presence_sequence_running` (with the `route` and `step` attributes), `sensor.luma_presence_next_sequence` (with the configured `routes` as an attribute) and `button.luma_presence_test_sequence`.
+- `sensor.luma_presence_model` also has an `hourly_profile` attribute: for weekday and weekend nights, 24 values from 0 to 1 (hours 00 to 23) with how much of the house is usually lit at that hour, relative to the busiest hour. The [card](#lovelace-card) draws its rhythm heat map from it. It is not recorded.
 
 The simulation always ends at sunrise at the latest. Scheduled ends turn the lights off gradually.
 
 ### Ownership rule
 
 LumaPresence only turns off lights that it turned on itself and that nobody has touched since. If you come home and switch on a light, it will never turn it off.
+
+## Lovelace card
+
+LumaPresence comes with its own dashboard card. It shows what the simulation is doing tonight, how realistic the night is, what the Dream model and the learning know, and it can control the simulation without leaving the dashboard. Nothing has to be installed: the integration serves the card and adds it to the dashboard resources by itself.
+
+<p align="center">
+  <img src="images/card/card-hero.png" alt="The LumaPresence card with the Facade preset while simulating in Dream mode: a house at night with two lit front windows and a rear garden lamp, 3 of 7 lights on, a realism gauge at 63.9 %, the Dream model with 33 nights, the timeline of the night from 16:00 to 08:00, learning figures and a summary of the night in plain words" width="440">
+</p>
+
+| Facade preset, standing by | Clock preset, late arrival | Insight preset, Model tab |
+|---|---|---|
+| <img src="images/card/card-preset-facade.png" alt="Facade preset while standing by: a dark house, the realism gauge, the Dream model, tonight's planned timeline and the learning figures" width="260"> | <img src="images/card/card-preset-clock.png" alt="Clock preset during a late arrival: mode buttons, a 24-hour clock with the simulation window and the extended end, three tiles, the lights by facade and the quick controls" width="260"> | <img src="images/card/card-preset-insight.png" alt="Insight preset on the Model tab: a realism ring, weekday and weekend nights with their first morning light, and the rhythm heat map from 17:00 to 02:00" width="260"> |
+
+| Full controls | Home Assistant theme (light) | Phone, 360 px |
+|---|---|---|
+| <img src="images/card/card-controls.png" alt="The Controls section with every control: mode buttons, six switches, window, late end and night walk times, maximum and minimum lights, the stop behaviour and three test buttons" width="260"> | <img src="images/card/card-light.png" alt="The card with the theme option set to auto on a light Home Assistant theme" width="260"> | <img src="images/card/card-mobile.png" alt="The Clock preset on a 360 pixel wide phone, in a single column" width="200"> |
+
+### Adding the card
+
+Edit a dashboard, choose **Add card** and search for **LumaPresence**. Or in YAML:
+
+```yaml
+type: custom:luma-presence-card
+```
+
+Choosing the LumaPresence entry is all it needs, and with a single entry not even that: the card asks the integration which entities belong to it, so it keeps working when you rename them.
+
+### Options
+
+| Option | Default | Description |
+|---|---|---|
+| `type` | — | `custom:luma-presence-card`. |
+| `entry_id` | the first entry | The LumaPresence entry to show. Only needed with more than one. |
+| `preset` | `facade` | Starting point: `facade`, `clock`, `insight` or `custom`. A preset decides the sections and the layout; `custom` shows only the `sections` you list. |
+| `layout` | `stack` (`tabs` in `insight`) | `stack` shows every section, one under another. `tabs` splits them into **Tonight**, **Model** and **Learning** tabs. |
+| `tabs` | each section's own tab | With `layout: tabs`, moves a section to another tab: `tabs: {figures: tonight}`. Values: `tonight`, `model`, `learning`, or `all` to keep it above the tabs. |
+| `hide_empty` | `true` | A section with nothing to show disappears instead of showing dashes. |
+| `sections` | the preset's | Ordered list of sections and their variants (see below). Changing it in the visual editor turns the preset into `custom`. |
+| `controls` | by variant | The controls the Controls section shows (see below). Without it, the `quick` variant shows the usual ones and `full` shows all. |
+| `confirm_stop` | `true` | Ask, inside the card, before stopping a running simulation. |
+| `theme` | `glass` | `glass` is the card's own night style. `auto` follows the Home Assistant theme, light themes included. |
+| `language` | `auto` | `auto` uses the language of your profile (English or Spanish; any other falls back to the server language, then English). Or force `en` or `es`. |
+| `animations` | `true` | Twinkling stars and glowing windows. Always off when the device asks for reduced motion. |
+| `entities` | `{}` | Replaces the entity the card uses for a key, for example `entities: {realism: sensor.my_score}`. Rarely needed. |
+
+The presets:
+
+| Preset | Layout | Sections |
+|---|---|---|
+| `facade` | stack | header `compact`, now `facade`, figures `gauges`, tonight `timeline`, learning `tiles`, chips, message |
+| `clock` | stack | header `mode_pills`, now `clock`, figures `tiles`, tonight `facades`, controls `quick`, message |
+| `insight` | tabs | header `compact`, now `status_strip`, figures `ring`, model `weekday_weekend`, model `rhythm`, learning `breakdown`, message |
+
+### Sections and variants
+
+Each item of `sections` is a section and the variant to draw. A section can appear more than once with different variants, and `hidden: true` keeps it in the list but switched off.
+
+```yaml
+type: custom:luma-presence-card
+preset: custom
+sections:
+  - header: mode_pills
+  - now: clock
+  - tonight: timeline
+  - model: rhythm
+  - controls: quick
+  - message: message
+```
+
+| Section | Variant | What it shows | Tab |
+|---|---|---|---|
+| `header` | `compact` | Name and a status pill: standing by, waiting, simulating (with the mode) or stopping. | above the tabs |
+| | `mode_pills` | The same, with the four mode buttons (Sun, Time, Replay, Dream). | |
+| `now` | `facade` | A house at night. Front lights are windows, rear lights are garden lamps, interior lights glow through the roof and the door; the ones that are on are lit. With the lights on by facade, the next change and a Stop button. | Tonight |
+| | `clock` | A 24-hour clock: the simulation window, the late-arrival extension, the morning lights, the night walks, the lights that have been on and a hand at the current time. | |
+| | `status_strip` | Two lines: status and lights on, window and mode. | |
+| `figures` | `gauges` | Realism as a gauge with its minimum marked, and the Dream model with its weekday and weekend nights. | Model |
+| | `tiles` | Three small tiles: realism, model and learning. | |
+| | `ring` | Realism as a ring, with the reason tonight's night was chosen. | |
+| `tonight` | `timeline` | The night from 16:00 to 08:00: window, late arrival, lights that were on (solid), planned lights (outlined), night walks and morning lights. | Tonight |
+| | `facades` | One row per facade with a square per light; tap one to open it. | |
+| | `clock` | The 24-hour clock with a legend. | |
+| `model` | `weekday_weekend` | Weekday and weekend nights learned, and the usual first morning light of each. | Model |
+| | `rhythm` | Heat map of how lit the house usually is from 17:00 to 02:00, weekday and weekend. | |
+| `learning` | `tiles` | Valid days and events, simulation and learned lights, deterrence reactions tonight. | Learning |
+| | `breakdown` | Valid, partial and excluded days as a bar, since when, events, lights and the atypical nights left out. | |
+| `chips` | `chips` | Small pills: alarm, learning paused, random start and end, late arrival. | Tonight |
+| `controls` | `quick`, `full` | The controls below. | Tonight |
+| `message` | `message` | The night in plain words, built only from what the sensors say. | Tonight |
+
+Tapping a figure, a light or a pill opens the entity behind it.
+
+### Controls
+
+| Key | Control | `quick` |
+|---|---|---|
+| `simulation` | Simulation switch. Switching it off asks first (see `confirm_stop`). | ✓ |
+| `mode` | Mode: Sun, Time, Replay or Dream. | ✓ |
+| `late_arrival` | Late arrival switch. | ✓ |
+| `night_walks` | Night sequences switch. | ✓ |
+| `pause_learning` | Pause learning switch. | ✓ |
+| `window` | Start and end times. | ✓ |
+| `late_end` | Late end time. | |
+| `sequence_start` | Time from which night walks may run. | |
+| `max_lights` | Maximum lights on. | ✓ |
+| `min_lights` | Minimum lights on. | |
+| `stop_behavior` | What happens to the lights when the simulation is stopped by hand. | |
+| `random_start_end` | Random start and random end switches. | |
+| `dream_a_night` | Preview a Dream night. | ✓ |
+| `test_walk` | Run a night walk now. | ✓ |
+| `test_deterrence` | Test the deterrence. It switches real lights on, so the card asks first. | ✓ |
+
+`controls: [simulation, window, test_walk]` shows exactly those. The card calls the same services as the entities' own controls (`switch.turn_on`/`turn_off`, `select.select_option`, `time.set_value`, `number.set_value`, `button.press`). A change shows at once, marked as pending; if Home Assistant refuses it, the control goes back and the card says so. Users without administrator rights can use the simulation switch, the mode, pause learning and the buttons, and see the other settings read-only.
+
+### Visual editor
+
+<p align="center">
+  <img src="images/card/card-editor.png" alt="The visual editor next to its live preview: Visual and Code tabs, the entry selector, four Start from thumbnails with Clock chosen, the Stack and Tabs layout, the list of sections with drag handles, variants and On switches, the controls checklist and the appearance options" width="720">
+</p>
+
+Everything above can be set without YAML:
+
+1. **Visual / Code:** two tabs at the top. Code shows the same config as YAML.
+2. **LumaPresence entry:** which entry to show, when there is more than one.
+3. **Start from:** four thumbnails, one per preset. Choosing one replaces the sections with the preset's.
+4. **Layout:** Stack or Tabs, and *Hide empty sections*.
+5. **Sections:** drag a row by its handle, or use its up and down buttons, to reorder. Each row has the variants as chips (the chosen one in amber), an On/Off switch, a button to remove it and, in the Tabs layout, the tab it belongs to. **Add section** adds another. Any change here turns the preset into Custom.
+6. **Controls shown:** tick the controls the Controls section shows, and whether to ask before stopping the simulation.
+7. **Appearance:** style, language and animations.
+
+The preview follows every change. Options the editor does not know are kept as they are.
+
+### Lovelace in YAML mode
+
+When the dashboard resources are managed in the UI (the default), the integration adds and updates the card's resource by itself, and removes it with the last LumaPresence entry. If your `configuration.yaml` sets `lovelace: resource_mode: yaml`, add it yourself; the exact line, with the current version, is written to the log at start-up:
+
+```yaml
+lovelace:
+  resource_mode: yaml
+  resources:
+    - url: /luma_presence/luma-presence-card.js
+      type: module
+```
+
+After updating LumaPresence, reload the browser (or restart the companion app) so that it loads the new card.
 
 ## Learning
 
@@ -505,6 +652,8 @@ pip install pytest-homeassistant-custom-component ruff
 ruff check .
 pytest
 ```
+
+The card is built from the sources in [`frontend/`](frontend/README.md) (TypeScript and Lit) into `custom_components/luma_presence/frontend/luma-presence-card.js`, which is committed. After changing them: `cd frontend && npm ci && npm run build && npm run check && npm run syntax && npm run smoke`.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for branches and pull requests.
 

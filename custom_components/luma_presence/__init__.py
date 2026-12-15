@@ -72,6 +72,7 @@ from .covers import CoverEngine
 from .deterrence import DeterrenceEngine, DeterrenceTrigger
 from .dream import DreamEngine
 from .engine import SimulationEngine
+from .frontend import async_register_frontend, async_unregister_frontend
 from .learning import LearningGate
 from .light_control import LightController
 from .model import DAY_TYPES
@@ -95,6 +96,7 @@ from .replay import ReplayEngine
 from .report import NightReporter
 from .scope import entity_area_id
 from .sequences import SequenceEngine
+from .websocket_api import async_register_commands
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -245,6 +247,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             )
 
     hass.bus.async_listen(er.EVENT_ENTITY_REGISTRY_UPDATED, _entity_renamed)
+    async_register_commands(hass)
     return True
 
 
@@ -412,6 +415,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: LumaConfigEntry) -> bool
 
     # Entities restore their settings while the platforms are set up.
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    # The card comes with the integration: served and registered by itself.
+    await async_register_frontend(hass)
 
     async def _async_start(_hass: HomeAssistant) -> None:
         route_lights = [light for route in routes for light in route.lights]
@@ -497,9 +502,11 @@ async def async_unload_entry(hass: HomeAssistant, entry: LumaConfigEntry) -> boo
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: LumaConfigEntry) -> None:
-    """Clean up the repair issues when the entry is deleted."""
+    """Clean up the repair issues (and the card, with the last entry)."""
     async_delete_missing_issues(hass, entry.entry_id)
     async_delete_issues(hass, entry.entry_id)
+    if not hass.config_entries.async_entries(DOMAIN):
+        await async_unregister_frontend(hass)
 
 
 def _light_roles(

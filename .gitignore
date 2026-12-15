@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .venv/
 .vscode/
+
+# Frontend build
+node_modules/

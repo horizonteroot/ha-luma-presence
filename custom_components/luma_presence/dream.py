@@ -81,6 +81,7 @@ from .model import (
     boost_model,
     build_model,
     day_type,
+    hourly_profile,
     morning_rooms,
     night_rooms,
     overlap,
@@ -898,6 +899,7 @@ class DreamEngine:
         return {
             "built_at": model.built_at.isoformat(),
             "night_type_source": model.night_type_source,
+            "hourly_profile": hourly_profile(model),
             "mornings": {
                 kind: {
                     "nights": len(dm.nights),
