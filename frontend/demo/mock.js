@@ -224,12 +224,19 @@ set("context", "modified", {
   evening_start_reason: "darkness",
   morning_window: params.get("morning") === "0" ? null : { start: morningAt(5, 30), end: morningAt(7, 30), rule: "learned" },
 });
-set("last_deterrence", "unknown", { trigger: null, facade: null, lights: [], reactions_tonight: 0, active: false });
+const reactions = Number(params.get("reactions")) || 0;
+set(
+  "last_deterrence",
+  reactions ? iso(at("21:52")) : "unknown",
+  reactions
+    ? { trigger: "binary_sensor.garden_motion", facade: "rear", lights: ["light.kitchen"], reactions_tonight: reactions, active: false }
+    : { trigger: null, facade: null, lights: [], reactions_tonight: 0, active: false },
+);
 set("last_action", data.running ? "turn_on: light.bedroom_1" : "unknown", {});
 set("learning_days", params.get("learning") === "none" ? "unknown" : 39, {
   valid_days: 39,
   partial_days: 22,
-  excluded_days: 22,
+  excluded_days: Number(params.get("excluded")) || 22,
   events: 8835,
   first_day: "2026-10-15",
 });

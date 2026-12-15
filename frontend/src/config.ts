@@ -182,6 +182,20 @@ export function tabOf(config: CardConfig | undefined, name: SectionName): TabPla
   return TAB_PLACES.indexOf(wanted as TabPlace) >= 0 ? (wanted as TabPlace) : DEFAULT_TABS[name];
 }
 
+/**
+ * Whether the mode buttons of the header are in sight next to the controls:
+ * then the Controls section leaves its own mode selector out.
+ */
+export function modeInHeader(config: CardConfig | undefined): boolean {
+  const header = sectionsOf(config).some(
+    (section) => section.name === "header" && !section.hidden && section.variant === "mode_pills",
+  );
+  if (!header) return false;
+  if (layoutOf(config) !== "tabs") return true;
+  const place = tabOf(config, "header");
+  return place === "all" || place === tabOf(config, "controls");
+}
+
 /** The controls a controls section shows. */
 export function controlsOf(config: CardConfig | undefined, variant: string): ControlKey[] {
   const listed = config?.controls;

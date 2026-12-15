@@ -2,7 +2,7 @@
 
 import { LitElement, html, nothing, type PropertyValues, type TemplateResult } from "lit";
 
-import { controlsOf, layoutOf, sectionsOf, tabOf, TABS } from "./config";
+import { controlsOf, layoutOf, modeInHeader, sectionsOf, tabOf, TABS } from "./config";
 import { fetchConfig, fetchOnSpans, usable } from "./data";
 import { hm, label, num, profileLanguage, resolveLanguage, t, type TextKey } from "./i18n";
 import { modeText } from "./message";
@@ -887,7 +887,8 @@ export class LumaPresenceCard extends LitElement {
       );
     }
 
-    const modes = has("mode") && snap.modes.length ? snap.modes : [];
+    // The header already has the mode buttons: once is enough.
+    const modes = has("mode") && snap.modes.length && !modeInHeader(this._config) ? snap.modes : [];
     const shownSwitches = switches.filter(present);
     const shownSettings = settings.filter(present);
     const shownActions = actions.filter(present);

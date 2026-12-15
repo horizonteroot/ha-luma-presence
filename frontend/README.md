@@ -133,6 +133,8 @@ parameters:
 | `weather`, `night` | `rainy`, …; `weekday`, `weekend` | by case |
 | `score` | realism of tonight's night, or `unknown` | `63.9` |
 | `model`, `learning` | `none`: nothing learned yet | |
+| `reactions` | deterrence reactions tonight (the last one at 21:52, rear) | `0` |
+| `excluded` | days the sensor gives as excluded, the 22 partial ones included | `22` |
 | `walks`, `morning`, `late` | `0` or `1`: night walks, morning lights, late arrival | by case |
 | `width` | width of the card in pixels, or `fill` | `440` |
 | `editorwidth` | width of the editor in pixels | `520` |

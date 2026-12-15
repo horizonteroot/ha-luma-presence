@@ -386,8 +386,8 @@ sections:
 | | `clock` | The 24-hour clock with a legend. | |
 | `model` | `weekday_weekend` | Weekday and weekend nights learned, and the usual first morning light of each. | Model |
 | | `rhythm` | Heat map of how lit the house usually is from 17:00 to 02:00, weekday and weekend. | |
-| `learning` | `tiles` | Valid days and events, simulation and learned lights, deterrence reactions tonight. | Learning |
-| | `breakdown` | Valid, partial and excluded days as a bar, since when, events, lights and the atypical nights left out. | |
+| `learning` | `tiles` | Valid days and events, simulation and learned lights, and the deterrence reactions tonight with the time and facade of the last one. | Learning |
+| | `breakdown` | Valid and partial days as a bar, plus any other excluded days, since when, events, lights and the atypical nights left out. | |
 | `chips` | `chips` | Small pills: alarm, learning paused, random start and end, late arrival. | Tonight |
 | `controls` | `quick`, `full` | The controls below. | Tonight |
 | `message` | `message` | The night in plain words, built only from what the sensors say. | Tonight |
@@ -399,7 +399,7 @@ Tapping a figure, a light or a pill opens the entity behind it.
 | Key | Control | `quick` |
 |---|---|---|
 | `simulation` | Simulation switch. Switching it off asks first (see `confirm_stop`). | ✓ |
-| `mode` | Mode: Sun, Time, Replay or Dream. | ✓ |
+| `mode` | Mode: Sun, Time, Replay or Dream. Left out while the header shows its mode buttons (`header: mode_pills`), so the selector appears only once. | ✓ |
 | `late_arrival` | Late arrival switch. | ✓ |
 | `night_walks` | Night sequences switch. | ✓ |
 | `pause_learning` | Pause learning switch. | ✓ |

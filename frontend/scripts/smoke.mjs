@@ -129,7 +129,8 @@ async function main() {
     check("status pill", (await tab.eval("T.text('.header .pill.status')")) === "Simulating · Dream", await tab.eval("T.text('.header')"));
     check("lights on", (await tab.eval("T.text('.now-main')")) === "3 / 7 lights", await tab.eval("T.text('.now-main')"));
     const sub = await tab.eval("T.text('.now-sub')");
-    check("breakdown and next change", sub === "Front 2/3 · Rear 1/2 · Interior 0/2 · Next change 22:55", sub);
+    check("breakdown and next change", sub === "Front 2/3 · Rear 1/2 · Interior 0/2 Next change 22:55", sub);
+    check("the next change has a line of its own", (await tab.eval("T.texts('.now-sub .line')")).join("|") === "Front 2/3 · Rear 1/2 · Interior 0/2|Next change 22:55" && (await tab.evaluate("getComputedStyle(T.one('.now-sub .next')).display + ' ' + getComputedStyle(T.one('.now-sub .next')).whiteSpace")) === "block nowrap" && (await tab.eval("T.box('.now-sub .next').y >= T.box('.now-sub .line').y + T.box('.now-sub .line').height - 1")));
     check("night pills", (await tab.eval("T.texts('.now .pills .pill')")).join() === "Weekday night,Cloudy");
     check("front lights are windows, lit in amber", (await tab.eval("T.count('.scene .window')")) === 3 && (await tab.eval("T.count('.scene .window.lit')")) === 2);
     check("rear and interior lights glow", (await tab.eval("T.count('.scene .pool')")) === 2 && (await tab.eval("T.count('.scene .pool.lit')")) === 1 && (await tab.eval("T.count('.scene .skylight')")) === 2);
@@ -141,7 +142,7 @@ async function main() {
     check("lights of the night and of the plan", (await tab.eval("T.count('.timeline .bar:not(.plan)')")) >= 5 && (await tab.eval("T.count('.timeline .bar.plan')")) >= 4, [await tab.eval("T.count('.timeline .bar:not(.plan)')"), await tab.eval("T.count('.timeline .bar.plan')")]);
     check("window line", (await tab.eval("T.text('.timeline-block .sub')")) === "18:30 → 02:00 · late 04:00");
     const learning = await tab.eval("T.text('.learning.tiles')");
-    check("learning tiles", /39 ?valid days 8,835 events/.test(learning) && /7 ?lights Learned lights: 42/.test(learning) && /0 reactions tonight/.test(learning), learning);
+    check("learning tiles", /39 ?valid days 8,835 events/.test(learning) && /7 ?lights Learned lights: 42/.test(learning) && /Deterrence 0 reactions tonight$/.test(learning), learning);
     check("chips", (await tab.eval("T.texts('.chip')")).join("|") === "Alarm · Armed away|Learning paused while simulating|Random start and end|Late arrival off", await tab.eval("T.texts('.chip')"));
     const message = await tab.eval("T.text('.night-message')");
     check("message in plain words", /^Simulating in Dream mode with 3 of 7 lights on\. Tonight is a weekday night; the window runs from 18:30 to 02:00\. Dream picked a night with 63\.9 % realism, the best of 20 candidates\./.test(message) && /The next night walk is at 00:45\./.test(message), message);
@@ -183,6 +184,7 @@ async function main() {
     check("window, late part, morning and hand", (await tab.eval("T.count('.clock .window-arc')")) === 1 && (await tab.eval("T.count('.clock .late.active')")) === 1 && (await tab.eval("T.count('.clock .morning-arc')")) === 1 && (await tab.eval("T.count('.clock .hand')")) === 1);
     check("walks and lights of the night", (await tab.eval("T.count('.clock .walk')")) === 2 && (await tab.eval("T.count('.clock .lit-arc')")) >= 8, [await tab.eval("T.count('.clock .walk')"), await tab.eval("T.count('.clock .lit-arc')")]);
     check("centre", (await tab.eval("T.texts('.clock .centre-status, .clock .centre-time, .clock .centre-lights')")).join("|") === "Simulating|01:10|2 / 7 lights");
+    check("the mode selector is drawn once, in the header", (await tab.eval("T.count('.controls .mode')")) === 0 && (await tab.eval("T.count('.mode')")) === 4);
     check("mode buttons", (await tab.eval("T.texts('.header .mode')")).join() === "Sun,Time,Replay,Dream" && (await tab.eval("T.attrs('.header .mode', 'aria-pressed')")).join() === "false,false,false,true");
     const tiles = await tab.eval("T.texts('.figures.tiles .tile')");
     check("three tiles", tiles.length === 3 && /Realism 63.9 ?% best of 20 · min 60/.test(tiles[0]) && /Model 33 ?nights 21 weekday · 12 weekend/.test(tiles[1]) && /Learning 39 ?valid days 8,835 events/.test(tiles[2]), tiles);
@@ -208,8 +210,20 @@ async function main() {
     await sleep(100);
     check("arrow keys move between tabs", (await tab.eval("T.attrs('.tabs .tab', 'aria-selected')")).join() === "false,false,true");
     const breakdown = await tab.eval("T.text('.breakdown')");
-    check("learning breakdown", /39 valid 22 partial 22 excluded/.test(breakdown) && /since 15 Oct · 8,835 events · 42 lights/.test(breakdown) && /Atypical nights left out 18 Nov ?27 Nov ?12 Dec/.test(breakdown), breakdown);
-    check("the bar is described", (await tab.eval("T.attr('.days', 'aria-label')")) === "39 valid days, 22 partial, 22 excluded");
+    check("learning breakdown", /39 valid 22 partial since/.test(breakdown) && /since 15 Oct · 8,835 events · 42 lights/.test(breakdown) && /Atypical nights left out 18 Nov ?27 Nov ?12 Dec/.test(breakdown), breakdown);
+    check("partial days are not counted twice", (await tab.eval("T.count('.days i')")) === 2 && (await tab.eval("T.count('.legend span')")) === 2 && (await tab.eval("T.count('.days .excluded')")) === 0, await tab.eval("T.text('.legend')"));
+    check("the bar is described", (await tab.eval("T.attr('.days', 'aria-label')")) === "39 valid days, 22 partial");
+  });
+
+  await run("Learning: other excluded days and deterrence", `case=simulating&excluded=30&reactions=2&config=${json({ preset: "custom", sections: [{ learning: "breakdown" }, { learning: "tiles" }] })}`, async (tab) => {
+    check("a third stretch only for the rest", (await tab.eval("T.count('.days i')")) === 3 && (await tab.eval("T.text('.legend')")) === "39 valid 22 partial 8 other excluded" && (await tab.eval("T.attr('.days', 'aria-label')")) === "39 valid days, 22 partial, 8 other excluded", await tab.eval("T.text('.legend')"));
+    check("the bar adds up", await tab.eval("(function () { var sum = 0; Array.prototype.forEach.call(T.root().querySelectorAll('.days i'), function (node) { sum += parseFloat(node.style.width); }); return Math.abs(sum - 100) < 0.3; })()"));
+    const tile = await tab.eval("T.text('.learning.tiles .tile:nth-child(3)')");
+    check("reactions tonight and the last one", tile === "Deterrence 2 last 21:52 · Rear", tile);
+  });
+
+  await run("Learning in Spanish", `case=simulating&lang=es&excluded=30&reactions=1&config=${json({ preset: "custom", sections: [{ learning: "breakdown" }, { learning: "tiles" }] })}`, async (tab) => {
+    check("texts", (await tab.eval("T.text('.legend')")) === "39 válidos 22 parciales 8 otros excluidos" && (await tab.eval("T.text('.learning.tiles .tile:nth-child(3)')")) === "Disuasión 1 última 21:52 · Trasera", [await tab.eval("T.text('.legend')"), await tab.eval("T.text('.learning.tiles .tile:nth-child(3)')")]);
   });
 
   await run("Tabs can be reassigned", `case=simulating&config=${json({ preset: "insight", tabs: { now: "all", figures: "learning" } })}`, async (tab) => {
@@ -305,6 +319,14 @@ async function main() {
     check("three controls", (await tab.eval("T.attrs('.toggle', 'aria-label')")).join() === "Night walks" && (await tab.eval("T.count('.time')")) === 2 && (await tab.eval("T.texts('.action')")).join() === "Test walk" && (await tab.eval("T.count('.controls .mode')")) === 0 && (await tab.eval("T.count('.stepper')")) === 0);
   });
 
+  await run("Controls keep the mode when the header is hidden or elsewhere", `case=simulating&config=${json({ preset: "custom", sections: [{ header: "mode_pills", hidden: true }, { controls: "quick" }] })}`, async (tab) => {
+    check("hidden header", (await tab.eval("T.count('.controls .mode')")) === 4 && (await tab.eval("T.count('.header')")) === 0);
+    await tab.evaluate(`(function () { window.__cards[0].setConfig(${JSON.stringify({ type: "custom:luma-presence-card", preset: "custom", layout: "tabs", tabs: { header: "model" }, sections: [{ header: "mode_pills" }, { controls: "quick" }] })}); return true; })()`);
+    check("header in another tab", (await tab.eval("T.count('.controls .mode')")) === 4);
+    await tab.evaluate(`(function () { window.__cards[0].setConfig(${JSON.stringify({ type: "custom:luma-presence-card", preset: "custom", layout: "tabs", sections: [{ header: "mode_pills" }, { controls: "full" }], controls: ["mode", "simulation"] })}); return true; })()`);
+    check("header above the tabs: once, even when listed", (await tab.eval("T.count('.controls .mode')")) === 0 && (await tab.eval("T.count('.header .mode')")) === 4 && (await tab.eval("T.count('.controls .toggle')")) === 1);
+  });
+
   await run("Quick controls", `case=simulating&config=${json({ preset: "custom", sections: [{ controls: "quick" }] })}`, async (tab) => {
     check("the quick set", (await tab.eval("T.attrs('.toggle', 'aria-label')")).join("|") === "Simulation|Late arrival|Night walks|Pause learning" && (await tab.eval("T.count('.time')")) === 2 && (await tab.eval("T.count('.stepper')")) === 1 && (await tab.eval("T.texts('.action')")).join("|") === "Dream a night|Test walk|Test deterrence" && (await tab.eval("T.count('.controls .mode')")) === 4);
   });
@@ -372,6 +394,7 @@ async function main() {
     check("asks for the entries", await tab.evaluate("window.__commands.indexOf('luma_presence/entries') >= 0") && (await tab.eval("T.text('select[data-key=entry_id] option')")) === "LumaPresence (the only one)");
     check("four presets, Facade marked", (await tab.eval("T.texts('.preset b')")).join() === "Facade,Clock,Insight,Custom" && (await tab.eval("T.attrs('.preset', 'aria-pressed')")).join() === "true,false,false,false" && (await tab.eval("T.count('.preset svg')")) === 4);
     check("the sections of the preset", (await tab.eval("T.texts('.row-name')")).join() === "Header,Now,Figures,Tonight,Learning,Chips,Message", await tab.eval("T.texts('.row-name')"));
+    check("no note about the mode with a compact header", (await tab.eval("T.count('.checks .note')")) === 0);
     await tab.eval("T.click('.preset[data-preset=clock]')");
     let config = await tab.eval("T.lastConfig()");
     check("picking a preset writes only the preset", config.preset === "clock" && config.sections === undefined && config.layout === undefined, config);
@@ -437,6 +460,7 @@ async function main() {
   });
 
   await run("Editor: controls, appearance and code", "case=simulating&view=editor&preset=clock", async (tab) => {
+    check("Mode says it is in the header", (await tab.eval("T.text('.checks .note')")) === "Shown in the header" && (await tab.eval("T.count('.checks .note')")) === 1 && (await tab.eval("T.one('.checks .note').parentNode.parentNode.querySelector('input').getAttribute('data-control')")) === "mode");
     check("the controls of the quick set are ticked", (await tab.eval("Array.prototype.filter.call(T.root().querySelectorAll('.checks input'), function (node) { return node.checked; }).length")) === 10 && (await tab.eval("T.count('.checks input')")) === 15);
     await tab.eval("T.change('.checks input[data-control=test_deterrence]', false)");
     let config = await tab.eval("T.lastConfig()");
@@ -450,7 +474,7 @@ async function main() {
     await tab.eval("T.click('.toggle[data-key=animations]')");
     config = await tab.eval("T.lastConfig()");
     check("appearance", config.theme === "auto" && config.language === "es" && config.animations === false, config);
-    check("the editor speaks the language of the card", (await tab.eval("T.texts('.views .view')")).join() === "Visual,Código" && (await tab.eval("T.texts('.preset b')")).join() === "Fachada,Reloj,Análisis,A medida" && (await tab.eval("T.text('.row-name')")) === "Cabecera" && (await tab.eval("T.text('.add')")) === "+ Añadir sección");
+    check("the editor speaks the language of the card", (await tab.eval("T.texts('.views .view')")).join() === "Visual,Código" && (await tab.eval("T.texts('.preset b')")).join() === "Fachada,Reloj,Análisis,A medida" && (await tab.eval("T.text('.row-name')")) === "Cabecera" && (await tab.eval("T.text('.add')")) === "+ Añadir sección" && (await tab.eval("T.text('.checks .note')")) === "Ya está en la cabecera");
     await tab.eval("T.change('input[data-entity=realism]', 'sensor.my_score')");
     check("entities", (await tab.eval("T.lastConfig()")).entities.realism === "sensor.my_score");
     await tab.eval("T.click('.view[data-view=code]')");

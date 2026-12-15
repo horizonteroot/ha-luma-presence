@@ -479,6 +479,12 @@ export const cardStyles = css`
     font-size: 15px;
     color: var(--lp-muted);
   }
+  .now-sub .line {
+    display: block;
+  }
+  .now-sub .next {
+    white-space: nowrap;
+  }
   .now-sub {
     margin-top: 6px;
     font-size: 13px;

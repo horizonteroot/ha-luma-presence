@@ -4,7 +4,7 @@ import { html, nothing, type TemplateResult } from "lit";
 
 import { RHYTHM_HOURS, heat, renderGauge, renderRing, renderTimeline } from "./charts";
 import { renderClock } from "./clock";
-import { clockText, hm, label, num, shortDate, t, weatherText } from "./i18n";
+import { clockText, hm, known, label, num, shortDate, t, weatherText } from "./i18n";
 import { armingModes, modeText, nightMessage } from "./message";
 import type { DayType, Light, Snapshot } from "./model";
 import { renderScene } from "./scene";
@@ -152,21 +152,19 @@ function breakdown(ctx: Context): string {
     .join(" · ");
 }
 
-function nowLine(ctx: Context): string {
+function nowLine(ctx: Context): TemplateResult | string {
   const { lang, snap } = ctx;
   if (snap.status === "idle" || snap.status === null) return armsText(lang, snap);
-  const parts: string[] = [];
   if (snap.status === "waiting") {
-    if (snap.nextEvent && snap.nextEvent.kind === "start") {
-      parts.push(t(lang, "starts_at", { time: clockText(snap.nextEvent.time) }));
-    }
-  } else {
-    parts.push(breakdown(ctx));
-    if (snap.nextChange !== null) {
-      parts.push(t(lang, "next_change", { time: clockText(snap.nextChange) }));
-    }
+    return snap.nextEvent && snap.nextEvent.kind === "start"
+      ? t(lang, "starts_at", { time: clockText(snap.nextEvent.time) })
+      : "";
   }
-  return parts.filter(Boolean).join(" · ");
+  // The next change has a line of its own, so it never breaks in the middle.
+  return html`<span class="line">${breakdown(ctx)}</span>
+    ${snap.nextChange !== null
+      ? html`<span class="line next">${t(lang, "next_change", { time: clockText(snap.nextChange) })}</span>`
+      : nothing}`;
 }
 
 function stopButton(ctx: Context): TemplateResult | typeof nothing {
@@ -604,8 +602,10 @@ export function renderLearning(ctx: Context, variant: string): TemplateResult | 
   if (variant === "breakdown") {
     const valid = learning.valid;
     const partial = learning.partial ?? 0;
-    const excluded = learning.excluded ?? 0;
-    const total = Math.max(valid + partial + excluded, 1);
+    // The sensor counts as excluded every day that is not valid, the partial
+    // ones included: only the rest is shown apart.
+    const other = Math.max((learning.excluded ?? 0) - partial, 0);
+    const total = Math.max(valid + partial + other, 1);
     const atypical = [...snap.model.atypical.weekday, ...snap.model.atypical.weekend].sort();
     const facts: string[] = [];
     if (learning.firstDay) facts.push(t(lang, "since", { date: shortDate(lang, learning.firstDay) }));
@@ -621,17 +621,21 @@ export function renderLearning(ctx: Context, variant: string): TemplateResult | 
       html`<div
           class="days"
           role="img"
-          aria-label=${t(lang, "breakdown_label", { valid, partial, excluded })}
+          aria-label=${t(lang, other > 0 ? "breakdown_label_other" : "breakdown_label", { valid, partial, other })}
           @click=${ctx.open("learning_days")}
         >
           <i class="valid" style="width:${((valid / total) * 100).toFixed(1)}%"></i
           ><i class="partial" style="width:${((partial / total) * 100).toFixed(1)}%"></i
-          ><i class="excluded" style="width:${((excluded / total) * 100).toFixed(1)}%"></i>
+          >${other > 0
+            ? html`<i class="excluded" style="width:${((other / total) * 100).toFixed(1)}%"></i>`
+            : nothing}
         </div>
         <div class="legend">
           <span><i class="valid"></i><b>${num(lang, valid)}</b> ${t(lang, "days_valid")}</span>
           <span><i class="partial"></i><b>${num(lang, partial)}</b> ${t(lang, "days_partial")}</span>
-          <span><i class="excluded"></i><b>${num(lang, excluded)}</b> ${t(lang, "days_excluded")}</span>
+          ${other > 0
+            ? html`<span><i class="excluded"></i><b>${num(lang, other)}</b> ${t(lang, "days_other")}</span>`
+            : nothing}
         </div>
         <div class="sub">${facts.join(" · ")}</div>
         ${atypical.length
@@ -645,6 +649,15 @@ export function renderLearning(ctx: Context, variant: string): TemplateResult | 
     );
   }
   const reactions = deterrence.reactions ?? 0;
+  let reactionLine = t(lang, "reactions_tonight");
+  if (reactions > 0 && deterrence.last !== null) {
+    const facade = deterrence.facade;
+    reactionLine = t(lang, "last_reaction", { time: clockText(deterrence.last) });
+    if (facade) {
+      const key = `facade_${facade}`;
+      reactionLine += ` · ${known(key) ? t(lang, key as "facade_front") : facade}`;
+    }
+  }
   return html`<div class="grid three learning tiles">
     <div
       class="tile"
@@ -690,9 +703,7 @@ export function renderLearning(ctx: Context, variant: string): TemplateResult | 
       <div class="label"><span>${t(lang, "deterrence")}</span></div>
       <div class="figure"><b>${num(lang, reactions)}</b></div>
       <div class="sub">
-        ${reactions === 1
-          ? t(lang, "reactions_tonight_one")
-          : t(lang, "reactions_tonight", { count: num(lang, reactions) })}
+        ${reactionLine}
       </div>
     </div>
   </div>`;

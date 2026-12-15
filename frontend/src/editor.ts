@@ -12,6 +12,7 @@ import {
   VARIANTS,
   DEFAULT_TABS,
   controlsOf,
+  modeInHeader,
   layoutOf,
   presetOf,
   sectionsOf,
@@ -572,6 +573,7 @@ export class LumaPresenceCardEditor extends LitElement {
     if (!sections.some((section) => section.name === "controls")) return nothing;
     const lang = this._lang;
     const shown = controlsOf(this._config as CardConfig, this._controlsVariant());
+    const inHeader = modeInHeader(this._config as CardConfig);
     return html`<details class="group" open>
       <summary>${t(lang, "ed_controls")}</summary>
       <p class="hint">${t(lang, "ed_controls_hint")}</p>
@@ -586,7 +588,11 @@ export class LumaPresenceCardEditor extends LitElement {
                 @change=${(event: Event) =>
                   this._toggleControl(key, (event.target as HTMLInputElement).checked)}
               />
-              <span>${t(lang, `ctl_${key}` as TextKey)}</span>
+              <span
+                >${t(lang, `ctl_${key}` as TextKey)}${key === "mode" && inHeader
+                  ? html` <small class="note">${t(lang, "ed_in_header")}</small>`
+                  : nothing}</span
+              >
             </label>`,
         )}
       </div>
@@ -1160,6 +1166,11 @@ export class LumaPresenceCardEditor extends LitElement {
       gap: 8px;
       min-height: 32px;
       cursor: pointer;
+    }
+    .check .note {
+      display: block;
+      font-size: 11px;
+      color: var(--ed-muted);
     }
     .check input {
       width: 18px;

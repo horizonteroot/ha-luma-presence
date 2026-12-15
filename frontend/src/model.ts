@@ -91,7 +91,7 @@ export interface Snapshot {
     active: boolean | null;
     paused: boolean | null;
   };
-  deterrence: { last: number | null; reactions: number | null; active: boolean };
+  deterrence: { last: number | null; facade: string | null; reactions: number | null; active: boolean };
   alarm: { id: string | null; state: string | null; control: boolean; states: string[] };
   delayedStart: boolean | null;
   delayedEnd: boolean | null;
@@ -364,6 +364,7 @@ export function snapshot(
     },
     deterrence: {
       last: deterrence ? instant(deterrence.state) : null,
+      facade: typeof deterrenceAttributes.facade === "string" ? deterrenceAttributes.facade : null,
       reactions: finite(deterrenceAttributes.reactions_tonight),
       active: deterrenceAttributes.active === true,
     },

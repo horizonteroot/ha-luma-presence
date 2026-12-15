@@ -1,4 +1,4 @@
-var e,t,i,a,n,s;const o=globalThis,r=o.ShadowRoot&&(void 0===o.ShadyCSS||o.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,l=Symbol(),d=new WeakMap;let c=class{constructor(e,t,i){if(this._$cssResult$=!0,i!==l)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=e,this.t=t}get styleSheet(){let e=this.o;const t=this.t;if(r&&void 0===e){const i=void 0!==t&&1===t.length;i&&(e=d.get(t)),void 0===e&&((this.o=e=new CSSStyleSheet).replaceSync(this.cssText),i&&d.set(t,e))}return e}toString(){return this.cssText}};const p=(e,...t)=>{const i=1===e.length?e[0]:t.reduce((t,i,a)=>t+(e=>{if(!0===e._$cssResult$)return e.cssText;if("number"==typeof e)return e;throw Error("Value passed to 'css' function must be a 'css' function result: "+e+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(i)+e[a+1],e[0]);return new c(i,e,l)},h=r?e=>e:e=>e instanceof CSSStyleSheet?(e=>{let t="";for(const i of e.cssRules)t+=i.cssText;return(e=>new c("string"==typeof e?e:e+"",void 0,l))(t)})(e):e,{is:u,defineProperty:m,getOwnPropertyDescriptor:g,getOwnPropertyNames:_,getOwnPropertySymbols:v,getPrototypeOf:f}=Object,b=globalThis,w=b.trustedTypes,y=w?w.emptyScript:"",x=b.reactiveElementPolyfillSupport,$=(e,t)=>e,k={toAttribute(e,t){switch(t){case Boolean:e=e?y:null;break;case Object:case Array:e=null==e?e:JSON.stringify(e)}return e},fromAttribute(e,t){let i=e;switch(t){case Boolean:i=null!==e;break;case Number:i=null===e?null:Number(e);break;case Object:case Array:try{i=JSON.parse(e)}catch(e){i=null}}return i}},A=(e,t)=>!u(e,t),E={attribute:!0,type:String,converter:k,reflect:!1,useDefault:!1,hasChanged:A};null!==(e=Symbol.metadata)&&void 0!==e||(Symbol.metadata=Symbol("metadata")),null!==(t=b.litPropertyMetadata)&&void 0!==t||(b.litPropertyMetadata=new WeakMap);let S=class extends HTMLElement{static addInitializer(e){var t;this._$Ei(),(null!==(t=this.l)&&void 0!==t?t:this.l=[]).push(e)}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(e,t=E){if(t.state&&(t.attribute=!1),this._$Ei(),this.prototype.hasOwnProperty(e)&&((t=Object.create(t)).wrapped=!0),this.elementProperties.set(e,t),!t.noAccessor){const i=Symbol(),a=this.getPropertyDescriptor(e,i,t);void 0!==a&&m(this.prototype,e,a)}}static getPropertyDescriptor(e,t,i){var a;const{get:n,set:s}=null!==(a=g(this.prototype,e))&&void 0!==a?a:{get(){return this[t]},set(e){this[t]=e}};return{get:n,set(t){const a=null==n?void 0:n.call(this);null==s||s.call(this,t),this.requestUpdate(e,a,i)},configurable:!0,enumerable:!0}}static getPropertyOptions(e){var t;return null!==(t=this.elementProperties.get(e))&&void 0!==t?t:E}static _$Ei(){if(this.hasOwnProperty($("elementProperties")))return;const e=f(this);e.finalize(),void 0!==e.l&&(this.l=[...e.l]),this.elementProperties=new Map(e.elementProperties)}static finalize(){if(this.hasOwnProperty($("finalized")))return;if(this.finalized=!0,this._$Ei(),this.hasOwnProperty($("properties"))){const e=this.properties,t=[..._(e),...v(e)];for(const i of t)this.createProperty(i,e[i])}const e=this[Symbol.metadata];if(null!==e){const t=litPropertyMetadata.get(e);if(void 0!==t)for(const[e,i]of t)this.elementProperties.set(e,i)}this._$Eh=new Map;for(const[e,t]of this.elementProperties){const i=this._$Eu(e,t);void 0!==i&&this._$Eh.set(i,e)}this.elementStyles=this.finalizeStyles(this.styles)}static finalizeStyles(e){const t=[];if(Array.isArray(e)){const i=new Set(e.flat(1/0).reverse());for(const e of i)t.unshift(h(e))}else void 0!==e&&t.push(h(e));return t}static _$Eu(e,t){const i=t.attribute;return!1===i?void 0:"string"==typeof i?i:"string"==typeof e?e.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=!1,this.hasUpdated=!1,this._$Em=null,this._$Ev()}_$Ev(){var e;this._$ES=new Promise(e=>this.enableUpdating=e),this._$AL=new Map,this._$E_(),this.requestUpdate(),null===(e=this.constructor.l)||void 0===e||e.forEach(e=>e(this))}addController(e){var t,i;(null!==(t=this._$EO)&&void 0!==t?t:this._$EO=new Set).add(e),void 0!==this.renderRoot&&this.isConnected&&(null===(i=e.hostConnected)||void 0===i||i.call(e))}removeController(e){var t;null===(t=this._$EO)||void 0===t||t.delete(e)}_$E_(){const e=new Map,t=this.constructor.elementProperties;for(const i of t.keys())this.hasOwnProperty(i)&&(e.set(i,this[i]),delete this[i]);e.size>0&&(this._$Ep=e)}createRenderRoot(){var e;const t=null!==(e=this.shadowRoot)&&void 0!==e?e:this.attachShadow(this.constructor.shadowRootOptions);return((e,t)=>{if(r)e.adoptedStyleSheets=t.map(e=>e instanceof CSSStyleSheet?e:e.styleSheet);else for(const i of t){const t=document.createElement("style"),a=o.litNonce;void 0!==a&&t.setAttribute("nonce",a),t.textContent=i.cssText,e.appendChild(t)}})(t,this.constructor.elementStyles),t}connectedCallback(){var e,t;null!==(e=this.renderRoot)&&void 0!==e||(this.renderRoot=this.createRenderRoot()),this.enableUpdating(!0),null===(t=this._$EO)||void 0===t||t.forEach(e=>{var t;return null===(t=e.hostConnected)||void 0===t?void 0:t.call(e)})}enableUpdating(e){}disconnectedCallback(){var e;null===(e=this._$EO)||void 0===e||e.forEach(e=>{var t;return null===(t=e.hostDisconnected)||void 0===t?void 0:t.call(e)})}attributeChangedCallback(e,t,i){this._$AK(e,i)}_$ET(e,t){var i;const a=this.constructor.elementProperties.get(e),n=this.constructor._$Eu(e,a);if(void 0!==n&&!0===a.reflect){const s=(void 0!==(null===(i=a.converter)||void 0===i?void 0:i.toAttribute)?a.converter:k).toAttribute(t,a.type);this._$Em=e,null==s?this.removeAttribute(n):this.setAttribute(n,s),this._$Em=null}}_$AK(e,t){var i,a,n;const s=this.constructor,o=s._$Eh.get(e);if(void 0!==o&&this._$Em!==o){const e=s.getPropertyOptions(o),r="function"==typeof e.converter?{fromAttribute:e.converter}:void 0!==(null===(i=e.converter)||void 0===i?void 0:i.fromAttribute)?e.converter:k;this._$Em=o;const l=r.fromAttribute(t,e.type);this[o]=null!==(n=null!=l?l:null===(a=this._$Ej)||void 0===a?void 0:a.get(o))&&void 0!==n?n:l,this._$Em=null}}requestUpdate(e,t,i,a=!1,n){var s,o;if(void 0!==e){const r=this.constructor;if(!1===a&&(n=this[e]),null!=i||(i=r.getPropertyOptions(e)),!((null!==(s=i.hasChanged)&&void 0!==s?s:A)(n,t)||i.useDefault&&i.reflect&&n===(null===(o=this._$Ej)||void 0===o?void 0:o.get(e))&&!this.hasAttribute(r._$Eu(e,i))))return;this.C(e,t,i)}!1===this.isUpdatePending&&(this._$ES=this._$EP())}C(e,t,{useDefault:i,reflect:a,wrapped:n},s){var o,r,l;i&&!(null!==(o=this._$Ej)&&void 0!==o?o:this._$Ej=new Map).has(e)&&(this._$Ej.set(e,null!==(r=null!=s?s:t)&&void 0!==r?r:this[e]),!0!==n||void 0!==s)||(this._$AL.has(e)||(this.hasUpdated||i||(t=void 0),this._$AL.set(e,t)),!0===a&&this._$Em!==e&&(null!==(l=this._$Eq)&&void 0!==l?l:this._$Eq=new Set).add(e))}async _$EP(){this.isUpdatePending=!0;try{await this._$ES}catch(e){Promise.reject(e)}const e=this.scheduleUpdate();return null!=e&&await e,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){var e,t;if(!this.isUpdatePending)return;if(!this.hasUpdated){if(null!==(e=this.renderRoot)&&void 0!==e||(this.renderRoot=this.createRenderRoot()),this._$Ep){for(const[e,t]of this._$Ep)this[e]=t;this._$Ep=void 0}const t=this.constructor.elementProperties;if(t.size>0)for(const[e,i]of t){const{wrapped:t}=i,a=this[e];!0!==t||this._$AL.has(e)||void 0===a||this.C(e,void 0,i,a)}}let i=!1;const a=this._$AL;try{i=this.shouldUpdate(a),i?(this.willUpdate(a),null===(t=this._$EO)||void 0===t||t.forEach(e=>{var t;return null===(t=e.hostUpdate)||void 0===t?void 0:t.call(e)}),this.update(a)):this._$EM()}catch(a){throw i=!1,this._$EM(),a}i&&this._$AE(a)}willUpdate(e){}_$AE(e){var t;null===(t=this._$EO)||void 0===t||t.forEach(e=>{var t;return null===(t=e.hostUpdated)||void 0===t?void 0:t.call(e)}),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(e)),this.updated(e)}_$EM(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(e){return!0}update(e){this._$Eq&&(this._$Eq=this._$Eq.forEach(e=>this._$ET(e,this[e]))),this._$EM()}updated(e){}firstUpdated(e){}};S.elementStyles=[],S.shadowRootOptions={mode:"open"},S[$("elementProperties")]=new Map,S[$("finalized")]=new Map,null==x||x({ReactiveElement:S}),(null!==(i=b.reactiveElementVersions)&&void 0!==i?i:b.reactiveElementVersions=[]).push("2.1.2");const M=globalThis,C=e=>e,L=M.trustedTypes,z=L?L.createPolicy("lit-html",{createHTML:e=>e}):void 0,T="$lit$",P=`lit$${Math.random().toFixed(9).slice(2)}$`,O="?"+P,F=`<${O}>`,j=document,D=()=>j.createComment(""),N=e=>null===e||"object"!=typeof e&&"function"!=typeof e,R=Array.isArray,q="[ \t\n\f\r]",H=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,U=/-->/g,I=/>/g,B=RegExp(`>|${q}(?:([^\\s"'>=/]+)(${q}*=${q}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`,"g"),W=/'/g,V=/"/g,G=/^(?:script|style|textarea|title)$/i,K=e=>(t,...i)=>({_$litType$:e,strings:t,values:i}),J=K(1),Y=K(2),Q=Symbol.for("lit-noChange"),X=Symbol.for("lit-nothing"),Z=new WeakMap,ee=j.createTreeWalker(j,129);function te(e,t){if(!R(e)||!e.hasOwnProperty("raw"))throw Error("invalid template strings array");return void 0!==z?z.createHTML(t):t}const ie=(e,t)=>{const i=e.length-1,a=[];let n,s=2===t?"<svg>":3===t?"<math>":"",o=H;for(let t=0;t<i;t++){const i=e[t];let r,l,d=-1,c=0;for(;c<i.length&&(o.lastIndex=c,l=o.exec(i),null!==l);)c=o.lastIndex,o===H?"!--"===l[1]?o=U:void 0!==l[1]?o=I:void 0!==l[2]?(G.test(l[2])&&(n=RegExp("</"+l[2],"g")),o=B):void 0!==l[3]&&(o=B):o===B?">"===l[0]?(o=null!=n?n:H,d=-1):void 0===l[1]?d=-2:(d=o.lastIndex-l[2].length,r=l[1],o=void 0===l[3]?B:'"'===l[3]?V:W):o===V||o===W?o=B:o===U||o===I?o=H:(o=B,n=void 0);const p=o===B&&e[t+1].startsWith("/>")?" ":"";s+=o===H?i+F:d>=0?(a.push(r),i.slice(0,d)+T+i.slice(d)+P+p):i+P+(-2===d?t:p)}return[te(e,s+(e[i]||"<?>")+(2===t?"</svg>":3===t?"</math>":"")),a]};class ae{constructor({strings:e,_$litType$:t},i){let a;this.parts=[];let n=0,s=0;const o=e.length-1,r=this.parts,[l,d]=ie(e,t);if(this.el=ae.createElement(l,i),ee.currentNode=this.el.content,2===t||3===t){const e=this.el.content.firstChild;e.replaceWith(...e.childNodes)}for(;null!==(a=ee.nextNode())&&r.length<o;){if(1===a.nodeType){if(a.hasAttributes())for(const e of a.getAttributeNames())if(e.endsWith(T)){const t=d[s++],i=a.getAttribute(e).split(P),o=/([.?@])?(.*)/.exec(t);r.push({type:1,index:n,name:o[2],strings:i,ctor:"."===o[1]?le:"?"===o[1]?de:"@"===o[1]?ce:re}),a.removeAttribute(e)}else e.startsWith(P)&&(r.push({type:6,index:n}),a.removeAttribute(e));if(G.test(a.tagName)){const e=a.textContent.split(P),t=e.length-1;if(t>0){a.textContent=L?L.emptyScript:"";for(let i=0;i<t;i++)a.append(e[i],D()),ee.nextNode(),r.push({type:2,index:++n});a.append(e[t],D())}}}else if(8===a.nodeType)if(a.data===O)r.push({type:2,index:n});else{let e=-1;for(;-1!==(e=a.data.indexOf(P,e+1));)r.push({type:7,index:n}),e+=P.length-1}n++}}static createElement(e,t){const i=j.createElement("template");return i.innerHTML=e,i}}function ne(e,t,i=e,a){var n,s,o;if(t===Q)return t;let r=void 0!==a?null===(n=i._$Co)||void 0===n?void 0:n[a]:i._$Cl;const l=N(t)?void 0:t._$litDirective$;return(null==r?void 0:r.constructor)!==l&&(null===(s=null==r?void 0:r._$AO)||void 0===s||s.call(r,!1),void 0===l?r=void 0:(r=new l(e),r._$AT(e,i,a)),void 0!==a?(null!==(o=i._$Co)&&void 0!==o?o:i._$Co=[])[a]=r:i._$Cl=r),void 0!==r&&(t=ne(e,r._$AS(e,t.values),r,a)),t}class se{constructor(e,t){this._$AV=[],this._$AN=void 0,this._$AD=e,this._$AM=t}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(e){var t;const{el:{content:i},parts:a}=this._$AD,n=(null!==(t=null==e?void 0:e.creationScope)&&void 0!==t?t:j).importNode(i,!0);ee.currentNode=n;let s=ee.nextNode(),o=0,r=0,l=a[0];for(;void 0!==l;){if(o===l.index){let t;2===l.type?t=new oe(s,s.nextSibling,this,e):1===l.type?t=new l.ctor(s,l.name,l.strings,this,e):6===l.type&&(t=new pe(s,this,e)),this._$AV.push(t),l=a[++r]}o!==(null==l?void 0:l.index)&&(s=ee.nextNode(),o++)}return ee.currentNode=j,n}p(e){let t=0;for(const i of this._$AV)void 0!==i&&(void 0!==i.strings?(i._$AI(e,i,t),t+=i.strings.length-2):i._$AI(e[t])),t++}}class oe{get _$AU(){var e,t;return null!==(t=null===(e=this._$AM)||void 0===e?void 0:e._$AU)&&void 0!==t?t:this._$Cv}constructor(e,t,i,a){var n;this.type=2,this._$AH=X,this._$AN=void 0,this._$AA=e,this._$AB=t,this._$AM=i,this.options=a,this._$Cv=null===(n=null==a?void 0:a.isConnected)||void 0===n||n}get parentNode(){let e=this._$AA.parentNode;const t=this._$AM;return void 0!==t&&11===(null==e?void 0:e.nodeType)&&(e=t.parentNode),e}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(e,t=this){e=ne(this,e,t),N(e)?e===X||null==e||""===e?(this._$AH!==X&&this._$AR(),this._$AH=X):e!==this._$AH&&e!==Q&&this._(e):void 0!==e._$litType$?this.$(e):void 0!==e.nodeType?this.T(e):(e=>R(e)||"function"==typeof(null==e?void 0:e[Symbol.iterator]))(e)?this.k(e):this._(e)}O(e){return this._$AA.parentNode.insertBefore(e,this._$AB)}T(e){this._$AH!==e&&(this._$AR(),this._$AH=this.O(e))}_(e){this._$AH!==X&&N(this._$AH)?this._$AA.nextSibling.data=e:this.T(j.createTextNode(e)),this._$AH=e}$(e){var t;const{values:i,_$litType$:a}=e,n="number"==typeof a?this._$AC(e):(void 0===a.el&&(a.el=ae.createElement(te(a.h,a.h[0]),this.options)),a);if((null===(t=this._$AH)||void 0===t?void 0:t._$AD)===n)this._$AH.p(i);else{const e=new se(n,this),t=e.u(this.options);e.p(i),this.T(t),this._$AH=e}}_$AC(e){let t=Z.get(e.strings);return void 0===t&&Z.set(e.strings,t=new ae(e)),t}k(e){R(this._$AH)||(this._$AH=[],this._$AR());const t=this._$AH;let i,a=0;for(const n of e)a===t.length?t.push(i=new oe(this.O(D()),this.O(D()),this,this.options)):i=t[a],i._$AI(n),a++;a<t.length&&(this._$AR(i&&i._$AB.nextSibling,a),t.length=a)}_$AR(e=this._$AA.nextSibling,t){var i;for(null===(i=this._$AP)||void 0===i||i.call(this,!1,!0,t);e!==this._$AB;){const t=C(e).nextSibling;C(e).remove(),e=t}}setConnected(e){var t;void 0===this._$AM&&(this._$Cv=e,null===(t=this._$AP)||void 0===t||t.call(this,e))}}class re{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(e,t,i,a,n){this.type=1,this._$AH=X,this._$AN=void 0,this.element=e,this.name=t,this._$AM=a,this.options=n,i.length>2||""!==i[0]||""!==i[1]?(this._$AH=Array(i.length-1).fill(new String),this.strings=i):this._$AH=X}_$AI(e,t=this,i,a){const n=this.strings;let s=!1;if(void 0===n)e=ne(this,e,t,0),s=!N(e)||e!==this._$AH&&e!==Q,s&&(this._$AH=e);else{const a=e;let o,r;for(e=n[0],o=0;o<n.length-1;o++)r=ne(this,a[i+o],t,o),r===Q&&(r=this._$AH[o]),s||(s=!N(r)||r!==this._$AH[o]),r===X?e=X:e!==X&&(e+=(null!=r?r:"")+n[o+1]),this._$AH[o]=r}s&&!a&&this.j(e)}j(e){e===X?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,null!=e?e:"")}}class le extends re{constructor(){super(...arguments),this.type=3}j(e){this.element[this.name]=e===X?void 0:e}}class de extends re{constructor(){super(...arguments),this.type=4}j(e){this.element.toggleAttribute(this.name,!!e&&e!==X)}}class ce extends re{constructor(e,t,i,a,n){super(e,t,i,a,n),this.type=5}_$AI(e,t=this){var i;if((e=null!==(i=ne(this,e,t,0))&&void 0!==i?i:X)===Q)return;const a=this._$AH,n=e===X&&a!==X||e.capture!==a.capture||e.once!==a.once||e.passive!==a.passive,s=e!==X&&(a===X||n);n&&this.element.removeEventListener(this.name,this,a),s&&this.element.addEventListener(this.name,this,e),this._$AH=e}handleEvent(e){var t,i;"function"==typeof this._$AH?this._$AH.call(null!==(i=null===(t=this.options)||void 0===t?void 0:t.host)&&void 0!==i?i:this.element,e):this._$AH.handleEvent(e)}}class pe{constructor(e,t,i){this.element=e,this.type=6,this._$AN=void 0,this._$AM=t,this.options=i}get _$AU(){return this._$AM._$AU}_$AI(e){ne(this,e)}}const he=M.litHtmlPolyfillSupport;null==he||he(ae,oe),(null!==(a=M.litHtmlVersions)&&void 0!==a?a:M.litHtmlVersions=[]).push("3.3.3");const ue=globalThis;class me extends S{constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0}createRenderRoot(){var e,t;const i=super.createRenderRoot();return null!==(e=(t=this.renderOptions).renderBefore)&&void 0!==e||(t.renderBefore=i.firstChild),i}update(e){const t=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(e),this._$Do=((e,t,i)=>{var a,n;const s=null!==(a=null==i?void 0:i.renderBefore)&&void 0!==a?a:t;let o=s._$litPart$;if(void 0===o){const e=null!==(n=null==i?void 0:i.renderBefore)&&void 0!==n?n:null;s._$litPart$=o=new oe(t.insertBefore(D(),e),e,void 0,null!=i?i:{})}return o._$AI(e),o})(t,this.renderRoot,this.renderOptions)}connectedCallback(){var e;super.connectedCallback(),null===(e=this._$Do)||void 0===e||e.setConnected(!0)}disconnectedCallback(){var e;super.disconnectedCallback(),null===(e=this._$Do)||void 0===e||e.setConnected(!1)}render(){return Q}}me._$litElement$=!0,me.finalized=!0,null===(n=ue.litElementHydrateSupport)||void 0===n||n.call(ue,{LitElement:me});const ge=ue.litElementPolyfillSupport;null==ge||ge({LitElement:me}),(null!==(s=ue.litElementVersions)&&void 0!==s?s:ue.litElementVersions=[]).push("4.2.2");const _e={header:["compact","mode_pills"],now:["facade","clock","status_strip"],figures:["gauges","tiles","ring"],tonight:["timeline","facades","clock"],model:["weekday_weekend","rhythm"],learning:["tiles","breakdown"],chips:["chips"],controls:["quick","full"],message:["message"]},ve=Object.keys(_e),fe=["tonight","model","learning"],be=["all",...fe],we={header:"all",now:"tonight",tonight:"tonight",chips:"tonight",controls:"tonight",message:"tonight",figures:"model",model:"model",learning:"learning"},ye={facade:{layout:"stack",sections:[["header","compact"],["now","facade"],["figures","gauges"],["tonight","timeline"],["learning","tiles"],["chips","chips"],["message","message"]]},clock:{layout:"stack",sections:[["header","mode_pills"],["now","clock"],["figures","tiles"],["tonight","facades"],["controls","quick"],["message","message"]]},insight:{layout:"tabs",sections:[["header","compact"],["now","status_strip"],["figures","ring"],["model","weekday_weekend"],["model","rhythm"],["learning","breakdown"],["message","message"]]}},xe=["facade","clock","insight","custom"],$e=["simulation","mode","late_arrival","night_walks","pause_learning","window","late_end","sequence_start","max_lights","min_lights","stop_behavior","random_start_end","dream_a_night","test_walk","test_deterrence"],ke=["simulation","mode","late_arrival","night_walks","pause_learning","window","max_lights","dream_a_night","test_walk","test_deterrence"];function Ae(e){return"string"==typeof e&&Object.prototype.hasOwnProperty.call(_e,e)}function Ee(e){const t=null==e?void 0:e.preset;return"clock"===t||"insight"===t||"custom"===t?t:"facade"}function Se(e){const t=Ee(e);return ye["custom"===t?"facade":t]}function Me(e){const t=null==e?void 0:e.sections;if(!Array.isArray(t))return Se(e).sections.map(([e,t])=>({name:e,variant:t,hidden:!1}));const i=[];for(const e of t){if(Ae(e)){i.push({name:e,variant:_e[e][0],hidden:!1});continue}if(!e||"object"!=typeof e)continue;const t=e,a=Object.keys(t).find(Ae);if(!a)continue;const n=t[a],s="string"==typeof n&&_e[a].indexOf(n)>=0?n:_e[a][0];i.push({name:a,variant:s,hidden:!0===t.hidden})}return i}function Ce(e){return e.map(e=>e.hidden?{[e.name]:e.variant,hidden:!0}:{[e.name]:e.variant})}function Le(e){const t=null==e?void 0:e.layout;return"stack"===t||"tabs"===t?t:Se(e).layout}function ze(e,t){var i;const a=null===(i=null==e?void 0:e.tabs)||void 0===i?void 0:i[t];return be.indexOf(a)>=0?a:we[t]}function Te(e,t){const i=null==e?void 0:e.controls;return Array.isArray(i)?$e.filter(e=>i.indexOf(e)>=0):"full"===t?$e:ke}const Pe=new Set(["unknown","unavailable","","none"]);function Oe(e,t){if(!e||!t)return;const i=e.states[t];return i&&!Pe.has(i.state)?i:void 0}function Fe(e){if(null==e||""===e)return null;const t=Number(e);return Number.isFinite(t)?t:null}function je(e){if("string"!=typeof e||!e)return null;const t=Date.parse(e);return Number.isFinite(t)?t:null}function De(e){if("string"!=typeof e)return null;const t=/^(\d{1,2}):(\d{2})/.exec(e);if(!t)return null;const i=60*Number(t[1])+Number(t[2]);return i>=0&&i<1440?i:null}function Ne(e){const t=new Date(e);return 60*t.getHours()+t.getMinutes()+t.getSeconds()/60}function Re(e,t,i){return Math.min(Math.max(e,t),i)}const qe={loading:"Loading LumaPresence…",error:"LumaPresence is not available",error_hint:"Check that the integration is set up and loaded.",render_error:"LumaPresence could not draw this card",no_data:"No data yet",title:"LumaPresence",status_idle:"Standing by",status_waiting:"Waiting",status_simulating:"Simulating",status_stopping:"Stopping",status_unknown:"Unknown",mode:"Mode",mode_sun:"Sun",mode_time:"Time",mode_replay:"Replay",mode_dream:"Dream",lights:"lights",lights_one:"light",lights_on:"{on} / {total} lights",lights_total:"{total} lights",facade_front:"Front",facade_rear:"Rear",facade_interior:"Interior",next_change:"Next change {time}",starts_at:"Starts at {time}",ends_at:"Ends at {time}",night_weekday:"Weekday night",night_weekend:"Weekend night",stop:"Stop",arms_away:"Arms with the alarm in away mode",arms_vacation:"Arms with the alarm in vacation mode",arms_away_vacation:"Arms with the alarm in away or vacation mode",arms_alarm:"Arms with the alarm",arms_manual:"Turn the simulation on to start",scene_label:"House at night: {on} of {total} simulation lights on",clock_label:"24-hour clock of the night: window {start} to {end}, now {time}",clock_label_plain:"24-hour clock of the night, now {time}",strip_wait_alarm:"Waiting for the alarm in away mode",strip_wait_alarm_vacation:"Waiting for the alarm in vacation mode",strip_wait_alarm_any:"Waiting for the alarm to be armed",strip_off:"Simulation off",strip_waiting:"Armed · starts at {time}",strip_waiting_plain:"Armed · waiting for the window",strip_simulating:"Simulating · {on} of {total} lights on",strip_stopping:"Stopping · the lights are going off",strip_window:"Next window {start} → {end} · {mode}",strip_window_now:"Window {start} → {end} · {mode}",realism:"Realism",best_of:"best of {count}",minimum:"min {value}",dream_model:"Dream model",model:"Model",nights:"nights",nights_one:"night",weekday:"weekday",weekend:"weekend",split:"{weekday} weekday · {weekend} weekend",min_nights:"min {value} nights",rebuilt:"rebuilt {time}",learning:"Learning",valid_days:"valid days",valid_days_one:"valid day",events:"events",events_count:"{count} events",reason_best_candidate:"The most realistic new night of {count} candidates",reason_best_candidate_plain:"The most realistic new night",reason_low_score:"The best night is below the minimum realism",reason_not_enough_nights:"Not enough learned nights yet",reason_no_window:"No window tonight",realism_label:"Realism {score} out of 100, minimum {minimum}",realism_label_plain:"Realism {score} out of 100",tonight:"Tonight",legend_window:"Window",legend_late:"Late arrival",legend_lights:"Lights on",legend_planned:"Planned",legend_walks:"Night walks",legend_morning:"Morning",window_line:"{start} → {end}",window_late:"late {time}",timeline_label:"Timeline of the night from 16:00 to 08:00",preview:"Preview",of:"{on} of {total}",max_min:"max {max} · min {min}",max_only:"max {max}",weekday_nights:"Weekday nights",weekend_nights:"Weekend nights",first_light:"First light {time}",from_mornings:"from {count} mornings",rhythm:"Evening rhythm",rhythm_label:"Lights on per hour from 17:00 to 02:00, weekday and weekend nights",row_weekday:"Weekday",row_weekend:"Weekend",simulation_lights:"Simulation lights",learned_lights:"Learned lights",deterrence:"Deterrence",reactions_tonight:"{count} reactions tonight",reactions_tonight_one:"1 reaction tonight",days_valid:"valid",days_partial:"partial",days_excluded:"excluded",since:"since {date}",lights_count:"{count} lights",atypical:"Atypical nights left out",breakdown_label:"{valid} valid days, {partial} partial, {excluded} excluded",chip_alarm:"Alarm · {state}",alarm_disarmed:"Disarmed",alarm_armed_away:"Armed away",alarm_armed_home:"Armed home",alarm_armed_night:"Armed night",alarm_armed_vacation:"Armed vacation",alarm_armed_custom_bypass:"Armed custom",alarm_arming:"Arming",alarm_pending:"Pending",alarm_disarming:"Disarming",alarm_triggered:"Triggered",chip_learning_on:"Learning",chip_learning_paused:"Learning paused",chip_learning_simulating:"Learning paused while simulating",chip_random_on:"Random start and end",chip_random_start:"Random start",chip_random_end:"Random end",chip_random_off:"Exact start and end",chip_late_on:"Late arrival on",chip_late_off:"Late arrival off",controls:"Controls",ctl_simulation:"Simulation",ctl_late_arrival:"Late arrival",ctl_night_walks:"Night walks",ctl_pause_learning:"Pause learning",ctl_window:"Window",ctl_late_end:"Late end",ctl_sequence_start:"Walks start",ctl_max_lights:"Max lights",ctl_min_lights:"Min lights",ctl_stop_behavior:"Lights when stopping",ctl_random_start:"Random start",ctl_random_end:"Random end",ctl_dream_a_night:"Dream a night",ctl_test_walk:"Test walk",ctl_test_deterrence:"Test deterrence",ctl_start_time:"Start time",ctl_end_time:"End time",on:"On",off:"Off",sim_by_alarm:"On · alarm {state}",alarm_short_armed_away:"away",alarm_short_armed_vacation:"vacation",alarm_short_armed_home:"home",alarm_short_armed_night:"night",late_line:"Ends {late} instead of {end}",walks_line:"From {time} · every {min}–{max} min",walks_line_plain:"From {time}",learning_line_on:"Learning from the real lights",learning_line_paused:"Nothing is learned",random_start_line:"Up to 30 min after the start",random_end_line:"Up to 30 min after the end",stop_keep_on:"Keep them on",stop_off_now:"Off at once",stop_off_gradual:"Off gradually",stop_keep_if_night:"Keep them on at night",decrease:"One less: {name}",increase:"One more: {name}",confirm_stop:"Stop the simulation?",confirm_stop_hint:"The lights follow the “Lights when stopping” setting.",confirm_deterrence:"Run the deterrence test?",confirm_deterrence_hint:"It switches real lights on now, as if a trigger had fired.",run_test:"Run the test",cancel:"Cancel",failed:"Could not change “{name}”",failed_press:"“{name}” did not work",dismiss:"Dismiss",read_only:"Settings can only be changed by an administrator.",tab_tonight:"Tonight",tab_model:"Model",tab_learning:"Learning",tab_all:"Always",msg_idle_alarm:"Standing by: the simulation arms when the alarm goes into {modes} mode.",msg_idle:"Standing by: the simulation is off.",msg_modes_away:"away",msg_modes_vacation:"vacation",msg_modes_both:"away or vacation",msg_modes_any:"an armed",msg_waiting:"Armed and waiting: the lights start at {time}.",msg_waiting_plain:"Armed and waiting for tonight's window.",msg_simulating:"Simulating in {mode} mode with {on} of {total} lights on.",msg_stopping:"The simulation is stopping and the lights are going off.",msg_window:"Tonight is a {night}; the window runs from {start} to {end}.",msg_window_late:"Tonight is a {night}; the window runs from {start} to {end}, extended for a late arrival.",msg_night_weekday:"weekday night",msg_night_weekend:"weekend night",msg_realism:"Dream picked a night with {score} % realism, the best of {count} candidates.",msg_realism_plain:"Tonight's plan scores {score} % realism.",msg_realism_low:"The best dreamed night scores {score} %, below the minimum of {minimum} %.",msg_model:"The model knows {nights} nights ({weekday} weekday and {weekend} weekend).",msg_weather:"Bad weather: the evening is busier than usual.",msg_walk_next:"The next night walk is at {time}.",msg_walk_from:"Night walks start at {time}.",msg_walk_running:"A night walk is running now.",msg_morning:"The morning lights come on at {time}.",ed_visual:"Visual",ed_code:"Code",ed_code_hint:"The same options, as YAML.",ed_code_invalid:"This is not valid: fix it to apply the change.",ed_entry:"LumaPresence entry",ed_only_entry:"(the only one)",ed_start_from:"Start from",ed_preset_facade:"Facade",ed_preset_facade_hint:"The house at night, gauges and the timeline",ed_preset_clock:"Clock",ed_preset_clock_hint:"A 24-hour clock with quick controls",ed_preset_insight:"Insight",ed_preset_insight_hint:"Tabs with the model and the learning",ed_preset_custom:"Custom",ed_preset_custom_hint:"Your own sections",ed_layout:"Layout",ed_layout_stack:"Stack",ed_layout_stack_hint:"Every section, one under another",ed_layout_tabs:"Tabs",ed_layout_tabs_hint:"Tonight, Model and Learning tabs",ed_hide_empty:"Hide empty sections",ed_hide_empty_hint:"A section with nothing to show disappears instead of showing dashes.",ed_sections:"Sections",ed_sections_hint:"Drag to reorder, pick how each one looks and switch it on or off.",ed_drag:"Drag {name} to move it",ed_move_up:"Move {name} up",ed_move_down:"Move {name} down",ed_remove:"Remove {name}",ed_show:"Show {name}",ed_tab:"Tab of {name}",ed_add:"Add section",ed_add_none:"Every section is already there",ed_controls:"Controls shown",ed_controls_hint:"Only the ticked controls appear in the Controls section.",ed_confirm_stop:"Ask before stopping the simulation",ed_appearance:"Appearance",ed_theme:"Style",ed_theme_glass:"Night (dark)",ed_theme_auto:"Home Assistant theme",ed_language:"Language",ed_language_auto:"Automatic",ed_language_es:"Spanish",ed_language_en:"English",ed_animations:"Animations",ed_animations_hint:"Twinkling stars and windows. Off when the device asks for less motion.",ed_entities:"Entities (advanced)",ed_entities_hint:"Empty: the entities of the entry, found by themselves. Fill one in only to replace it.",sec_header:"Header",sec_now:"Now",sec_figures:"Figures",sec_tonight:"Tonight",sec_model:"Model",sec_learning:"Learning",sec_chips:"Chips",sec_controls:"Controls",sec_message:"Message",var_compact:"Compact",var_mode_pills:"Mode buttons",var_facade:"Facade",var_clock:"Clock",var_status_strip:"Status strip",var_gauges:"Gauges",var_tiles:"Tiles",var_ring:"Ring",var_timeline:"Timeline",var_facades:"Facades",var_weekday_weekend:"Weekday / weekend",var_rhythm:"Rhythm",var_breakdown:"Breakdown",var_chips:"Chips",var_quick:"Quick",var_full:"Full",var_message:"Message",ctl_mode:"Mode",ctl_random_start_end:"Random start and end",picker:"A dashboard for the presence simulation: the house at night, tonight's timeline, realism, the model, and the controls you choose."},He={loading:"Cargando LumaPresence…",error:"LumaPresence no está disponible",error_hint:"Comprueba que la integración está configurada y cargada.",render_error:"LumaPresence no ha podido dibujar esta tarjeta",no_data:"Aún sin datos",title:"LumaPresence",status_idle:"En reposo",status_waiting:"Esperando",status_simulating:"Simulando",status_stopping:"Deteniendo",status_unknown:"Desconocido",mode:"Modo",mode_sun:"Sol",mode_time:"Horario",mode_replay:"Replay",mode_dream:"Dream",lights:"luces",lights_one:"luz",lights_on:"{on} / {total} luces",lights_total:"{total} luces",facade_front:"Delantera",facade_rear:"Trasera",facade_interior:"Interior",next_change:"Próximo cambio {time}",starts_at:"Empieza a las {time}",ends_at:"Termina a las {time}",night_weekday:"Noche de diario",night_weekend:"Noche de fin de semana",stop:"Detener",arms_away:"Se activa con la alarma en modo ausente",arms_vacation:"Se activa con la alarma en modo vacaciones",arms_away_vacation:"Se activa con la alarma en modo ausente o vacaciones",arms_alarm:"Se activa con la alarma",arms_manual:"Enciende la simulación para empezar",scene_label:"Casa de noche: {on} de {total} luces de simulación encendidas",clock_label:"Reloj de 24 horas de la noche: ventana de {start} a {end}, ahora {time}",clock_label_plain:"Reloj de 24 horas de la noche, ahora {time}",strip_wait_alarm:"Esperando la alarma en modo ausente",strip_wait_alarm_vacation:"Esperando la alarma en modo vacaciones",strip_wait_alarm_any:"Esperando a que se arme la alarma",strip_off:"Simulación apagada",strip_waiting:"Activada · empieza a las {time}",strip_waiting_plain:"Activada · esperando la ventana",strip_simulating:"Simulando · {on} de {total} luces encendidas",strip_stopping:"Deteniendo · las luces se están apagando",strip_window:"Próxima ventana {start} → {end} · {mode}",strip_window_now:"Ventana {start} → {end} · {mode}",realism:"Realismo",best_of:"la mejor de {count}",minimum:"mín. {value}",dream_model:"Modelo de Dream",model:"Modelo",nights:"noches",nights_one:"noche",weekday:"de diario",weekend:"de fin de semana",split:"{weekday} de diario · {weekend} de fin de semana",min_nights:"mín. {value} noches",rebuilt:"reconstruido {time}",learning:"Aprendizaje",valid_days:"días válidos",valid_days_one:"día válido",events:"eventos",events_count:"{count} eventos",reason_best_candidate:"La noche nueva más realista de {count} candidatas",reason_best_candidate_plain:"La noche nueva más realista",reason_low_score:"La mejor noche no llega al realismo mínimo",reason_not_enough_nights:"Aún no hay suficientes noches aprendidas",reason_no_window:"Esta noche no hay ventana",realism_label:"Realismo {score} de 100, mínimo {minimum}",realism_label_plain:"Realismo {score} de 100",tonight:"Esta noche",legend_window:"Ventana",legend_late:"Llegada tardía",legend_lights:"Luces encendidas",legend_planned:"Previsto",legend_walks:"Paseos nocturnos",legend_morning:"Mañana",window_line:"{start} → {end}",window_late:"tardía {time}",timeline_label:"Línea de tiempo de la noche, de 16:00 a 08:00",preview:"Vista previa",of:"{on} de {total}",max_min:"máx. {max} · mín. {min}",max_only:"máx. {max}",weekday_nights:"Noches de diario",weekend_nights:"Noches de fin de semana",first_light:"Primera luz {time}",from_mornings:"de {count} mañanas",rhythm:"Ritmo de la tarde",rhythm_label:"Luces encendidas por hora de 17:00 a 02:00, noches de diario y de fin de semana",row_weekday:"Diario",row_weekend:"Fin de semana",simulation_lights:"Luces de simulación",learned_lights:"Luces aprendidas",deterrence:"Disuasión",reactions_tonight:"{count} reacciones esta noche",reactions_tonight_one:"1 reacción esta noche",days_valid:"válidos",days_partial:"parciales",days_excluded:"excluidos",since:"desde el {date}",lights_count:"{count} luces",atypical:"Noches atípicas descartadas",breakdown_label:"{valid} días válidos, {partial} parciales, {excluded} excluidos",chip_alarm:"Alarma · {state}",alarm_disarmed:"Desarmada",alarm_armed_away:"Armada ausente",alarm_armed_home:"Armada en casa",alarm_armed_night:"Armada noche",alarm_armed_vacation:"Armada vacaciones",alarm_armed_custom_bypass:"Armada personalizada",alarm_arming:"Armando",alarm_pending:"Pendiente",alarm_disarming:"Desarmando",alarm_triggered:"Disparada",chip_learning_on:"Aprendiendo",chip_learning_paused:"Aprendizaje en pausa",chip_learning_simulating:"Aprendizaje en pausa mientras simula",chip_random_on:"Inicio y fin aleatorios",chip_random_start:"Inicio aleatorio",chip_random_end:"Fin aleatorio",chip_random_off:"Inicio y fin exactos",chip_late_on:"Llegada tardía activada",chip_late_off:"Llegada tardía desactivada",controls:"Controles",ctl_simulation:"Simulación",ctl_late_arrival:"Llegada tardía",ctl_night_walks:"Paseos nocturnos",ctl_pause_learning:"Pausar aprendizaje",ctl_window:"Ventana",ctl_late_end:"Fin tardío",ctl_sequence_start:"Inicio de paseos",ctl_max_lights:"Máx. luces",ctl_min_lights:"Mín. luces",ctl_stop_behavior:"Luces al detener",ctl_random_start:"Inicio aleatorio",ctl_random_end:"Fin aleatorio",ctl_dream_a_night:"Soñar una noche",ctl_test_walk:"Probar paseo",ctl_test_deterrence:"Probar disuasión",ctl_start_time:"Hora de inicio",ctl_end_time:"Hora de fin",on:"Encendido",off:"Apagado",sim_by_alarm:"Encendida · alarma {state}",alarm_short_armed_away:"ausente",alarm_short_armed_vacation:"vacaciones",alarm_short_armed_home:"en casa",alarm_short_armed_night:"noche",late_line:"Termina a las {late} en vez de a las {end}",walks_line:"Desde las {time} · cada {min}–{max} min",walks_line_plain:"Desde las {time}",learning_line_on:"Aprende de las luces reales",learning_line_paused:"No se aprende nada",random_start_line:"Hasta 30 min después del inicio",random_end_line:"Hasta 30 min después del fin",stop_keep_on:"Dejarlas encendidas",stop_off_now:"Apagarlas ya",stop_off_gradual:"Apagarlas poco a poco",stop_keep_if_night:"Dejarlas si es de noche",decrease:"Una menos: {name}",increase:"Una más: {name}",confirm_stop:"¿Detener la simulación?",confirm_stop_hint:"Las luces siguen el ajuste «Luces al detener».",confirm_deterrence:"¿Lanzar la prueba de disuasión?",confirm_deterrence_hint:"Enciende luces de verdad ahora, como si saltara un disparador.",run_test:"Lanzar la prueba",cancel:"Cancelar",failed:"No se ha podido cambiar «{name}»",failed_press:"«{name}» no ha funcionado",dismiss:"Cerrar",read_only:"Solo un administrador puede cambiar los ajustes.",tab_tonight:"Esta noche",tab_model:"Modelo",tab_learning:"Aprendizaje",tab_all:"Siempre",msg_idle_alarm:"En reposo: la simulación se activa cuando la alarma pasa a modo {modes}.",msg_idle:"En reposo: la simulación está apagada.",msg_modes_away:"ausente",msg_modes_vacation:"vacaciones",msg_modes_both:"ausente o vacaciones",msg_modes_any:"armado",msg_waiting:"Activada y esperando: las luces empiezan a las {time}.",msg_waiting_plain:"Activada y esperando la ventana de esta noche.",msg_simulating:"Simulando en modo {mode} con {on} de {total} luces encendidas.",msg_stopping:"La simulación se está deteniendo y las luces se apagan.",msg_window:"Esta noche es una {night}; la ventana va de {start} a {end}.",msg_window_late:"Esta noche es una {night}; la ventana va de {start} a {end}, alargada por llegada tardía.",msg_night_weekday:"noche de diario",msg_night_weekend:"noche de fin de semana",msg_realism:"Dream ha elegido una noche con un {score} % de realismo, la mejor de {count} candidatas.",msg_realism_plain:"El plan de esta noche tiene un {score} % de realismo.",msg_realism_low:"La mejor noche soñada tiene un {score} %, por debajo del mínimo del {minimum} %.",msg_model:"El modelo conoce {nights} noches ({weekday} de diario y {weekend} de fin de semana).",msg_weather:"Mal tiempo: la tarde tiene más actividad de lo habitual.",msg_walk_next:"El próximo paseo nocturno es a las {time}.",msg_walk_from:"Los paseos nocturnos empiezan a las {time}.",msg_walk_running:"Hay un paseo nocturno en marcha.",msg_morning:"Las luces de la mañana se encienden a las {time}.",ed_visual:"Visual",ed_code:"Código",ed_code_hint:"Las mismas opciones, en YAML.",ed_code_invalid:"No es válido: corrígelo para aplicar el cambio.",ed_entry:"Entrada de LumaPresence",ed_only_entry:"(la única)",ed_start_from:"Empezar con",ed_preset_facade:"Fachada",ed_preset_facade_hint:"La casa de noche, los medidores y la línea de tiempo",ed_preset_clock:"Reloj",ed_preset_clock_hint:"Un reloj de 24 horas con controles rápidos",ed_preset_insight:"Análisis",ed_preset_insight_hint:"Pestañas con el modelo y el aprendizaje",ed_preset_custom:"A medida",ed_preset_custom_hint:"Tus propias secciones",ed_layout:"Disposición",ed_layout_stack:"Apilada",ed_layout_stack_hint:"Todas las secciones, una debajo de otra",ed_layout_tabs:"Pestañas",ed_layout_tabs_hint:"Pestañas Esta noche, Modelo y Aprendizaje",ed_hide_empty:"Ocultar secciones vacías",ed_hide_empty_hint:"Una sección sin nada que enseñar desaparece en vez de mostrar guiones.",ed_sections:"Secciones",ed_sections_hint:"Arrastra para ordenar, elige el aspecto de cada una y enciéndela o apágala.",ed_drag:"Arrastra {name} para moverla",ed_move_up:"Subir {name}",ed_move_down:"Bajar {name}",ed_remove:"Quitar {name}",ed_show:"Mostrar {name}",ed_tab:"Pestaña de {name}",ed_add:"Añadir sección",ed_add_none:"Ya están todas las secciones",ed_controls:"Controles visibles",ed_controls_hint:"En la sección Controles solo aparecen los marcados.",ed_confirm_stop:"Preguntar antes de detener la simulación",ed_appearance:"Apariencia",ed_theme:"Estilo",ed_theme_glass:"Noche (oscuro)",ed_theme_auto:"Tema de Home Assistant",ed_language:"Idioma",ed_language_auto:"Automático",ed_language_es:"Español",ed_language_en:"Inglés",ed_animations:"Animaciones",ed_animations_hint:"Destellos de estrellas y ventanas. Se apagan si el dispositivo pide menos movimiento.",ed_entities:"Entidades (avanzado)",ed_entities_hint:"Vacío: las entidades de la entrada, que se encuentran solas. Rellena una solo para sustituirla.",sec_header:"Cabecera",sec_now:"Ahora",sec_figures:"Cifras",sec_tonight:"Esta noche",sec_model:"Modelo",sec_learning:"Aprendizaje",sec_chips:"Etiquetas",sec_controls:"Controles",sec_message:"Mensaje",var_compact:"Compacta",var_mode_pills:"Botones de modo",var_facade:"Fachada",var_clock:"Reloj",var_status_strip:"Franja de estado",var_gauges:"Medidores",var_tiles:"Recuadros",var_ring:"Anillo",var_timeline:"Línea de tiempo",var_facades:"Fachadas",var_weekday_weekend:"Diario / fin de semana",var_rhythm:"Ritmo",var_breakdown:"Desglose",var_chips:"Etiquetas",var_quick:"Rápidos",var_full:"Completos",var_message:"Mensaje",ctl_mode:"Modo",ctl_random_start_end:"Inicio y fin aleatorios",picker:"Un cuadro de mandos de la simulación de presencia: la casa de noche, la línea de tiempo, el realismo, el modelo y los controles que elijas."},Ue=e=>!!e&&/^(es|en)\b/i.test(e);function Ie(e){return e.toLowerCase().startsWith("es")}function Be(e){var t;return(null===(t=null==e?void 0:e.locale)||void 0===t?void 0:t.language)||(null==e?void 0:e.language)||void 0}function We(e,t){var i;if("es"===t||"en"===t)return t;const a=Be(e);if(Ue(a))return a;const n=null===(i=null==e?void 0:e.config)||void 0===i?void 0:i.language;return Ue(n)?n:"en"}function Ve(e,t,i={}){var a,n;let s=null!==(n=null!==(a=(Ie(e)?He:qe)[t])&&void 0!==a?a:qe[t])&&void 0!==n?n:t;for(const e of Object.keys(i))s=s.split(`{${e}}`).join(String(i[e]));return s}function Ge(e,t,i){return function(e){return Object.prototype.hasOwnProperty.call(qe,e)}(t)?Ve(e,t):i}function Ke(e,t,i=0){if(null==t||!Number.isFinite(t))return"—";const[a,n]=Math.abs(t).toFixed(i).split("."),s=Ie(e);return`${t<0?"−":""}${a.replace(/\B(?=(\d{3})+(?!\d))/g,s?".":",")}${n?(s?",":".")+n:""}`}const Je=e=>String(e).padStart(2,"0");function Ye(e){if(null==e||!Number.isFinite(e))return"—";const t=(Math.floor(e)%1440+1440)%1440;return`${Je(Math.floor(t/60))}:${Je(t%60)}`}function Qe(e){if(null==e||!Number.isFinite(e))return"—";const t=new Date(e);return`${Je(t.getHours())}:${Je(t.getMinutes())}`}const Xe=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],Ze=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];function et(e,t){const i=/^(\d{4})-(\d{2})-(\d{2})/.exec(t||"");if(!i)return"—";const a=(Ie(e)?Ze:Xe)[Number(i[2])-1];return a?`${Number(i[3])} ${a}`:"—"}const tt={"clear-night":["Clear","Despejado"],cloudy:["Cloudy","Nublado"],exceptional:["Exceptional","Excepcional"],fog:["Fog","Niebla"],hail:["Hail","Granizo"],lightning:["Lightning","Tormenta"],"lightning-rainy":["Thunderstorm","Tormenta con lluvia"],partlycloudy:["Partly cloudy","Parcialmente nublado"],pouring:["Pouring","Lluvia intensa"],rainy:["Rainy","Lluvia"],snowy:["Snowy","Nieve"],"snowy-rainy":["Sleet","Aguanieve"],sunny:["Sunny","Soleado"],windy:["Windy","Viento"],"windy-variant":["Windy","Viento"]};function it(e){if(!e.alarm.control||!e.alarm.id)return null;const t=e.alarm.states.indexOf("armed_away")>=0,i=e.alarm.states.indexOf("armed_vacation")>=0;return t&&i?"both":t?"away":i?"vacation":"any"}function at(e,t){return null===t?"—":Ge(e,`mode_${t}`,t)}const nt=960,st=960,ot=6e4,rt=["front","rear","interior"];function lt(e){const t=new Date(e),i=new Date(t.getFullYear(),t.getMonth(),t.getDate(),16,0,0,0);return t.getHours()<8&&i.setDate(i.getDate()-1),i.getTime()}function dt(e){return((e-nt)%1440+1440)%1440}function ct(e){return e?"on"===e.state||"off"!==e.state&&null:null}function pt(e){return"weekday"===e||"weekend"===e?e:null}function ht(e,t){var i;const a=null===(i=e.states[t])||void 0===i?void 0:i.attributes.friendly_name;return"string"==typeof a&&a?a:t.split(".").pop().replace(/_/g," ")}function ut(e,t,i,a,n){var s,o,r,l,d,c,p,h,u,m,g,_,v,f,b,w,y,x,$,k,A,E,S,M,C;const L=t=>Oe(e,i(t)),z=e=>{const t=L(e);return t?Fe(t.state):null},T=Ne(n),P=lt(n),O=null===(s=L("status"))||void 0===s?void 0:s.state,F="idle"===O||"waiting"===O||"simulating"===O||"stopping"===O?O:null,j=L("mode"),D=j?j.state:null,N=(null===(o=L("simulation_lights"))||void 0===o?void 0:o.attributes)||{},R={},q=[];for(const i of rt){const a=null===(r=t.lights)||void 0===r?void 0:r[i],n=Array.isArray(a)&&a.length?a:Array.isArray(N[i])?N[i]:[];R[i]=n.map(t=>{var a;return{id:t,name:ht(e,t),facade:i,on:"on"===(null===(a=e.states[t])||void 0===a?void 0:a.state)}}),q.push(...R[i])}const H=(null===(l=L("context"))||void 0===l?void 0:l.attributes)||{},U=je(null===(d=H.morning_window)||void 0===d?void 0:d.start),I=je(null===(c=H.morning_window)||void 0===c?void 0:c.end),B=L("tonight_plan"),W=function(e,t){var i;const a=null==t?void 0:t.attributes.timeline;if(!Array.isArray(a))return[];const n=De(null===(i=null==t?void 0:t.attributes.window)||void 0===i?void 0:i[1]),s={},o=[];for(const t of a){if(!Array.isArray(t)||t.length<3)continue;const i=De(t[0]),a=String(t[1]);if(null===i)continue;const n=dt(i);"on"===t[2]?void 0===s[a]&&(s[a]=n):void 0!==s[a]&&(n>s[a]&&o.push({target:a,name:ht(e,a),start:s[a],end:n}),delete s[a])}const r=null===n?st:dt(n);for(const t of Object.keys(s))r>s[t]&&o.push({target:t,name:ht(e,t),start:s[t],end:r});return o}(e,B),V=(null==B?void 0:B.attributes.timeline)?{bars:W,preview:!0===B.attributes.preview,source:"string"==typeof B.attributes.source?B.attributes.source:null,score:Fe(B.attributes.score)}:null,G=L("next_event"),K=G?je(G.state):null,J=null===K?null:{time:K,kind:G.attributes.kind||null},Y=De(null===(p=L("start_time"))||void 0===p?void 0:p.state),Q=De(null===(h=L("end_time"))||void 0===h?void 0:h.state),X=De(null===(u=L("late_end_time"))||void 0===u?void 0:u.state),Z=!0===ct(L("late_arrival"));let ee=Y;if(null!==D&&"time"!==D){const t=V&&!V.preview?De(null===(m=B.attributes.window)||void 0===m?void 0:m[0]):null,i=je(null===(g=e.states["sun.sun"])||void 0===g?void 0:g.attributes.next_setting);null!==t?ee=t:J&&"start"===J.kind?ee=Ne(J.time):null!==i&&(ee=Ne(i))}let te=null;if("simulating"===F&&V&&!V.preview){const e=(n-P)/ot,t=W.reduce((e,t)=>e.concat(t.start,t.end),[]).filter(t=>t>e).sort((e,t)=>e-t);t.length&&(te=P+t[0]*ot)}null===te&&J&&"idle"!==F&&(te=J.time);const ie=L("next_sequence"),ae=L("sequence_running"),ne=(a[i("sequence_running")||""]||[]).map(e=>(e[0]-P)/ot),se=[];for(const e of q)for(const t of a[e.id]||[]){const i=(t[0]-P)/ot,a=(t[1]-P)/ot;a>0&&i<st&&a>i&&se.push({target:e.id,name:e.name,start:Math.max(i,0),end:Math.min(a,st)})}const oe=L("realism"),re=L("model"),le=(null==re?void 0:re.attributes)||{},de=le.hourly_profile,ce=e=>{const t=null==de?void 0:de[e];return Array.isArray(t)&&24===t.length?t.map(e=>{var t;return null!==(t=Fe(e))&&void 0!==t?t:0}):null},pe=ce("weekday"),he=ce("weekend"),ue=e=>{var t,i;const a=De(null===(i=null===(t=le.mornings)||void 0===t?void 0:t[e])||void 0===i?void 0:i.first_on);if(null===a)return null;const n=e=>String(e).padStart(2,"0");return`${n(Math.floor(a/60))}:${n(a%60)}`},me=e=>{var t;const i=null===(t=le[e])||void 0===t?void 0:t.atypical_nights;return Array.isArray(i)?i.map(String):[]},ge=L("learning_days"),_e=(null==ge?void 0:ge.attributes)||{},ve=L("last_deterrence"),fe=(null===(_=e.states[i("last_deterrence")||""])||void 0===_?void 0:_.attributes)||{},be=(null===(v=t.alarm)||void 0===v?void 0:v.entity_id)||null;return{now:n,clock:T,status:F,enabled:ct(L("simulation")),mode:D,modes:Array.isArray(null==j?void 0:j.attributes.options)?j.attributes.options:[],lights:q,byFacade:R,lightsOn:q.filter(e=>e.on).length,nightType:pt(H.night_type),weather:"string"==typeof H.weather_condition?H.weather_condition:null,badWeather:!0===H.bad_weather,window:{start:ee,end:Q,lateEnd:X,late:Z},morning:null!==U&&null!==I?{start:Ne(U),end:Ne(I)}:null,nextEvent:J,nextChange:te,sequences:{enabled:ct(L("sequences")),start:De(null===(f=L("sequence_start_time"))||void 0===f?void 0:f.state),min:z("sequence_min_interval"),max:z("sequence_max_interval"),next:ie?je(ie.state):null,running:"on"===(null==ae?void 0:ae.state),past:ne.filter(e=>e>=0&&e<=st)},plan:V,lit:se,realism:{score:oe?Fe(oe.state):null,min:z("dream_min_score"),candidates:Fe(null==oe?void 0:oe.attributes.candidates)||null,reason:"string"==typeof(null==oe?void 0:oe.attributes.reason)?oe.attributes.reason:null,source:"string"==typeof(null==oe?void 0:oe.attributes.source)?oe.attributes.source:null},model:{nights:re?Fe(re.state):null,weekday:Fe(null===(b=le.weekday)||void 0===b?void 0:b.nights),weekend:Fe(null===(w=le.weekend)||void 0===w?void 0:w.nights),minDays:z("dream_min_days"),builtAt:je(le.built_at),firstOn:{weekday:ue("weekday"),weekend:ue("weekend")},mornings:{weekday:Fe(null===(x=null===(y=le.mornings)||void 0===y?void 0:y.weekday)||void 0===x?void 0:x.nights),weekend:Fe(null===(k=null===($=le.mornings)||void 0===$?void 0:$.weekend)||void 0===k?void 0:k.nights)},atypical:{weekday:me("weekday"),weekend:me("weekend")},hourly:pe&&he?{weekday:pe,weekend:he}:null},learning:{valid:ge?Fe(ge.state):null,partial:Fe(_e.partial_days),excluded:Fe(_e.excluded_days),events:Fe(_e.events),firstDay:"string"==typeof _e.first_day?_e.first_day:null,lights:z("learning_lights"),simulationLights:null!==(A=z("simulation_lights"))&&void 0!==A?A:q.length||null,active:ct(L("learning_active")),paused:ct(L("learning_paused"))},deterrence:{last:ve?je(ve.state):null,reactions:Fe(fe.reactions_tonight),active:!0===fe.active},alarm:{id:be,state:null!==(S=null===(E=Oe(e,be))||void 0===E?void 0:E.state)&&void 0!==S?S:null,control:!0===(null===(M=t.alarm)||void 0===M?void 0:M.control),states:Array.isArray(null===(C=t.alarm)||void 0===C?void 0:C.activate_states)?t.alarm.activate_states:[]},delayedStart:ct(L("delayed_start")),delayedEnd:ct(L("delayed_end")),maxLights:z("max_lights"),minLights:z("min_lights")}}const mt=84;function gt(e,t){const i=Math.PI*(1-Re(e,0,1));return[100+t*Math.cos(i),100-t*Math.sin(i)]}function _t(e){const[t,i]=gt(0,mt),[a,n]=gt(e,mt);return`M${t.toFixed(2)} ${i.toFixed(2)}A84 84 0 0 1 ${a.toFixed(2)} ${n.toFixed(2)}`}const vt=e=>8+Re(e,0,st)/st*624;function ft(e,t){const i=dt(e);let a=dt(t);return i>=st?null:(a<=i&&(a=st),[i,Math.min(a,st)])}const bt=[17,18,19,20,21,22,23,0,1];const wt=120,yt=88;function xt(e,t){const i=t/1440*2*Math.PI;return[wt+e*Math.sin(i),wt-e*Math.cos(i)]}function $t(e,t,i){const a=((i-t)%1440+1440)%1440;if(a<=0)return"";const[n,s]=xt(e,t),[o,r]=xt(e,t+Math.min(a,1439.5));return`M${n.toFixed(2)} ${s.toFixed(2)}A${e} ${e} 0 ${a>720?1:0} 1 ${o.toFixed(2)} ${r.toFixed(2)}`}const kt=100,At=140,Et=[[158,kt],[218,kt],[126,At],[250,At],[126,kt],[250,kt],[158,At],[218,At]],St=[[176,70],[212,70],[150,78],[238,78]],Mt=[72,328,40,360,96,304],Ct=[[22,20,1.1],[58,46,.8],[84,14,1.3],[118,34,.9],[146,12,1],[38,78,.8],[96,66,1],[232,18,.9],[262,40,1.2],[290,14,.8],[372,20,1],[386,62,.9],[352,84,.8],[16,112,.9],[66,104,.7],[310,70,.7],[278,62,.8],[196,22,.7]];function Lt(e){const{front:t,rear:i,interior:a,open:n}=e,s=i.filter(e=>e.on).length,o=a.filter(e=>e.on).length,r=i.length?s/i.length:0,l=a.length?o/a.length:0;return J`<svg class="scene" viewBox="0 0 ${400} ${196}" aria-hidden="true" focusable="false">
+var e,t,a,i,n,s;const o=globalThis,r=o.ShadowRoot&&(void 0===o.ShadyCSS||o.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,l=Symbol(),d=new WeakMap;let c=class{constructor(e,t,a){if(this._$cssResult$=!0,a!==l)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=e,this.t=t}get styleSheet(){let e=this.o;const t=this.t;if(r&&void 0===e){const a=void 0!==t&&1===t.length;a&&(e=d.get(t)),void 0===e&&((this.o=e=new CSSStyleSheet).replaceSync(this.cssText),a&&d.set(t,e))}return e}toString(){return this.cssText}};const p=(e,...t)=>{const a=1===e.length?e[0]:t.reduce((t,a,i)=>t+(e=>{if(!0===e._$cssResult$)return e.cssText;if("number"==typeof e)return e;throw Error("Value passed to 'css' function must be a 'css' function result: "+e+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(a)+e[i+1],e[0]);return new c(a,e,l)},h=r?e=>e:e=>e instanceof CSSStyleSheet?(e=>{let t="";for(const a of e.cssRules)t+=a.cssText;return(e=>new c("string"==typeof e?e:e+"",void 0,l))(t)})(e):e,{is:u,defineProperty:m,getOwnPropertyDescriptor:g,getOwnPropertyNames:_,getOwnPropertySymbols:v,getPrototypeOf:f}=Object,b=globalThis,w=b.trustedTypes,y=w?w.emptyScript:"",x=b.reactiveElementPolyfillSupport,$=(e,t)=>e,k={toAttribute(e,t){switch(t){case Boolean:e=e?y:null;break;case Object:case Array:e=null==e?e:JSON.stringify(e)}return e},fromAttribute(e,t){let a=e;switch(t){case Boolean:a=null!==e;break;case Number:a=null===e?null:Number(e);break;case Object:case Array:try{a=JSON.parse(e)}catch(e){a=null}}return a}},A=(e,t)=>!u(e,t),E={attribute:!0,type:String,converter:k,reflect:!1,useDefault:!1,hasChanged:A};null!==(e=Symbol.metadata)&&void 0!==e||(Symbol.metadata=Symbol("metadata")),null!==(t=b.litPropertyMetadata)&&void 0!==t||(b.litPropertyMetadata=new WeakMap);let S=class extends HTMLElement{static addInitializer(e){var t;this._$Ei(),(null!==(t=this.l)&&void 0!==t?t:this.l=[]).push(e)}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(e,t=E){if(t.state&&(t.attribute=!1),this._$Ei(),this.prototype.hasOwnProperty(e)&&((t=Object.create(t)).wrapped=!0),this.elementProperties.set(e,t),!t.noAccessor){const a=Symbol(),i=this.getPropertyDescriptor(e,a,t);void 0!==i&&m(this.prototype,e,i)}}static getPropertyDescriptor(e,t,a){var i;const{get:n,set:s}=null!==(i=g(this.prototype,e))&&void 0!==i?i:{get(){return this[t]},set(e){this[t]=e}};return{get:n,set(t){const i=null==n?void 0:n.call(this);null==s||s.call(this,t),this.requestUpdate(e,i,a)},configurable:!0,enumerable:!0}}static getPropertyOptions(e){var t;return null!==(t=this.elementProperties.get(e))&&void 0!==t?t:E}static _$Ei(){if(this.hasOwnProperty($("elementProperties")))return;const e=f(this);e.finalize(),void 0!==e.l&&(this.l=[...e.l]),this.elementProperties=new Map(e.elementProperties)}static finalize(){if(this.hasOwnProperty($("finalized")))return;if(this.finalized=!0,this._$Ei(),this.hasOwnProperty($("properties"))){const e=this.properties,t=[..._(e),...v(e)];for(const a of t)this.createProperty(a,e[a])}const e=this[Symbol.metadata];if(null!==e){const t=litPropertyMetadata.get(e);if(void 0!==t)for(const[e,a]of t)this.elementProperties.set(e,a)}this._$Eh=new Map;for(const[e,t]of this.elementProperties){const a=this._$Eu(e,t);void 0!==a&&this._$Eh.set(a,e)}this.elementStyles=this.finalizeStyles(this.styles)}static finalizeStyles(e){const t=[];if(Array.isArray(e)){const a=new Set(e.flat(1/0).reverse());for(const e of a)t.unshift(h(e))}else void 0!==e&&t.push(h(e));return t}static _$Eu(e,t){const a=t.attribute;return!1===a?void 0:"string"==typeof a?a:"string"==typeof e?e.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=!1,this.hasUpdated=!1,this._$Em=null,this._$Ev()}_$Ev(){var e;this._$ES=new Promise(e=>this.enableUpdating=e),this._$AL=new Map,this._$E_(),this.requestUpdate(),null===(e=this.constructor.l)||void 0===e||e.forEach(e=>e(this))}addController(e){var t,a;(null!==(t=this._$EO)&&void 0!==t?t:this._$EO=new Set).add(e),void 0!==this.renderRoot&&this.isConnected&&(null===(a=e.hostConnected)||void 0===a||a.call(e))}removeController(e){var t;null===(t=this._$EO)||void 0===t||t.delete(e)}_$E_(){const e=new Map,t=this.constructor.elementProperties;for(const a of t.keys())this.hasOwnProperty(a)&&(e.set(a,this[a]),delete this[a]);e.size>0&&(this._$Ep=e)}createRenderRoot(){var e;const t=null!==(e=this.shadowRoot)&&void 0!==e?e:this.attachShadow(this.constructor.shadowRootOptions);return((e,t)=>{if(r)e.adoptedStyleSheets=t.map(e=>e instanceof CSSStyleSheet?e:e.styleSheet);else for(const a of t){const t=document.createElement("style"),i=o.litNonce;void 0!==i&&t.setAttribute("nonce",i),t.textContent=a.cssText,e.appendChild(t)}})(t,this.constructor.elementStyles),t}connectedCallback(){var e,t;null!==(e=this.renderRoot)&&void 0!==e||(this.renderRoot=this.createRenderRoot()),this.enableUpdating(!0),null===(t=this._$EO)||void 0===t||t.forEach(e=>{var t;return null===(t=e.hostConnected)||void 0===t?void 0:t.call(e)})}enableUpdating(e){}disconnectedCallback(){var e;null===(e=this._$EO)||void 0===e||e.forEach(e=>{var t;return null===(t=e.hostDisconnected)||void 0===t?void 0:t.call(e)})}attributeChangedCallback(e,t,a){this._$AK(e,a)}_$ET(e,t){var a;const i=this.constructor.elementProperties.get(e),n=this.constructor._$Eu(e,i);if(void 0!==n&&!0===i.reflect){const s=(void 0!==(null===(a=i.converter)||void 0===a?void 0:a.toAttribute)?i.converter:k).toAttribute(t,i.type);this._$Em=e,null==s?this.removeAttribute(n):this.setAttribute(n,s),this._$Em=null}}_$AK(e,t){var a,i,n;const s=this.constructor,o=s._$Eh.get(e);if(void 0!==o&&this._$Em!==o){const e=s.getPropertyOptions(o),r="function"==typeof e.converter?{fromAttribute:e.converter}:void 0!==(null===(a=e.converter)||void 0===a?void 0:a.fromAttribute)?e.converter:k;this._$Em=o;const l=r.fromAttribute(t,e.type);this[o]=null!==(n=null!=l?l:null===(i=this._$Ej)||void 0===i?void 0:i.get(o))&&void 0!==n?n:l,this._$Em=null}}requestUpdate(e,t,a,i=!1,n){var s,o;if(void 0!==e){const r=this.constructor;if(!1===i&&(n=this[e]),null!=a||(a=r.getPropertyOptions(e)),!((null!==(s=a.hasChanged)&&void 0!==s?s:A)(n,t)||a.useDefault&&a.reflect&&n===(null===(o=this._$Ej)||void 0===o?void 0:o.get(e))&&!this.hasAttribute(r._$Eu(e,a))))return;this.C(e,t,a)}!1===this.isUpdatePending&&(this._$ES=this._$EP())}C(e,t,{useDefault:a,reflect:i,wrapped:n},s){var o,r,l;a&&!(null!==(o=this._$Ej)&&void 0!==o?o:this._$Ej=new Map).has(e)&&(this._$Ej.set(e,null!==(r=null!=s?s:t)&&void 0!==r?r:this[e]),!0!==n||void 0!==s)||(this._$AL.has(e)||(this.hasUpdated||a||(t=void 0),this._$AL.set(e,t)),!0===i&&this._$Em!==e&&(null!==(l=this._$Eq)&&void 0!==l?l:this._$Eq=new Set).add(e))}async _$EP(){this.isUpdatePending=!0;try{await this._$ES}catch(e){Promise.reject(e)}const e=this.scheduleUpdate();return null!=e&&await e,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){var e,t;if(!this.isUpdatePending)return;if(!this.hasUpdated){if(null!==(e=this.renderRoot)&&void 0!==e||(this.renderRoot=this.createRenderRoot()),this._$Ep){for(const[e,t]of this._$Ep)this[e]=t;this._$Ep=void 0}const t=this.constructor.elementProperties;if(t.size>0)for(const[e,a]of t){const{wrapped:t}=a,i=this[e];!0!==t||this._$AL.has(e)||void 0===i||this.C(e,void 0,a,i)}}let a=!1;const i=this._$AL;try{a=this.shouldUpdate(i),a?(this.willUpdate(i),null===(t=this._$EO)||void 0===t||t.forEach(e=>{var t;return null===(t=e.hostUpdate)||void 0===t?void 0:t.call(e)}),this.update(i)):this._$EM()}catch(i){throw a=!1,this._$EM(),i}a&&this._$AE(i)}willUpdate(e){}_$AE(e){var t;null===(t=this._$EO)||void 0===t||t.forEach(e=>{var t;return null===(t=e.hostUpdated)||void 0===t?void 0:t.call(e)}),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(e)),this.updated(e)}_$EM(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(e){return!0}update(e){this._$Eq&&(this._$Eq=this._$Eq.forEach(e=>this._$ET(e,this[e]))),this._$EM()}updated(e){}firstUpdated(e){}};S.elementStyles=[],S.shadowRootOptions={mode:"open"},S[$("elementProperties")]=new Map,S[$("finalized")]=new Map,null==x||x({ReactiveElement:S}),(null!==(a=b.reactiveElementVersions)&&void 0!==a?a:b.reactiveElementVersions=[]).push("2.1.2");const M=globalThis,C=e=>e,z=M.trustedTypes,L=z?z.createPolicy("lit-html",{createHTML:e=>e}):void 0,T="$lit$",P=`lit$${Math.random().toFixed(9).slice(2)}$`,O="?"+P,F=`<${O}>`,j=document,D=()=>j.createComment(""),N=e=>null===e||"object"!=typeof e&&"function"!=typeof e,R=Array.isArray,q="[ \t\n\f\r]",H=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,U=/-->/g,I=/>/g,B=RegExp(`>|${q}(?:([^\\s"'>=/]+)(${q}*=${q}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`,"g"),W=/'/g,V=/"/g,G=/^(?:script|style|textarea|title)$/i,K=e=>(t,...a)=>({_$litType$:e,strings:t,values:a}),Y=K(1),J=K(2),Q=Symbol.for("lit-noChange"),X=Symbol.for("lit-nothing"),Z=new WeakMap,ee=j.createTreeWalker(j,129);function te(e,t){if(!R(e)||!e.hasOwnProperty("raw"))throw Error("invalid template strings array");return void 0!==L?L.createHTML(t):t}const ae=(e,t)=>{const a=e.length-1,i=[];let n,s=2===t?"<svg>":3===t?"<math>":"",o=H;for(let t=0;t<a;t++){const a=e[t];let r,l,d=-1,c=0;for(;c<a.length&&(o.lastIndex=c,l=o.exec(a),null!==l);)c=o.lastIndex,o===H?"!--"===l[1]?o=U:void 0!==l[1]?o=I:void 0!==l[2]?(G.test(l[2])&&(n=RegExp("</"+l[2],"g")),o=B):void 0!==l[3]&&(o=B):o===B?">"===l[0]?(o=null!=n?n:H,d=-1):void 0===l[1]?d=-2:(d=o.lastIndex-l[2].length,r=l[1],o=void 0===l[3]?B:'"'===l[3]?V:W):o===V||o===W?o=B:o===U||o===I?o=H:(o=B,n=void 0);const p=o===B&&e[t+1].startsWith("/>")?" ":"";s+=o===H?a+F:d>=0?(i.push(r),a.slice(0,d)+T+a.slice(d)+P+p):a+P+(-2===d?t:p)}return[te(e,s+(e[a]||"<?>")+(2===t?"</svg>":3===t?"</math>":"")),i]};class ie{constructor({strings:e,_$litType$:t},a){let i;this.parts=[];let n=0,s=0;const o=e.length-1,r=this.parts,[l,d]=ae(e,t);if(this.el=ie.createElement(l,a),ee.currentNode=this.el.content,2===t||3===t){const e=this.el.content.firstChild;e.replaceWith(...e.childNodes)}for(;null!==(i=ee.nextNode())&&r.length<o;){if(1===i.nodeType){if(i.hasAttributes())for(const e of i.getAttributeNames())if(e.endsWith(T)){const t=d[s++],a=i.getAttribute(e).split(P),o=/([.?@])?(.*)/.exec(t);r.push({type:1,index:n,name:o[2],strings:a,ctor:"."===o[1]?le:"?"===o[1]?de:"@"===o[1]?ce:re}),i.removeAttribute(e)}else e.startsWith(P)&&(r.push({type:6,index:n}),i.removeAttribute(e));if(G.test(i.tagName)){const e=i.textContent.split(P),t=e.length-1;if(t>0){i.textContent=z?z.emptyScript:"";for(let a=0;a<t;a++)i.append(e[a],D()),ee.nextNode(),r.push({type:2,index:++n});i.append(e[t],D())}}}else if(8===i.nodeType)if(i.data===O)r.push({type:2,index:n});else{let e=-1;for(;-1!==(e=i.data.indexOf(P,e+1));)r.push({type:7,index:n}),e+=P.length-1}n++}}static createElement(e,t){const a=j.createElement("template");return a.innerHTML=e,a}}function ne(e,t,a=e,i){var n,s,o;if(t===Q)return t;let r=void 0!==i?null===(n=a._$Co)||void 0===n?void 0:n[i]:a._$Cl;const l=N(t)?void 0:t._$litDirective$;return(null==r?void 0:r.constructor)!==l&&(null===(s=null==r?void 0:r._$AO)||void 0===s||s.call(r,!1),void 0===l?r=void 0:(r=new l(e),r._$AT(e,a,i)),void 0!==i?(null!==(o=a._$Co)&&void 0!==o?o:a._$Co=[])[i]=r:a._$Cl=r),void 0!==r&&(t=ne(e,r._$AS(e,t.values),r,i)),t}class se{constructor(e,t){this._$AV=[],this._$AN=void 0,this._$AD=e,this._$AM=t}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(e){var t;const{el:{content:a},parts:i}=this._$AD,n=(null!==(t=null==e?void 0:e.creationScope)&&void 0!==t?t:j).importNode(a,!0);ee.currentNode=n;let s=ee.nextNode(),o=0,r=0,l=i[0];for(;void 0!==l;){if(o===l.index){let t;2===l.type?t=new oe(s,s.nextSibling,this,e):1===l.type?t=new l.ctor(s,l.name,l.strings,this,e):6===l.type&&(t=new pe(s,this,e)),this._$AV.push(t),l=i[++r]}o!==(null==l?void 0:l.index)&&(s=ee.nextNode(),o++)}return ee.currentNode=j,n}p(e){let t=0;for(const a of this._$AV)void 0!==a&&(void 0!==a.strings?(a._$AI(e,a,t),t+=a.strings.length-2):a._$AI(e[t])),t++}}class oe{get _$AU(){var e,t;return null!==(t=null===(e=this._$AM)||void 0===e?void 0:e._$AU)&&void 0!==t?t:this._$Cv}constructor(e,t,a,i){var n;this.type=2,this._$AH=X,this._$AN=void 0,this._$AA=e,this._$AB=t,this._$AM=a,this.options=i,this._$Cv=null===(n=null==i?void 0:i.isConnected)||void 0===n||n}get parentNode(){let e=this._$AA.parentNode;const t=this._$AM;return void 0!==t&&11===(null==e?void 0:e.nodeType)&&(e=t.parentNode),e}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(e,t=this){e=ne(this,e,t),N(e)?e===X||null==e||""===e?(this._$AH!==X&&this._$AR(),this._$AH=X):e!==this._$AH&&e!==Q&&this._(e):void 0!==e._$litType$?this.$(e):void 0!==e.nodeType?this.T(e):(e=>R(e)||"function"==typeof(null==e?void 0:e[Symbol.iterator]))(e)?this.k(e):this._(e)}O(e){return this._$AA.parentNode.insertBefore(e,this._$AB)}T(e){this._$AH!==e&&(this._$AR(),this._$AH=this.O(e))}_(e){this._$AH!==X&&N(this._$AH)?this._$AA.nextSibling.data=e:this.T(j.createTextNode(e)),this._$AH=e}$(e){var t;const{values:a,_$litType$:i}=e,n="number"==typeof i?this._$AC(e):(void 0===i.el&&(i.el=ie.createElement(te(i.h,i.h[0]),this.options)),i);if((null===(t=this._$AH)||void 0===t?void 0:t._$AD)===n)this._$AH.p(a);else{const e=new se(n,this),t=e.u(this.options);e.p(a),this.T(t),this._$AH=e}}_$AC(e){let t=Z.get(e.strings);return void 0===t&&Z.set(e.strings,t=new ie(e)),t}k(e){R(this._$AH)||(this._$AH=[],this._$AR());const t=this._$AH;let a,i=0;for(const n of e)i===t.length?t.push(a=new oe(this.O(D()),this.O(D()),this,this.options)):a=t[i],a._$AI(n),i++;i<t.length&&(this._$AR(a&&a._$AB.nextSibling,i),t.length=i)}_$AR(e=this._$AA.nextSibling,t){var a;for(null===(a=this._$AP)||void 0===a||a.call(this,!1,!0,t);e!==this._$AB;){const t=C(e).nextSibling;C(e).remove(),e=t}}setConnected(e){var t;void 0===this._$AM&&(this._$Cv=e,null===(t=this._$AP)||void 0===t||t.call(this,e))}}class re{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(e,t,a,i,n){this.type=1,this._$AH=X,this._$AN=void 0,this.element=e,this.name=t,this._$AM=i,this.options=n,a.length>2||""!==a[0]||""!==a[1]?(this._$AH=Array(a.length-1).fill(new String),this.strings=a):this._$AH=X}_$AI(e,t=this,a,i){const n=this.strings;let s=!1;if(void 0===n)e=ne(this,e,t,0),s=!N(e)||e!==this._$AH&&e!==Q,s&&(this._$AH=e);else{const i=e;let o,r;for(e=n[0],o=0;o<n.length-1;o++)r=ne(this,i[a+o],t,o),r===Q&&(r=this._$AH[o]),s||(s=!N(r)||r!==this._$AH[o]),r===X?e=X:e!==X&&(e+=(null!=r?r:"")+n[o+1]),this._$AH[o]=r}s&&!i&&this.j(e)}j(e){e===X?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,null!=e?e:"")}}class le extends re{constructor(){super(...arguments),this.type=3}j(e){this.element[this.name]=e===X?void 0:e}}class de extends re{constructor(){super(...arguments),this.type=4}j(e){this.element.toggleAttribute(this.name,!!e&&e!==X)}}class ce extends re{constructor(e,t,a,i,n){super(e,t,a,i,n),this.type=5}_$AI(e,t=this){var a;if((e=null!==(a=ne(this,e,t,0))&&void 0!==a?a:X)===Q)return;const i=this._$AH,n=e===X&&i!==X||e.capture!==i.capture||e.once!==i.once||e.passive!==i.passive,s=e!==X&&(i===X||n);n&&this.element.removeEventListener(this.name,this,i),s&&this.element.addEventListener(this.name,this,e),this._$AH=e}handleEvent(e){var t,a;"function"==typeof this._$AH?this._$AH.call(null!==(a=null===(t=this.options)||void 0===t?void 0:t.host)&&void 0!==a?a:this.element,e):this._$AH.handleEvent(e)}}class pe{constructor(e,t,a){this.element=e,this.type=6,this._$AN=void 0,this._$AM=t,this.options=a}get _$AU(){return this._$AM._$AU}_$AI(e){ne(this,e)}}const he=M.litHtmlPolyfillSupport;null==he||he(ie,oe),(null!==(i=M.litHtmlVersions)&&void 0!==i?i:M.litHtmlVersions=[]).push("3.3.3");const ue=globalThis;class me extends S{constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0}createRenderRoot(){var e,t;const a=super.createRenderRoot();return null!==(e=(t=this.renderOptions).renderBefore)&&void 0!==e||(t.renderBefore=a.firstChild),a}update(e){const t=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(e),this._$Do=((e,t,a)=>{var i,n;const s=null!==(i=null==a?void 0:a.renderBefore)&&void 0!==i?i:t;let o=s._$litPart$;if(void 0===o){const e=null!==(n=null==a?void 0:a.renderBefore)&&void 0!==n?n:null;s._$litPart$=o=new oe(t.insertBefore(D(),e),e,void 0,null!=a?a:{})}return o._$AI(e),o})(t,this.renderRoot,this.renderOptions)}connectedCallback(){var e;super.connectedCallback(),null===(e=this._$Do)||void 0===e||e.setConnected(!0)}disconnectedCallback(){var e;super.disconnectedCallback(),null===(e=this._$Do)||void 0===e||e.setConnected(!1)}render(){return Q}}me._$litElement$=!0,me.finalized=!0,null===(n=ue.litElementHydrateSupport)||void 0===n||n.call(ue,{LitElement:me});const ge=ue.litElementPolyfillSupport;null==ge||ge({LitElement:me}),(null!==(s=ue.litElementVersions)&&void 0!==s?s:ue.litElementVersions=[]).push("4.2.2");const _e={header:["compact","mode_pills"],now:["facade","clock","status_strip"],figures:["gauges","tiles","ring"],tonight:["timeline","facades","clock"],model:["weekday_weekend","rhythm"],learning:["tiles","breakdown"],chips:["chips"],controls:["quick","full"],message:["message"]},ve=Object.keys(_e),fe=["tonight","model","learning"],be=["all",...fe],we={header:"all",now:"tonight",tonight:"tonight",chips:"tonight",controls:"tonight",message:"tonight",figures:"model",model:"model",learning:"learning"},ye={facade:{layout:"stack",sections:[["header","compact"],["now","facade"],["figures","gauges"],["tonight","timeline"],["learning","tiles"],["chips","chips"],["message","message"]]},clock:{layout:"stack",sections:[["header","mode_pills"],["now","clock"],["figures","tiles"],["tonight","facades"],["controls","quick"],["message","message"]]},insight:{layout:"tabs",sections:[["header","compact"],["now","status_strip"],["figures","ring"],["model","weekday_weekend"],["model","rhythm"],["learning","breakdown"],["message","message"]]}},xe=["facade","clock","insight","custom"],$e=["simulation","mode","late_arrival","night_walks","pause_learning","window","late_end","sequence_start","max_lights","min_lights","stop_behavior","random_start_end","dream_a_night","test_walk","test_deterrence"],ke=["simulation","mode","late_arrival","night_walks","pause_learning","window","max_lights","dream_a_night","test_walk","test_deterrence"];function Ae(e){return"string"==typeof e&&Object.prototype.hasOwnProperty.call(_e,e)}function Ee(e){const t=null==e?void 0:e.preset;return"clock"===t||"insight"===t||"custom"===t?t:"facade"}function Se(e){const t=Ee(e);return ye["custom"===t?"facade":t]}function Me(e){const t=null==e?void 0:e.sections;if(!Array.isArray(t))return Se(e).sections.map(([e,t])=>({name:e,variant:t,hidden:!1}));const a=[];for(const e of t){if(Ae(e)){a.push({name:e,variant:_e[e][0],hidden:!1});continue}if(!e||"object"!=typeof e)continue;const t=e,i=Object.keys(t).find(Ae);if(!i)continue;const n=t[i],s="string"==typeof n&&_e[i].indexOf(n)>=0?n:_e[i][0];a.push({name:i,variant:s,hidden:!0===t.hidden})}return a}function Ce(e){return e.map(e=>e.hidden?{[e.name]:e.variant,hidden:!0}:{[e.name]:e.variant})}function ze(e){const t=null==e?void 0:e.layout;return"stack"===t||"tabs"===t?t:Se(e).layout}function Le(e,t){var a;const i=null===(a=null==e?void 0:e.tabs)||void 0===a?void 0:a[t];return be.indexOf(i)>=0?i:we[t]}function Te(e){if(!Me(e).some(e=>"header"===e.name&&!e.hidden&&"mode_pills"===e.variant))return!1;if("tabs"!==ze(e))return!0;const t=Le(e,"header");return"all"===t||t===Le(e,"controls")}function Pe(e,t){const a=null==e?void 0:e.controls;return Array.isArray(a)?$e.filter(e=>a.indexOf(e)>=0):"full"===t?$e:ke}const Oe=new Set(["unknown","unavailable","","none"]);function Fe(e,t){if(!e||!t)return;const a=e.states[t];return a&&!Oe.has(a.state)?a:void 0}function je(e){if(null==e||""===e)return null;const t=Number(e);return Number.isFinite(t)?t:null}function De(e){if("string"!=typeof e||!e)return null;const t=Date.parse(e);return Number.isFinite(t)?t:null}function Ne(e){if("string"!=typeof e)return null;const t=/^(\d{1,2}):(\d{2})/.exec(e);if(!t)return null;const a=60*Number(t[1])+Number(t[2]);return a>=0&&a<1440?a:null}function Re(e){const t=new Date(e);return 60*t.getHours()+t.getMinutes()+t.getSeconds()/60}function qe(e,t,a){return Math.min(Math.max(e,t),a)}const He={loading:"Loading LumaPresence…",error:"LumaPresence is not available",error_hint:"Check that the integration is set up and loaded.",render_error:"LumaPresence could not draw this card",no_data:"No data yet",title:"LumaPresence",status_idle:"Standing by",status_waiting:"Waiting",status_simulating:"Simulating",status_stopping:"Stopping",status_unknown:"Unknown",mode:"Mode",mode_sun:"Sun",mode_time:"Time",mode_replay:"Replay",mode_dream:"Dream",lights:"lights",lights_one:"light",lights_on:"{on} / {total} lights",lights_total:"{total} lights",facade_front:"Front",facade_rear:"Rear",facade_interior:"Interior",next_change:"Next change {time}",starts_at:"Starts at {time}",ends_at:"Ends at {time}",night_weekday:"Weekday night",night_weekend:"Weekend night",stop:"Stop",arms_away:"Arms with the alarm in away mode",arms_vacation:"Arms with the alarm in vacation mode",arms_away_vacation:"Arms with the alarm in away or vacation mode",arms_alarm:"Arms with the alarm",arms_manual:"Turn the simulation on to start",scene_label:"House at night: {on} of {total} simulation lights on",clock_label:"24-hour clock of the night: window {start} to {end}, now {time}",clock_label_plain:"24-hour clock of the night, now {time}",strip_wait_alarm:"Waiting for the alarm in away mode",strip_wait_alarm_vacation:"Waiting for the alarm in vacation mode",strip_wait_alarm_any:"Waiting for the alarm to be armed",strip_off:"Simulation off",strip_waiting:"Armed · starts at {time}",strip_waiting_plain:"Armed · waiting for the window",strip_simulating:"Simulating · {on} of {total} lights on",strip_stopping:"Stopping · the lights are going off",strip_window:"Next window {start} → {end} · {mode}",strip_window_now:"Window {start} → {end} · {mode}",realism:"Realism",best_of:"best of {count}",minimum:"min {value}",dream_model:"Dream model",model:"Model",nights:"nights",nights_one:"night",weekday:"weekday",weekend:"weekend",split:"{weekday} weekday · {weekend} weekend",min_nights:"min {value} nights",rebuilt:"rebuilt {time}",learning:"Learning",valid_days:"valid days",valid_days_one:"valid day",events:"events",events_count:"{count} events",reason_best_candidate:"The most realistic new night of {count} candidates",reason_best_candidate_plain:"The most realistic new night",reason_low_score:"The best night is below the minimum realism",reason_not_enough_nights:"Not enough learned nights yet",reason_no_window:"No window tonight",realism_label:"Realism {score} out of 100, minimum {minimum}",realism_label_plain:"Realism {score} out of 100",tonight:"Tonight",legend_window:"Window",legend_late:"Late arrival",legend_lights:"Lights on",legend_planned:"Planned",legend_walks:"Night walks",legend_morning:"Morning",window_line:"{start} → {end}",window_late:"late {time}",timeline_label:"Timeline of the night from 16:00 to 08:00",preview:"Preview",of:"{on} of {total}",max_min:"max {max} · min {min}",max_only:"max {max}",weekday_nights:"Weekday nights",weekend_nights:"Weekend nights",first_light:"First light {time}",from_mornings:"from {count} mornings",rhythm:"Evening rhythm",rhythm_label:"Lights on per hour from 17:00 to 02:00, weekday and weekend nights",row_weekday:"Weekday",row_weekend:"Weekend",simulation_lights:"Simulation lights",learned_lights:"Learned lights",deterrence:"Deterrence",reactions_tonight:"reactions tonight",last_reaction:"last {time}",days_valid:"valid",days_partial:"partial",days_other:"other excluded",since:"since {date}",lights_count:"{count} lights",atypical:"Atypical nights left out",breakdown_label:"{valid} valid days, {partial} partial",breakdown_label_other:"{valid} valid days, {partial} partial, {other} other excluded",chip_alarm:"Alarm · {state}",alarm_disarmed:"Disarmed",alarm_armed_away:"Armed away",alarm_armed_home:"Armed home",alarm_armed_night:"Armed night",alarm_armed_vacation:"Armed vacation",alarm_armed_custom_bypass:"Armed custom",alarm_arming:"Arming",alarm_pending:"Pending",alarm_disarming:"Disarming",alarm_triggered:"Triggered",chip_learning_on:"Learning",chip_learning_paused:"Learning paused",chip_learning_simulating:"Learning paused while simulating",chip_random_on:"Random start and end",chip_random_start:"Random start",chip_random_end:"Random end",chip_random_off:"Exact start and end",chip_late_on:"Late arrival on",chip_late_off:"Late arrival off",controls:"Controls",ctl_simulation:"Simulation",ctl_late_arrival:"Late arrival",ctl_night_walks:"Night walks",ctl_pause_learning:"Pause learning",ctl_window:"Window",ctl_late_end:"Late end",ctl_sequence_start:"Walks start",ctl_max_lights:"Max lights",ctl_min_lights:"Min lights",ctl_stop_behavior:"Lights when stopping",ctl_random_start:"Random start",ctl_random_end:"Random end",ctl_dream_a_night:"Dream a night",ctl_test_walk:"Test walk",ctl_test_deterrence:"Test deterrence",ctl_start_time:"Start time",ctl_end_time:"End time",on:"On",off:"Off",sim_by_alarm:"On · alarm {state}",alarm_short_armed_away:"away",alarm_short_armed_vacation:"vacation",alarm_short_armed_home:"home",alarm_short_armed_night:"night",late_line:"Ends {late} instead of {end}",walks_line:"From {time} · every {min}–{max} min",walks_line_plain:"From {time}",learning_line_on:"Learning from the real lights",learning_line_paused:"Nothing is learned",random_start_line:"Up to 30 min after the start",random_end_line:"Up to 30 min after the end",stop_keep_on:"Keep them on",stop_off_now:"Off at once",stop_off_gradual:"Off gradually",stop_keep_if_night:"Keep them on at night",decrease:"One less: {name}",increase:"One more: {name}",confirm_stop:"Stop the simulation?",confirm_stop_hint:"The lights follow the “Lights when stopping” setting.",confirm_deterrence:"Run the deterrence test?",confirm_deterrence_hint:"It switches real lights on now, as if a trigger had fired.",run_test:"Run the test",cancel:"Cancel",failed:"Could not change “{name}”",failed_press:"“{name}” did not work",dismiss:"Dismiss",read_only:"Settings can only be changed by an administrator.",tab_tonight:"Tonight",tab_model:"Model",tab_learning:"Learning",tab_all:"Always",msg_idle_alarm:"Standing by: the simulation arms when the alarm goes into {modes} mode.",msg_idle:"Standing by: the simulation is off.",msg_modes_away:"away",msg_modes_vacation:"vacation",msg_modes_both:"away or vacation",msg_modes_any:"an armed",msg_waiting:"Armed and waiting: the lights start at {time}.",msg_waiting_plain:"Armed and waiting for tonight's window.",msg_simulating:"Simulating in {mode} mode with {on} of {total} lights on.",msg_stopping:"The simulation is stopping and the lights are going off.",msg_window:"Tonight is a {night}; the window runs from {start} to {end}.",msg_window_late:"Tonight is a {night}; the window runs from {start} to {end}, extended for a late arrival.",msg_night_weekday:"weekday night",msg_night_weekend:"weekend night",msg_realism:"Dream picked a night with {score} % realism, the best of {count} candidates.",msg_realism_plain:"Tonight's plan scores {score} % realism.",msg_realism_low:"The best dreamed night scores {score} %, below the minimum of {minimum} %.",msg_model:"The model knows {nights} nights ({weekday} weekday and {weekend} weekend).",msg_weather:"Bad weather: the evening is busier than usual.",msg_walk_next:"The next night walk is at {time}.",msg_walk_from:"Night walks start at {time}.",msg_walk_running:"A night walk is running now.",msg_morning:"The morning lights come on at {time}.",ed_visual:"Visual",ed_code:"Code",ed_code_hint:"The same options, as YAML.",ed_code_invalid:"This is not valid: fix it to apply the change.",ed_entry:"LumaPresence entry",ed_only_entry:"(the only one)",ed_start_from:"Start from",ed_preset_facade:"Facade",ed_preset_facade_hint:"The house at night, gauges and the timeline",ed_preset_clock:"Clock",ed_preset_clock_hint:"A 24-hour clock with quick controls",ed_preset_insight:"Insight",ed_preset_insight_hint:"Tabs with the model and the learning",ed_preset_custom:"Custom",ed_preset_custom_hint:"Your own sections",ed_layout:"Layout",ed_layout_stack:"Stack",ed_layout_stack_hint:"Every section, one under another",ed_layout_tabs:"Tabs",ed_layout_tabs_hint:"Tonight, Model and Learning tabs",ed_hide_empty:"Hide empty sections",ed_hide_empty_hint:"A section with nothing to show disappears instead of showing dashes.",ed_sections:"Sections",ed_sections_hint:"Drag to reorder, pick how each one looks and switch it on or off.",ed_drag:"Drag {name} to move it",ed_move_up:"Move {name} up",ed_move_down:"Move {name} down",ed_remove:"Remove {name}",ed_show:"Show {name}",ed_tab:"Tab of {name}",ed_add:"Add section",ed_add_none:"Every section is already there",ed_controls:"Controls shown",ed_controls_hint:"Only the ticked controls appear in the Controls section.",ed_in_header:"Shown in the header",ed_confirm_stop:"Ask before stopping the simulation",ed_appearance:"Appearance",ed_theme:"Style",ed_theme_glass:"Night (dark)",ed_theme_auto:"Home Assistant theme",ed_language:"Language",ed_language_auto:"Automatic",ed_language_es:"Spanish",ed_language_en:"English",ed_animations:"Animations",ed_animations_hint:"Twinkling stars and windows. Off when the device asks for less motion.",ed_entities:"Entities (advanced)",ed_entities_hint:"Empty: the entities of the entry, found by themselves. Fill one in only to replace it.",sec_header:"Header",sec_now:"Now",sec_figures:"Figures",sec_tonight:"Tonight",sec_model:"Model",sec_learning:"Learning",sec_chips:"Chips",sec_controls:"Controls",sec_message:"Message",var_compact:"Compact",var_mode_pills:"Mode buttons",var_facade:"Facade",var_clock:"Clock",var_status_strip:"Status strip",var_gauges:"Gauges",var_tiles:"Tiles",var_ring:"Ring",var_timeline:"Timeline",var_facades:"Facades",var_weekday_weekend:"Weekday / weekend",var_rhythm:"Rhythm",var_breakdown:"Breakdown",var_chips:"Chips",var_quick:"Quick",var_full:"Full",var_message:"Message",ctl_mode:"Mode",ctl_random_start_end:"Random start and end",picker:"A dashboard for the presence simulation: the house at night, tonight's timeline, realism, the model, and the controls you choose."},Ue={loading:"Cargando LumaPresence…",error:"LumaPresence no está disponible",error_hint:"Comprueba que la integración está configurada y cargada.",render_error:"LumaPresence no ha podido dibujar esta tarjeta",no_data:"Aún sin datos",title:"LumaPresence",status_idle:"En reposo",status_waiting:"Esperando",status_simulating:"Simulando",status_stopping:"Deteniendo",status_unknown:"Desconocido",mode:"Modo",mode_sun:"Sol",mode_time:"Horario",mode_replay:"Replay",mode_dream:"Dream",lights:"luces",lights_one:"luz",lights_on:"{on} / {total} luces",lights_total:"{total} luces",facade_front:"Delantera",facade_rear:"Trasera",facade_interior:"Interior",next_change:"Próximo cambio {time}",starts_at:"Empieza a las {time}",ends_at:"Termina a las {time}",night_weekday:"Noche de diario",night_weekend:"Noche de fin de semana",stop:"Detener",arms_away:"Se activa con la alarma en modo ausente",arms_vacation:"Se activa con la alarma en modo vacaciones",arms_away_vacation:"Se activa con la alarma en modo ausente o vacaciones",arms_alarm:"Se activa con la alarma",arms_manual:"Enciende la simulación para empezar",scene_label:"Casa de noche: {on} de {total} luces de simulación encendidas",clock_label:"Reloj de 24 horas de la noche: ventana de {start} a {end}, ahora {time}",clock_label_plain:"Reloj de 24 horas de la noche, ahora {time}",strip_wait_alarm:"Esperando la alarma en modo ausente",strip_wait_alarm_vacation:"Esperando la alarma en modo vacaciones",strip_wait_alarm_any:"Esperando a que se arme la alarma",strip_off:"Simulación apagada",strip_waiting:"Activada · empieza a las {time}",strip_waiting_plain:"Activada · esperando la ventana",strip_simulating:"Simulando · {on} de {total} luces encendidas",strip_stopping:"Deteniendo · las luces se están apagando",strip_window:"Próxima ventana {start} → {end} · {mode}",strip_window_now:"Ventana {start} → {end} · {mode}",realism:"Realismo",best_of:"la mejor de {count}",minimum:"mín. {value}",dream_model:"Modelo de Dream",model:"Modelo",nights:"noches",nights_one:"noche",weekday:"de diario",weekend:"de fin de semana",split:"{weekday} de diario · {weekend} de fin de semana",min_nights:"mín. {value} noches",rebuilt:"reconstruido {time}",learning:"Aprendizaje",valid_days:"días válidos",valid_days_one:"día válido",events:"eventos",events_count:"{count} eventos",reason_best_candidate:"La noche nueva más realista de {count} candidatas",reason_best_candidate_plain:"La noche nueva más realista",reason_low_score:"La mejor noche no llega al realismo mínimo",reason_not_enough_nights:"Aún no hay suficientes noches aprendidas",reason_no_window:"Esta noche no hay ventana",realism_label:"Realismo {score} de 100, mínimo {minimum}",realism_label_plain:"Realismo {score} de 100",tonight:"Esta noche",legend_window:"Ventana",legend_late:"Llegada tardía",legend_lights:"Luces encendidas",legend_planned:"Previsto",legend_walks:"Paseos nocturnos",legend_morning:"Mañana",window_line:"{start} → {end}",window_late:"tardía {time}",timeline_label:"Línea de tiempo de la noche, de 16:00 a 08:00",preview:"Vista previa",of:"{on} de {total}",max_min:"máx. {max} · mín. {min}",max_only:"máx. {max}",weekday_nights:"Noches de diario",weekend_nights:"Noches de fin de semana",first_light:"Primera luz {time}",from_mornings:"de {count} mañanas",rhythm:"Ritmo de la tarde",rhythm_label:"Luces encendidas por hora de 17:00 a 02:00, noches de diario y de fin de semana",row_weekday:"Diario",row_weekend:"Fin de semana",simulation_lights:"Luces de simulación",learned_lights:"Luces aprendidas",deterrence:"Disuasión",reactions_tonight:"reacciones esta noche",last_reaction:"última {time}",days_valid:"válidos",days_partial:"parciales",days_other:"otros excluidos",since:"desde el {date}",lights_count:"{count} luces",atypical:"Noches atípicas descartadas",breakdown_label:"{valid} días válidos, {partial} parciales",breakdown_label_other:"{valid} días válidos, {partial} parciales, {other} otros excluidos",chip_alarm:"Alarma · {state}",alarm_disarmed:"Desarmada",alarm_armed_away:"Armada ausente",alarm_armed_home:"Armada en casa",alarm_armed_night:"Armada noche",alarm_armed_vacation:"Armada vacaciones",alarm_armed_custom_bypass:"Armada personalizada",alarm_arming:"Armando",alarm_pending:"Pendiente",alarm_disarming:"Desarmando",alarm_triggered:"Disparada",chip_learning_on:"Aprendiendo",chip_learning_paused:"Aprendizaje en pausa",chip_learning_simulating:"Aprendizaje en pausa mientras simula",chip_random_on:"Inicio y fin aleatorios",chip_random_start:"Inicio aleatorio",chip_random_end:"Fin aleatorio",chip_random_off:"Inicio y fin exactos",chip_late_on:"Llegada tardía activada",chip_late_off:"Llegada tardía desactivada",controls:"Controles",ctl_simulation:"Simulación",ctl_late_arrival:"Llegada tardía",ctl_night_walks:"Paseos nocturnos",ctl_pause_learning:"Pausar aprendizaje",ctl_window:"Ventana",ctl_late_end:"Fin tardío",ctl_sequence_start:"Inicio de paseos",ctl_max_lights:"Máx. luces",ctl_min_lights:"Mín. luces",ctl_stop_behavior:"Luces al detener",ctl_random_start:"Inicio aleatorio",ctl_random_end:"Fin aleatorio",ctl_dream_a_night:"Soñar una noche",ctl_test_walk:"Probar paseo",ctl_test_deterrence:"Probar disuasión",ctl_start_time:"Hora de inicio",ctl_end_time:"Hora de fin",on:"Encendido",off:"Apagado",sim_by_alarm:"Encendida · alarma {state}",alarm_short_armed_away:"ausente",alarm_short_armed_vacation:"vacaciones",alarm_short_armed_home:"en casa",alarm_short_armed_night:"noche",late_line:"Termina a las {late} en vez de a las {end}",walks_line:"Desde las {time} · cada {min}–{max} min",walks_line_plain:"Desde las {time}",learning_line_on:"Aprende de las luces reales",learning_line_paused:"No se aprende nada",random_start_line:"Hasta 30 min después del inicio",random_end_line:"Hasta 30 min después del fin",stop_keep_on:"Dejarlas encendidas",stop_off_now:"Apagarlas ya",stop_off_gradual:"Apagarlas poco a poco",stop_keep_if_night:"Dejarlas si es de noche",decrease:"Una menos: {name}",increase:"Una más: {name}",confirm_stop:"¿Detener la simulación?",confirm_stop_hint:"Las luces siguen el ajuste «Luces al detener».",confirm_deterrence:"¿Lanzar la prueba de disuasión?",confirm_deterrence_hint:"Enciende luces de verdad ahora, como si saltara un disparador.",run_test:"Lanzar la prueba",cancel:"Cancelar",failed:"No se ha podido cambiar «{name}»",failed_press:"«{name}» no ha funcionado",dismiss:"Cerrar",read_only:"Solo un administrador puede cambiar los ajustes.",tab_tonight:"Esta noche",tab_model:"Modelo",tab_learning:"Aprendizaje",tab_all:"Siempre",msg_idle_alarm:"En reposo: la simulación se activa cuando la alarma pasa a modo {modes}.",msg_idle:"En reposo: la simulación está apagada.",msg_modes_away:"ausente",msg_modes_vacation:"vacaciones",msg_modes_both:"ausente o vacaciones",msg_modes_any:"armado",msg_waiting:"Activada y esperando: las luces empiezan a las {time}.",msg_waiting_plain:"Activada y esperando la ventana de esta noche.",msg_simulating:"Simulando en modo {mode} con {on} de {total} luces encendidas.",msg_stopping:"La simulación se está deteniendo y las luces se apagan.",msg_window:"Esta noche es una {night}; la ventana va de {start} a {end}.",msg_window_late:"Esta noche es una {night}; la ventana va de {start} a {end}, alargada por llegada tardía.",msg_night_weekday:"noche de diario",msg_night_weekend:"noche de fin de semana",msg_realism:"Dream ha elegido una noche con un {score} % de realismo, la mejor de {count} candidatas.",msg_realism_plain:"El plan de esta noche tiene un {score} % de realismo.",msg_realism_low:"La mejor noche soñada tiene un {score} %, por debajo del mínimo del {minimum} %.",msg_model:"El modelo conoce {nights} noches ({weekday} de diario y {weekend} de fin de semana).",msg_weather:"Mal tiempo: la tarde tiene más actividad de lo habitual.",msg_walk_next:"El próximo paseo nocturno es a las {time}.",msg_walk_from:"Los paseos nocturnos empiezan a las {time}.",msg_walk_running:"Hay un paseo nocturno en marcha.",msg_morning:"Las luces de la mañana se encienden a las {time}.",ed_visual:"Visual",ed_code:"Código",ed_code_hint:"Las mismas opciones, en YAML.",ed_code_invalid:"No es válido: corrígelo para aplicar el cambio.",ed_entry:"Entrada de LumaPresence",ed_only_entry:"(la única)",ed_start_from:"Empezar con",ed_preset_facade:"Fachada",ed_preset_facade_hint:"La casa de noche, los medidores y la línea de tiempo",ed_preset_clock:"Reloj",ed_preset_clock_hint:"Un reloj de 24 horas con controles rápidos",ed_preset_insight:"Análisis",ed_preset_insight_hint:"Pestañas con el modelo y el aprendizaje",ed_preset_custom:"A medida",ed_preset_custom_hint:"Tus propias secciones",ed_layout:"Disposición",ed_layout_stack:"Apilada",ed_layout_stack_hint:"Todas las secciones, una debajo de otra",ed_layout_tabs:"Pestañas",ed_layout_tabs_hint:"Pestañas Esta noche, Modelo y Aprendizaje",ed_hide_empty:"Ocultar secciones vacías",ed_hide_empty_hint:"Una sección sin nada que enseñar desaparece en vez de mostrar guiones.",ed_sections:"Secciones",ed_sections_hint:"Arrastra para ordenar, elige el aspecto de cada una y enciéndela o apágala.",ed_drag:"Arrastra {name} para moverla",ed_move_up:"Subir {name}",ed_move_down:"Bajar {name}",ed_remove:"Quitar {name}",ed_show:"Mostrar {name}",ed_tab:"Pestaña de {name}",ed_add:"Añadir sección",ed_add_none:"Ya están todas las secciones",ed_controls:"Controles visibles",ed_controls_hint:"En la sección Controles solo aparecen los marcados.",ed_in_header:"Ya está en la cabecera",ed_confirm_stop:"Preguntar antes de detener la simulación",ed_appearance:"Apariencia",ed_theme:"Estilo",ed_theme_glass:"Noche (oscuro)",ed_theme_auto:"Tema de Home Assistant",ed_language:"Idioma",ed_language_auto:"Automático",ed_language_es:"Español",ed_language_en:"Inglés",ed_animations:"Animaciones",ed_animations_hint:"Destellos de estrellas y ventanas. Se apagan si el dispositivo pide menos movimiento.",ed_entities:"Entidades (avanzado)",ed_entities_hint:"Vacío: las entidades de la entrada, que se encuentran solas. Rellena una solo para sustituirla.",sec_header:"Cabecera",sec_now:"Ahora",sec_figures:"Cifras",sec_tonight:"Esta noche",sec_model:"Modelo",sec_learning:"Aprendizaje",sec_chips:"Etiquetas",sec_controls:"Controles",sec_message:"Mensaje",var_compact:"Compacta",var_mode_pills:"Botones de modo",var_facade:"Fachada",var_clock:"Reloj",var_status_strip:"Franja de estado",var_gauges:"Medidores",var_tiles:"Recuadros",var_ring:"Anillo",var_timeline:"Línea de tiempo",var_facades:"Fachadas",var_weekday_weekend:"Diario / fin de semana",var_rhythm:"Ritmo",var_breakdown:"Desglose",var_chips:"Etiquetas",var_quick:"Rápidos",var_full:"Completos",var_message:"Mensaje",ctl_mode:"Modo",ctl_random_start_end:"Inicio y fin aleatorios",picker:"Un cuadro de mandos de la simulación de presencia: la casa de noche, la línea de tiempo, el realismo, el modelo y los controles que elijas."},Ie=e=>!!e&&/^(es|en)\b/i.test(e);function Be(e){return e.toLowerCase().startsWith("es")}function We(e){var t;return(null===(t=null==e?void 0:e.locale)||void 0===t?void 0:t.language)||(null==e?void 0:e.language)||void 0}function Ve(e,t){var a;if("es"===t||"en"===t)return t;const i=We(e);if(Ie(i))return i;const n=null===(a=null==e?void 0:e.config)||void 0===a?void 0:a.language;return Ie(n)?n:"en"}function Ge(e,t,a={}){var i,n;let s=null!==(n=null!==(i=(Be(e)?Ue:He)[t])&&void 0!==i?i:He[t])&&void 0!==n?n:t;for(const e of Object.keys(a))s=s.split(`{${e}}`).join(String(a[e]));return s}function Ke(e){return Object.prototype.hasOwnProperty.call(He,e)}function Ye(e,t,a){return Ke(t)?Ge(e,t):a}function Je(e,t,a=0){if(null==t||!Number.isFinite(t))return"—";const[i,n]=Math.abs(t).toFixed(a).split("."),s=Be(e);return`${t<0?"−":""}${i.replace(/\B(?=(\d{3})+(?!\d))/g,s?".":",")}${n?(s?",":".")+n:""}`}const Qe=e=>String(e).padStart(2,"0");function Xe(e){if(null==e||!Number.isFinite(e))return"—";const t=(Math.floor(e)%1440+1440)%1440;return`${Qe(Math.floor(t/60))}:${Qe(t%60)}`}function Ze(e){if(null==e||!Number.isFinite(e))return"—";const t=new Date(e);return`${Qe(t.getHours())}:${Qe(t.getMinutes())}`}const et=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],tt=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];function at(e,t){const a=/^(\d{4})-(\d{2})-(\d{2})/.exec(t||"");if(!a)return"—";const i=(Be(e)?tt:et)[Number(a[2])-1];return i?`${Number(a[3])} ${i}`:"—"}const it={"clear-night":["Clear","Despejado"],cloudy:["Cloudy","Nublado"],exceptional:["Exceptional","Excepcional"],fog:["Fog","Niebla"],hail:["Hail","Granizo"],lightning:["Lightning","Tormenta"],"lightning-rainy":["Thunderstorm","Tormenta con lluvia"],partlycloudy:["Partly cloudy","Parcialmente nublado"],pouring:["Pouring","Lluvia intensa"],rainy:["Rainy","Lluvia"],snowy:["Snowy","Nieve"],"snowy-rainy":["Sleet","Aguanieve"],sunny:["Sunny","Soleado"],windy:["Windy","Viento"],"windy-variant":["Windy","Viento"]};function nt(e){if(!e.alarm.control||!e.alarm.id)return null;const t=e.alarm.states.indexOf("armed_away")>=0,a=e.alarm.states.indexOf("armed_vacation")>=0;return t&&a?"both":t?"away":a?"vacation":"any"}function st(e,t){return null===t?"—":Ye(e,`mode_${t}`,t)}const ot=960,rt=960,lt=6e4,dt=["front","rear","interior"];function ct(e){const t=new Date(e),a=new Date(t.getFullYear(),t.getMonth(),t.getDate(),16,0,0,0);return t.getHours()<8&&a.setDate(a.getDate()-1),a.getTime()}function pt(e){return((e-ot)%1440+1440)%1440}function ht(e){return e?"on"===e.state||"off"!==e.state&&null:null}function ut(e){return"weekday"===e||"weekend"===e?e:null}function mt(e,t){var a;const i=null===(a=e.states[t])||void 0===a?void 0:a.attributes.friendly_name;return"string"==typeof i&&i?i:t.split(".").pop().replace(/_/g," ")}function gt(e,t,a,i,n){var s,o,r,l,d,c,p,h,u,m,g,_,v,f,b,w,y,x,$,k,A,E,S,M,C;const z=t=>Fe(e,a(t)),L=e=>{const t=z(e);return t?je(t.state):null},T=Re(n),P=ct(n),O=null===(s=z("status"))||void 0===s?void 0:s.state,F="idle"===O||"waiting"===O||"simulating"===O||"stopping"===O?O:null,j=z("mode"),D=j?j.state:null,N=(null===(o=z("simulation_lights"))||void 0===o?void 0:o.attributes)||{},R={},q=[];for(const a of dt){const i=null===(r=t.lights)||void 0===r?void 0:r[a],n=Array.isArray(i)&&i.length?i:Array.isArray(N[a])?N[a]:[];R[a]=n.map(t=>{var i;return{id:t,name:mt(e,t),facade:a,on:"on"===(null===(i=e.states[t])||void 0===i?void 0:i.state)}}),q.push(...R[a])}const H=(null===(l=z("context"))||void 0===l?void 0:l.attributes)||{},U=De(null===(d=H.morning_window)||void 0===d?void 0:d.start),I=De(null===(c=H.morning_window)||void 0===c?void 0:c.end),B=z("tonight_plan"),W=function(e,t){var a;const i=null==t?void 0:t.attributes.timeline;if(!Array.isArray(i))return[];const n=Ne(null===(a=null==t?void 0:t.attributes.window)||void 0===a?void 0:a[1]),s={},o=[];for(const t of i){if(!Array.isArray(t)||t.length<3)continue;const a=Ne(t[0]),i=String(t[1]);if(null===a)continue;const n=pt(a);"on"===t[2]?void 0===s[i]&&(s[i]=n):void 0!==s[i]&&(n>s[i]&&o.push({target:i,name:mt(e,i),start:s[i],end:n}),delete s[i])}const r=null===n?rt:pt(n);for(const t of Object.keys(s))r>s[t]&&o.push({target:t,name:mt(e,t),start:s[t],end:r});return o}(e,B),V=(null==B?void 0:B.attributes.timeline)?{bars:W,preview:!0===B.attributes.preview,source:"string"==typeof B.attributes.source?B.attributes.source:null,score:je(B.attributes.score)}:null,G=z("next_event"),K=G?De(G.state):null,Y=null===K?null:{time:K,kind:G.attributes.kind||null},J=Ne(null===(p=z("start_time"))||void 0===p?void 0:p.state),Q=Ne(null===(h=z("end_time"))||void 0===h?void 0:h.state),X=Ne(null===(u=z("late_end_time"))||void 0===u?void 0:u.state),Z=!0===ht(z("late_arrival"));let ee=J;if(null!==D&&"time"!==D){const t=V&&!V.preview?Ne(null===(m=B.attributes.window)||void 0===m?void 0:m[0]):null,a=De(null===(g=e.states["sun.sun"])||void 0===g?void 0:g.attributes.next_setting);null!==t?ee=t:Y&&"start"===Y.kind?ee=Re(Y.time):null!==a&&(ee=Re(a))}let te=null;if("simulating"===F&&V&&!V.preview){const e=(n-P)/lt,t=W.reduce((e,t)=>e.concat(t.start,t.end),[]).filter(t=>t>e).sort((e,t)=>e-t);t.length&&(te=P+t[0]*lt)}null===te&&Y&&"idle"!==F&&(te=Y.time);const ae=z("next_sequence"),ie=z("sequence_running"),ne=(i[a("sequence_running")||""]||[]).map(e=>(e[0]-P)/lt),se=[];for(const e of q)for(const t of i[e.id]||[]){const a=(t[0]-P)/lt,i=(t[1]-P)/lt;i>0&&a<rt&&i>a&&se.push({target:e.id,name:e.name,start:Math.max(a,0),end:Math.min(i,rt)})}const oe=z("realism"),re=z("model"),le=(null==re?void 0:re.attributes)||{},de=le.hourly_profile,ce=e=>{const t=null==de?void 0:de[e];return Array.isArray(t)&&24===t.length?t.map(e=>{var t;return null!==(t=je(e))&&void 0!==t?t:0}):null},pe=ce("weekday"),he=ce("weekend"),ue=e=>{var t,a;const i=Ne(null===(a=null===(t=le.mornings)||void 0===t?void 0:t[e])||void 0===a?void 0:a.first_on);if(null===i)return null;const n=e=>String(e).padStart(2,"0");return`${n(Math.floor(i/60))}:${n(i%60)}`},me=e=>{var t;const a=null===(t=le[e])||void 0===t?void 0:t.atypical_nights;return Array.isArray(a)?a.map(String):[]},ge=z("learning_days"),_e=(null==ge?void 0:ge.attributes)||{},ve=z("last_deterrence"),fe=(null===(_=e.states[a("last_deterrence")||""])||void 0===_?void 0:_.attributes)||{},be=(null===(v=t.alarm)||void 0===v?void 0:v.entity_id)||null;return{now:n,clock:T,status:F,enabled:ht(z("simulation")),mode:D,modes:Array.isArray(null==j?void 0:j.attributes.options)?j.attributes.options:[],lights:q,byFacade:R,lightsOn:q.filter(e=>e.on).length,nightType:ut(H.night_type),weather:"string"==typeof H.weather_condition?H.weather_condition:null,badWeather:!0===H.bad_weather,window:{start:ee,end:Q,lateEnd:X,late:Z},morning:null!==U&&null!==I?{start:Re(U),end:Re(I)}:null,nextEvent:Y,nextChange:te,sequences:{enabled:ht(z("sequences")),start:Ne(null===(f=z("sequence_start_time"))||void 0===f?void 0:f.state),min:L("sequence_min_interval"),max:L("sequence_max_interval"),next:ae?De(ae.state):null,running:"on"===(null==ie?void 0:ie.state),past:ne.filter(e=>e>=0&&e<=rt)},plan:V,lit:se,realism:{score:oe?je(oe.state):null,min:L("dream_min_score"),candidates:je(null==oe?void 0:oe.attributes.candidates)||null,reason:"string"==typeof(null==oe?void 0:oe.attributes.reason)?oe.attributes.reason:null,source:"string"==typeof(null==oe?void 0:oe.attributes.source)?oe.attributes.source:null},model:{nights:re?je(re.state):null,weekday:je(null===(b=le.weekday)||void 0===b?void 0:b.nights),weekend:je(null===(w=le.weekend)||void 0===w?void 0:w.nights),minDays:L("dream_min_days"),builtAt:De(le.built_at),firstOn:{weekday:ue("weekday"),weekend:ue("weekend")},mornings:{weekday:je(null===(x=null===(y=le.mornings)||void 0===y?void 0:y.weekday)||void 0===x?void 0:x.nights),weekend:je(null===(k=null===($=le.mornings)||void 0===$?void 0:$.weekend)||void 0===k?void 0:k.nights)},atypical:{weekday:me("weekday"),weekend:me("weekend")},hourly:pe&&he?{weekday:pe,weekend:he}:null},learning:{valid:ge?je(ge.state):null,partial:je(_e.partial_days),excluded:je(_e.excluded_days),events:je(_e.events),firstDay:"string"==typeof _e.first_day?_e.first_day:null,lights:L("learning_lights"),simulationLights:null!==(A=L("simulation_lights"))&&void 0!==A?A:q.length||null,active:ht(z("learning_active")),paused:ht(z("learning_paused"))},deterrence:{last:ve?De(ve.state):null,facade:"string"==typeof fe.facade?fe.facade:null,reactions:je(fe.reactions_tonight),active:!0===fe.active},alarm:{id:be,state:null!==(S=null===(E=Fe(e,be))||void 0===E?void 0:E.state)&&void 0!==S?S:null,control:!0===(null===(M=t.alarm)||void 0===M?void 0:M.control),states:Array.isArray(null===(C=t.alarm)||void 0===C?void 0:C.activate_states)?t.alarm.activate_states:[]},delayedStart:ht(z("delayed_start")),delayedEnd:ht(z("delayed_end")),maxLights:L("max_lights"),minLights:L("min_lights")}}const _t=84;function vt(e,t){const a=Math.PI*(1-qe(e,0,1));return[100+t*Math.cos(a),100-t*Math.sin(a)]}function ft(e){const[t,a]=vt(0,_t),[i,n]=vt(e,_t);return`M${t.toFixed(2)} ${a.toFixed(2)}A84 84 0 0 1 ${i.toFixed(2)} ${n.toFixed(2)}`}const bt=e=>8+qe(e,0,rt)/rt*624;function wt(e,t){const a=pt(e);let i=pt(t);return a>=rt?null:(i<=a&&(i=rt),[a,Math.min(i,rt)])}const yt=[17,18,19,20,21,22,23,0,1];const xt=120,$t=88;function kt(e,t){const a=t/1440*2*Math.PI;return[xt+e*Math.sin(a),xt-e*Math.cos(a)]}function At(e,t,a){const i=((a-t)%1440+1440)%1440;if(i<=0)return"";const[n,s]=kt(e,t),[o,r]=kt(e,t+Math.min(i,1439.5));return`M${n.toFixed(2)} ${s.toFixed(2)}A${e} ${e} 0 ${i>720?1:0} 1 ${o.toFixed(2)} ${r.toFixed(2)}`}const Et=100,St=140,Mt=[[158,Et],[218,Et],[126,St],[250,St],[126,Et],[250,Et],[158,St],[218,St]],Ct=[[176,70],[212,70],[150,78],[238,78]],zt=[72,328,40,360,96,304],Lt=[[22,20,1.1],[58,46,.8],[84,14,1.3],[118,34,.9],[146,12,1],[38,78,.8],[96,66,1],[232,18,.9],[262,40,1.2],[290,14,.8],[372,20,1],[386,62,.9],[352,84,.8],[16,112,.9],[66,104,.7],[310,70,.7],[278,62,.8],[196,22,.7]];function Tt(e){const{front:t,rear:a,interior:i,open:n}=e,s=a.filter(e=>e.on).length,o=i.filter(e=>e.on).length,r=a.length?s/a.length:0,l=i.length?o/i.length:0;return Y`<svg class="scene" viewBox="0 0 ${400} ${196}" aria-hidden="true" focusable="false">
     <defs>
       <radialGradient id="lp-glow" cx="50%" cy="50%" r="50%">
         <stop offset="0%" stop-color="#ffcc6b" stop-opacity="0.75"></stop>
@@ -14,7 +14,7 @@ var e,t,i,a,n,s;const o=globalThis,r=o.ShadowRoot&&(void 0===o.ShadyCSS||o.Shady
       </filter>
     </defs>
     <g class="stars">
-      ${Ct.map(([e,t,i],a)=>Y`<circle class="star s${a%3}" cx=${e} cy=${t} r=${i}></circle>`)}
+      ${Lt.map(([e,t,a],i)=>J`<circle class="star s${i%3}" cx=${e} cy=${t} r=${a}></circle>`)}
     </g>
     <g class="moon">
       <circle class="moon-halo" cx="338" cy="42" r="26"></circle>
@@ -22,11 +22,11 @@ var e,t,i,a,n,s;const o=globalThis,r=o.ShadowRoot&&(void 0===o.ShadyCSS||o.Shady
     </g>
     <!-- Rear lights: a glow behind the house and pools of light in the garden. -->
     <ellipse class="rear-glow" cx="200" cy="112" rx="170" ry="74" fill="url(#lp-glow)" opacity=${(.9*r).toFixed(2)}></ellipse>
-    ${i.slice(0,Mt.length).map((e,t)=>Y`<g class="pool ${e.on?"lit":""}" @click=${()=>n(e.id)}>
+    ${a.slice(0,zt.length).map((e,t)=>J`<g class="pool ${e.on?"lit":""}" @click=${()=>n(e.id)}>
         <title>${e.name}</title>
-        <ellipse class="spill" cx=${Mt[t]} cy="172" rx="22" ry="7"></ellipse>
-        <path class="post" d="M${Mt[t]} 172v-16"></path>
-        <circle class="lamp" cx=${Mt[t]} cy="154" r="4.2"></circle>
+        <ellipse class="spill" cx=${zt[t]} cy="172" rx="22" ry="7"></ellipse>
+        <path class="post" d="M${zt[t]} 172v-16"></path>
+        <circle class="lamp" cx=${zt[t]} cy="154" r="4.2"></circle>
       </g>`)}
     <path class="hill" d="M0 168q60-16 120-4t120 2 160-6v36H0z"></path>
     <rect class="ground" x="0" y="172" width=${400} height="24"></rect>
@@ -36,265 +36,266 @@ var e,t,i,a,n,s;const o=globalThis,r=o.ShadowRoot&&(void 0===o.ShadyCSS||o.Shady
     <rect class="wall" x="112" y="92" width="176" height="82"></rect>
     <path class="eaves" d="M96 96h208"></path>
     <!-- Interior lights: skylights and the glass of the door. -->
-    ${a.slice(0,St.length).map((e,t)=>Y`<g class="skylight ${e.on?"lit":""}" @click=${()=>n(e.id)}>
+    ${i.slice(0,Ct.length).map((e,t)=>J`<g class="skylight ${e.on?"lit":""}" @click=${()=>n(e.id)}>
         <title>${e.name}</title>
-        ${e.on?Y`<rect class="halo" x=${St[t][0]-6} y=${St[t][1]-6} width="26" height="20" rx="6"></rect>`:null}
-        <rect class="glass" x=${St[t][0]} y=${St[t][1]} width="14" height="9" rx="2"></rect>
+        ${e.on?J`<rect class="halo" x=${Ct[t][0]-6} y=${Ct[t][1]-6} width="26" height="20" rx="6"></rect>`:null}
+        <rect class="glass" x=${Ct[t][0]} y=${Ct[t][1]} width="14" height="9" rx="2"></rect>
       </g>`)}
     <ellipse class="door-glow" cx="200" cy="176" rx="34" ry="8" fill="url(#lp-glow)" opacity=${(.9*l).toFixed(2)}></ellipse>
     <rect class="door" x="189" y="142" width="22" height="32" rx="2"></rect>
     <rect class="door-glass ${o?"lit":""}" x="193" y="146" width="14" height="9" rx="1.5"></rect>
     <circle class="knob" cx="206.500" cy="160" r="1.2"></circle>
-    ${t.slice(0,Et.length).map((e,t)=>function(e,t,i,a){return Y`<g class="window ${e.on?"lit":""}" @click=${()=>a(e.id)}>
+    ${t.slice(0,Mt.length).map((e,t)=>function(e,t,a,i){return J`<g class="window ${e.on?"lit":""}" @click=${()=>i(e.id)}>
     <title>${e.name}</title>
-    ${e.on?Y`<rect class="halo" x=${t-7} y=${i-7} width=${38} height=${40} rx="8"></rect>`:null}
-    <rect class="glass" x=${t} y=${i} width=${24} height=${26} rx="3"></rect>
-    <path class="bars" d="M${t+12} ${i}v${26}M${t} ${i+13}h${24}"></path>
-  </g>`}(e,Et[t][0],Et[t][1],n))}
+    ${e.on?J`<rect class="halo" x=${t-7} y=${a-7} width=${38} height=${40} rx="8"></rect>`:null}
+    <rect class="glass" x=${t} y=${a} width=${24} height=${26} rx="3"></rect>
+    <path class="bars" d="M${t+12} ${a}v${26}M${t} ${a+13}h${24}"></path>
+  </g>`}(e,Mt[t][0],Mt[t][1],n))}
     <path class="step" d="M182 174h36"></path>
-  </svg>`}function zt(e){"Enter"!==e.key&&" "!==e.key||(e.preventDefault(),e.currentTarget.click())}const Tt=J`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  </svg>`}function Pt(e){"Enter"!==e.key&&" "!==e.key||(e.preventDefault(),e.currentTarget.click())}const Ot=Y`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path d="M14.500 3a9 9 0 1 0 6.400 13.600A7.500 7.500 0 0 1 14.500 3z"></path>
-  </svg>`,Pt=J`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+  </svg>`,Ft=Y`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
     <path d="M12 3l7 3v5.500c0 4.300-2.900 7.700-7 9.500-4.100-1.800-7-5.200-7-9.500V6z"></path>
     <path d="M9 12l2.200 2.200L15.200 10" stroke-linecap="round"></path>
-  </svg>`,Ot=J`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  </svg>`,jt=Y`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <rect x="6.500" y="6.500" width="11" height="11" rx="2.500"></rect>
-  </svg>`,Ft=["front","rear","interior"];function jt(e,t){return Ve(e,`status_${t.status||"unknown"}`)}function Dt(e,t,i,a=X){return J`<section class="block ${e}">
-    ${null===t?X:J`<div class="label"><span>${t}</span>${a}</div>`}
-    ${i}
-  </section>`}function Nt(e,t,i){return e.hideEmpty?null:Dt(`${t} empty`,i,J`<div class="none">— ${Ve(e.lang,"no_data")}</div>`)}function Rt(e){const{lang:t,snap:i}=e;return J`<div class="pills">
-    ${i.nightType?J`<button type="button" class="pill ${i.nightType}" @click=${e.open("context")}>
-          ${Ve(t,`night_${i.nightType}`)}
+  </svg>`,Dt=["front","rear","interior"];function Nt(e,t){return Ge(e,`status_${t.status||"unknown"}`)}function Rt(e,t,a,i=X){return Y`<section class="block ${e}">
+    ${null===t?X:Y`<div class="label"><span>${t}</span>${i}</div>`}
+    ${a}
+  </section>`}function qt(e,t,a){return e.hideEmpty?null:Rt(`${t} empty`,a,Y`<div class="none">— ${Ge(e.lang,"no_data")}</div>`)}function Ht(e){const{lang:t,snap:a}=e;return Y`<div class="pills">
+    ${a.nightType?Y`<button type="button" class="pill ${a.nightType}" @click=${e.open("context")}>
+          ${Ge(t,`night_${a.nightType}`)}
         </button>`:X}
-    ${i.weather?J`<button
+    ${a.weather?Y`<button
           type="button"
-          class="pill ${i.badWeather?"amber":""}"
+          class="pill ${a.badWeather?"amber":""}"
           @click=${e.open("context")}
         >
-          ${function(e,t){const i=tt[t];if(i)return i[Ie(e)?1:0];const a=t.replace(/[-_]/g," ");return a.charAt(0).toUpperCase()+a.slice(1)}(t,i.weather)}
+          ${function(e,t){const a=it[t];if(a)return a[Be(e)?1:0];const i=t.replace(/[-_]/g," ");return i.charAt(0).toUpperCase()+i.slice(1)}(t,a.weather)}
         </button>`:X}
-  </div>`}function qt(e){const{lang:t,snap:i}=e;if("idle"===i.status||null===i.status)return function(e,t){const i=it(t);return Ve(e,"both"===i?"arms_away_vacation":"away"===i?"arms_away":"vacation"===i?"arms_vacation":"any"===i?"arms_alarm":"arms_manual")}(t,i);const a=[];return"waiting"===i.status?i.nextEvent&&"start"===i.nextEvent.kind&&a.push(Ve(t,"starts_at",{time:Qe(i.nextEvent.time)})):(a.push(function(e){const{lang:t,snap:i}=e;return Ft.filter(e=>i.byFacade[e].length).map(e=>`${Ve(t,`facade_${e}`)} ${i.byFacade[e].filter(e=>e.on).length}/${i.byFacade[e].length}`).join(" · ")}(e)),null!==i.nextChange&&a.push(Ve(t,"next_change",{time:Qe(i.nextChange)}))),a.filter(Boolean).join(" · ")}function Ht(e){const{snap:t}=e;return!e.canStop||"simulating"!==t.status&&"waiting"!==t.status?X:J`<button type="button" class="stop" @click=${e.requestStop}>
-    ${Ot}<span>${Ve(e.lang,"stop")}</span>
-  </button>`}function Ut(e){const{lang:t,snap:i}=e,a="idle"===i.status||null===i.status,n=i.lights.length,s=Ye(i.clock);return function(e,t){const{window:i,morning:a,sequences:n}=e,s=null!==i.start&&null!==i.end,o=n.past.map(e=>e+nt);if(n.enabled&&null!==n.next){const e=new Date(n.next);o.push(60*e.getHours()+e.getMinutes())}const[r,l]=xt(97,e.clock),[d,c]=xt(58,e.clock);return J`<svg class="clock" viewBox="0 0 ${240} ${240}" role="img" aria-label=${t.label}>
-    <circle class="track" cx=${wt} cy=${wt} r=${yt}></circle>
-    <circle class="track inner" cx=${wt} cy=${wt} r=${72}></circle>
-    ${[0,3,6,9,12,15,18,21].map(e=>{const[t,i]=xt(95,60*e),[a,n]=xt(yt+(e%6?10:12),60*e);return Y`<path class="tick" d="M${t.toFixed(1)} ${i.toFixed(1)}L${a.toFixed(1)} ${n.toFixed(1)}"></path>`})}
-    ${[0,6,12,18].map(e=>{const[t,i]=xt(109,60*e);return Y`<text class="hour" x=${t.toFixed(1)} y=${(i+3.5).toFixed(1)}>${String(e).padStart(2,"0")}</text>`})}
-    ${s&&null!==i.lateEnd?Y`<path class="late ${i.late?"active":""}" d=${$t(yt,i.end,i.lateEnd)}></path>`:null}
-    ${s?Y`<path class="window-arc" d=${$t(yt,i.start,i.end)}></path>`:null}
-    ${a?Y`<path class="morning-arc" d=${$t(yt,a.start,a.end)}></path>`:null}
-    ${e.lit.map(e=>Y`<path class="lit-arc" d=${$t(72,e.start+nt,e.end+nt)}></path>`)}
-    ${o.map(e=>{const[t,i]=xt(yt,e);return Y`<circle class="walk" cx=${t.toFixed(1)} cy=${i.toFixed(1)} r="4"></circle>`})}
+  </div>`}function Ut(e){const{lang:t,snap:a}=e;return"idle"===a.status||null===a.status?function(e,t){const a=nt(t);return Ge(e,"both"===a?"arms_away_vacation":"away"===a?"arms_away":"vacation"===a?"arms_vacation":"any"===a?"arms_alarm":"arms_manual")}(t,a):"waiting"===a.status?a.nextEvent&&"start"===a.nextEvent.kind?Ge(t,"starts_at",{time:Ze(a.nextEvent.time)}):"":Y`<span class="line">${function(e){const{lang:t,snap:a}=e;return Dt.filter(e=>a.byFacade[e].length).map(e=>`${Ge(t,`facade_${e}`)} ${a.byFacade[e].filter(e=>e.on).length}/${a.byFacade[e].length}`).join(" · ")}(e)}</span>
+    ${null!==a.nextChange?Y`<span class="line next">${Ge(t,"next_change",{time:Ze(a.nextChange)})}</span>`:X}`}function It(e){const{snap:t}=e;return!e.canStop||"simulating"!==t.status&&"waiting"!==t.status?X:Y`<button type="button" class="stop" @click=${e.requestStop}>
+    ${jt}<span>${Ge(e.lang,"stop")}</span>
+  </button>`}function Bt(e){const{lang:t,snap:a}=e,i="idle"===a.status||null===a.status,n=a.lights.length,s=Xe(a.clock);return function(e,t){const{window:a,morning:i,sequences:n}=e,s=null!==a.start&&null!==a.end,o=n.past.map(e=>e+ot);if(n.enabled&&null!==n.next){const e=new Date(n.next);o.push(60*e.getHours()+e.getMinutes())}const[r,l]=kt(97,e.clock),[d,c]=kt(58,e.clock);return Y`<svg class="clock" viewBox="0 0 ${240} ${240}" role="img" aria-label=${t.label}>
+    <circle class="track" cx=${xt} cy=${xt} r=${$t}></circle>
+    <circle class="track inner" cx=${xt} cy=${xt} r=${72}></circle>
+    ${[0,3,6,9,12,15,18,21].map(e=>{const[t,a]=kt(95,60*e),[i,n]=kt($t+(e%6?10:12),60*e);return J`<path class="tick" d="M${t.toFixed(1)} ${a.toFixed(1)}L${i.toFixed(1)} ${n.toFixed(1)}"></path>`})}
+    ${[0,6,12,18].map(e=>{const[t,a]=kt(109,60*e);return J`<text class="hour" x=${t.toFixed(1)} y=${(a+3.5).toFixed(1)}>${String(e).padStart(2,"0")}</text>`})}
+    ${s&&null!==a.lateEnd?J`<path class="late ${a.late?"active":""}" d=${At($t,a.end,a.lateEnd)}></path>`:null}
+    ${s?J`<path class="window-arc" d=${At($t,a.start,a.end)}></path>`:null}
+    ${i?J`<path class="morning-arc" d=${At($t,i.start,i.end)}></path>`:null}
+    ${e.lit.map(e=>J`<path class="lit-arc" d=${At(72,e.start+ot,e.end+ot)}></path>`)}
+    ${o.map(e=>{const[t,a]=kt($t,e);return J`<circle class="walk" cx=${t.toFixed(1)} cy=${a.toFixed(1)} r="4"></circle>`})}
     <path class="hand" d="M${d.toFixed(1)} ${c.toFixed(1)}L${r.toFixed(1)} ${l.toFixed(1)}"></path>
     <circle class="hand-tip" cx=${r.toFixed(1)} cy=${l.toFixed(1)} r="3.5"></circle>
-    <text class="centre-status" x=${wt} y=${98}>${t.status}</text>
-    <text class="centre-time" x=${wt} y=${129}>${t.time}</text>
-    <text class="centre-lights" x=${wt} y=${150}>${t.lights}</text>
-  </svg>`}(i,{label:null!==i.window.start&&null!==i.window.end?Ve(t,"clock_label",{start:Ye(i.window.start),end:Ye(i.window.end),time:s}):Ve(t,"clock_label_plain",{time:s}),status:jt(t,i),time:s,lights:a?Ve(t,"lights_total",{total:n}):Ve(t,"lights_on",{on:i.lightsOn,total:n})})}function It(e){const{lang:t,snap:i}=e,{window:a}=i;if(null===a.start||null===a.end)return"";const n=Ve(t,"window_line",{start:Ye(a.start),end:Ye(a.end)});return null===a.lateEnd?n:`${n} · ${Ve(t,"window_late",{time:Ye(a.lateEnd)})}`}function Bt(e,t){return"clock"===t?function(e){const{snap:t}=e;return J`<section class="block now clockface ${t.status||"unknown"}">
-    <div class="clock-wrap" role="button" tabindex="0" @keydown=${zt} @click=${e.open("status")}>
-      ${Ut(e)}
+    <text class="centre-status" x=${xt} y=${98}>${t.status}</text>
+    <text class="centre-time" x=${xt} y=${129}>${t.time}</text>
+    <text class="centre-lights" x=${xt} y=${150}>${t.lights}</text>
+  </svg>`}(a,{label:null!==a.window.start&&null!==a.window.end?Ge(t,"clock_label",{start:Xe(a.window.start),end:Xe(a.window.end),time:s}):Ge(t,"clock_label_plain",{time:s}),status:Nt(t,a),time:s,lights:i?Ge(t,"lights_total",{total:n}):Ge(t,"lights_on",{on:a.lightsOn,total:n})})}function Wt(e){const{lang:t,snap:a}=e,{window:i}=a;if(null===i.start||null===i.end)return"";const n=Ge(t,"window_line",{start:Xe(i.start),end:Xe(i.end)});return null===i.lateEnd?n:`${n} · ${Ge(t,"window_late",{time:Xe(i.lateEnd)})}`}function Vt(e,t){return"clock"===t?function(e){const{snap:t}=e;return Y`<section class="block now clockface ${t.status||"unknown"}">
+    <div class="clock-wrap" role="button" tabindex="0" @keydown=${Pt} @click=${e.open("status")}>
+      ${Bt(e)}
     </div>
     <div class="clock-side">
-      ${Rt(e)}
-      <div class="now-sub">${qt(e)}</div>
       ${Ht(e)}
+      <div class="now-sub">${Ut(e)}</div>
+      ${It(e)}
     </div>
-  </section>`}(e):"status_strip"===t?function(e){const{lang:t,snap:i}=e;let a;if("simulating"===i.status)a=Ve(t,"strip_simulating",{on:i.lightsOn,total:i.lights.length});else if("stopping"===i.status)a=Ve(t,"strip_stopping");else if("waiting"===i.status)a=i.nextEvent&&"start"===i.nextEvent.kind?Ve(t,"strip_waiting",{time:Qe(i.nextEvent.time)}):Ve(t,"strip_waiting_plain");else{const e=it(i);a=Ve(t,"away"===e||"both"===e?"strip_wait_alarm":"vacation"===e?"strip_wait_alarm_vacation":"any"===e?"strip_wait_alarm_any":"strip_off")}const{window:n}=i,s=n.late&&null!==n.lateEnd?n.lateEnd:n.end,o=null!==n.start&&null!==s?Ve(t,"simulating"===i.status?"strip_window_now":"strip_window",{start:Ye(n.start),end:Ye(s),mode:at(t,i.mode)}):"";return J`<section
-    class="block now strip ${i.status||"unknown"}"
+  </section>`}(e):"status_strip"===t?function(e){const{lang:t,snap:a}=e;let i;if("simulating"===a.status)i=Ge(t,"strip_simulating",{on:a.lightsOn,total:a.lights.length});else if("stopping"===a.status)i=Ge(t,"strip_stopping");else if("waiting"===a.status)i=a.nextEvent&&"start"===a.nextEvent.kind?Ge(t,"strip_waiting",{time:Ze(a.nextEvent.time)}):Ge(t,"strip_waiting_plain");else{const e=nt(a);i=Ge(t,"away"===e||"both"===e?"strip_wait_alarm":"vacation"===e?"strip_wait_alarm_vacation":"any"===e?"strip_wait_alarm_any":"strip_off")}const{window:n}=a,s=n.late&&null!==n.lateEnd?n.lateEnd:n.end,o=null!==n.start&&null!==s?Ge(t,"simulating"===a.status?"strip_window_now":"strip_window",{start:Xe(n.start),end:Xe(s),mode:st(t,a.mode)}):"";return Y`<section
+    class="block now strip ${a.status||"unknown"}"
     role="button"
     tabindex="0"
-    @keydown=${zt}
+    @keydown=${Pt}
     @click=${e.open("status")}
   >
-    <span class="strip-icon">${Pt}</span>
+    <span class="strip-icon">${Ft}</span>
     <span class="strip-text">
-      <span class="first">${a}</span>
-      ${o?J`<span class="second">${o}</span>`:X}
+      <span class="first">${i}</span>
+      ${o?Y`<span class="second">${o}</span>`:X}
     </span>
-  </section>`}(e):function(e){const{lang:t,snap:i}=e,a="idle"===i.status||null===i.status,n=e=>a?e.map(e=>({...e,on:!1})):e,s=i.lights.length;return J`<section class="block now facade ${i.status||"unknown"}">
+  </section>`}(e):function(e){const{lang:t,snap:a}=e,i="idle"===a.status||null===a.status,n=e=>i?e.map(e=>({...e,on:!1})):e,s=a.lights.length;return Y`<section class="block now facade ${a.status||"unknown"}">
     <div class="now-head">
       <div
         class="now-main"
         role="button"
         tabindex="0"
-        @keydown=${zt}
-        @click=${e.open(a?"status":"simulation_lights")}
+        @keydown=${Pt}
+        @click=${e.open(i?"status":"simulation_lights")}
       >
-        ${a?J`<span class="big word">${jt(t,i)}</span>`:J`<span class="big">${i.lightsOn}<small> / ${s}</small></span>
-              <span class="unit">${Ve(t,1===s?"lights_one":"lights")}</span>`}
+        ${i?Y`<span class="big word">${Nt(t,a)}</span>`:Y`<span class="big">${a.lightsOn}<small> / ${s}</small></span>
+              <span class="unit">${Ge(t,1===s?"lights_one":"lights")}</span>`}
       </div>
-      ${Rt(e)}
-    </div>
-    <div class="now-foot">
-      <div class="now-sub">${qt(e)}</div>
       ${Ht(e)}
     </div>
+    <div class="now-foot">
+      <div class="now-sub">${Ut(e)}</div>
+      ${It(e)}
+    </div>
     <div class="scene-wrap">
-      ${Lt({front:n(i.byFacade.front),rear:n(i.byFacade.rear),interior:n(i.byFacade.interior),open:e.openId})}
+      ${Tt({front:n(a.byFacade.front),rear:n(a.byFacade.rear),interior:n(a.byFacade.interior),open:e.openId})}
       <span class="sr"
-        >${Ve(t,"scene_label",{on:a?0:i.lightsOn,total:s})}</span
+        >${Ge(t,"scene_label",{on:i?0:a.lightsOn,total:s})}</span
       >
     </div>
-  </section>`}(e)}function Wt(e){const{lang:t,snap:i}=e,a=Ke(t,i.realism.score,1);return null===i.realism.min?Ve(t,"realism_label_plain",{score:a}):Ve(t,"realism_label",{score:a,minimum:Ke(t,i.realism.min)})}function Vt(e){const{lang:t,snap:i}=e,a=[];return i.realism.candidates&&a.push(Ve(t,"best_of",{count:i.realism.candidates})),null!==i.realism.min&&a.push(Ve(t,"minimum",{value:Ke(t,i.realism.min)})),a.join(" · ")}function Gt(e){const{weekday:t,weekend:i}=e.snap.model;if(null===t||null===i||t+i<=0)return X;const a=t/(t+i)*100;return J`<div class="split" aria-hidden="true">
-    <i class="weekday" style="width:${a.toFixed(1)}%"></i
-    ><i class="weekend" style="width:${(100-a).toFixed(1)}%"></i>
-  </div>`}function Kt(e){const{lang:t,snap:i}=e,{weekday:a,weekend:n}=i.model;return null===a||null===n?"":Ve(t,"split",{weekday:Ke(t,a),weekend:Ke(t,n)})}function Jt(e,t){const{lang:i,snap:a}=e,{realism:n,model:s,learning:o}=a;if(null===n.score&&null===s.nights&&null===o.valid)return Nt(e,"figures",Ve(i,"realism"));const r=Ke(i,n.score,1);if("ring"===t){const t="best_candidate"===n.reason?n.candidates?Ve(i,"reason_best_candidate",{count:n.candidates}):Ve(i,"reason_best_candidate_plain"):n.reason?Ge(i,`reason_${n.reason}`,""):"";return J`<section
+  </section>`}(e)}function Gt(e){const{lang:t,snap:a}=e,i=Je(t,a.realism.score,1);return null===a.realism.min?Ge(t,"realism_label_plain",{score:i}):Ge(t,"realism_label",{score:i,minimum:Je(t,a.realism.min)})}function Kt(e){const{lang:t,snap:a}=e,i=[];return a.realism.candidates&&i.push(Ge(t,"best_of",{count:a.realism.candidates})),null!==a.realism.min&&i.push(Ge(t,"minimum",{value:Je(t,a.realism.min)})),i.join(" · ")}function Yt(e){const{weekday:t,weekend:a}=e.snap.model;if(null===t||null===a||t+a<=0)return X;const i=t/(t+a)*100;return Y`<div class="split" aria-hidden="true">
+    <i class="weekday" style="width:${i.toFixed(1)}%"></i
+    ><i class="weekend" style="width:${(100-i).toFixed(1)}%"></i>
+  </div>`}function Jt(e){const{lang:t,snap:a}=e,{weekday:i,weekend:n}=a.model;return null===i||null===n?"":Ge(t,"split",{weekday:Je(t,i),weekend:Je(t,n)})}function Qt(e,t){const{lang:a,snap:i}=e,{realism:n,model:s,learning:o}=i;if(null===n.score&&null===s.nights&&null===o.valid)return qt(e,"figures",Ge(a,"realism"));const r=Je(a,n.score,1);if("ring"===t){const t="best_candidate"===n.reason?n.candidates?Ge(a,"reason_best_candidate",{count:n.candidates}):Ge(a,"reason_best_candidate_plain"):n.reason?Ye(a,`reason_${n.reason}`,""):"";return Y`<section
       class="block figures ringed"
       role="button"
       tabindex="0"
-      @keydown=${zt}
+      @keydown=${Pt}
       @click=${e.open("realism")}
     >
       <div class="ring-wrap">
-        ${function(e,t,i){const a=80,n=2*Math.PI*66,s=null===e?0:Re(e/100,0,1),o=null===t?0:Re(t,0,100)/100*2*Math.PI,r=e=>`${(a+e*Math.sin(o)).toFixed(1)} ${(a-e*Math.cos(o)).toFixed(1)}`;return J`<svg class="ring" viewBox="0 0 ${160} ${160}" role="img" aria-label=${i}>
-    <circle class="track" cx=${a} cy=${a} r=${66}></circle>
-    ${s>0?Y`<circle
+        ${function(e,t,a){const i=80,n=2*Math.PI*66,s=null===e?0:qe(e/100,0,1),o=null===t?0:qe(t,0,100)/100*2*Math.PI,r=e=>`${(i+e*Math.sin(o)).toFixed(1)} ${(i-e*Math.cos(o)).toFixed(1)}`;return Y`<svg class="ring" viewBox="0 0 ${160} ${160}" role="img" aria-label=${a}>
+    <circle class="track" cx=${i} cy=${i} r=${66}></circle>
+    ${s>0?J`<circle
           class="value ${null!==t&&null!==e&&e<t?"low":""}"
-          cx=${a}
-          cy=${a}
+          cx=${i}
+          cy=${i}
           r=${66}
           stroke-dasharray="${(n*s).toFixed(1)} ${n.toFixed(1)}"
-          transform="rotate(-90 ${a} ${a})"
+          transform="rotate(-90 ${i} ${i})"
         ></circle>`:null}
-    ${null===t?null:Y`<path class="mark" d="M${r(55)}L${r(77)}"></path>`}
-  </svg>`}(n.score,n.min,Wt(e))}
+    ${null===t?null:J`<path class="mark" d="M${r(55)}L${r(77)}"></path>`}
+  </svg>`}(n.score,n.min,Gt(e))}
         <div class="ring-value"><b>${r}</b><span>%</span></div>
       </div>
       <div class="ring-side">
-        <div class="label"><span>${Ve(i,"realism")}</span></div>
-        ${t?J`<p class="reason">${t}</p>`:X}
-        <p class="notes">${Vt(e)}</p>
+        <div class="label"><span>${Ge(a,"realism")}</span></div>
+        ${t?Y`<p class="reason">${t}</p>`:X}
+        <p class="notes">${Kt(e)}</p>
       </div>
-    </section>`}if("tiles"===t){const t=null===n.score?0:Math.min(Math.max(n.score,0),100);return J`<div class="grid three figures tiles">
-      <div class="tile" role="button" tabindex="0" @keydown=${zt} @click=${e.open("realism")}>
-        <div class="label"><span>${Ve(i,"realism")}</span></div>
+    </section>`}if("tiles"===t){const t=null===n.score?0:Math.min(Math.max(n.score,0),100);return Y`<div class="grid three figures tiles">
+      <div class="tile" role="button" tabindex="0" @keydown=${Pt} @click=${e.open("realism")}>
+        <div class="label"><span>${Ge(a,"realism")}</span></div>
         <div class="figure"><b>${r}</b><span>%</span></div>
         <div class="thin" aria-hidden="true">
           <i style="width:${t}%"></i>
-          ${null===n.min?X:J`<u style="left:${Math.min(Math.max(n.min,0),100)}%"></u>`}
+          ${null===n.min?X:Y`<u style="left:${Math.min(Math.max(n.min,0),100)}%"></u>`}
         </div>
-        <div class="sub">${Vt(e)}</div>
-      </div>
-      <div class="tile" role="button" tabindex="0" @keydown=${zt} @click=${e.open("model")}>
-        <div class="label"><span>${Ve(i,"model")}</span></div>
-        <div class="figure">
-          <b>${Ke(i,s.nights)}</b
-          ><span>${Ve(i,1===s.nights?"nights_one":"nights")}</span>
-        </div>
-        ${Gt(e)}
         <div class="sub">${Kt(e)}</div>
+      </div>
+      <div class="tile" role="button" tabindex="0" @keydown=${Pt} @click=${e.open("model")}>
+        <div class="label"><span>${Ge(a,"model")}</span></div>
+        <div class="figure">
+          <b>${Je(a,s.nights)}</b
+          ><span>${Ge(a,1===s.nights?"nights_one":"nights")}</span>
+        </div>
+        ${Yt(e)}
+        <div class="sub">${Jt(e)}</div>
       </div>
       <div
         class="tile"
         role="button"
         tabindex="0"
-        @keydown=${zt}
+        @keydown=${Pt}
         @click=${e.open("learning_days")}
       >
-        <div class="label"><span>${Ve(i,"learning")}</span></div>
+        <div class="label"><span>${Ge(a,"learning")}</span></div>
         <div class="figure">
-          <b>${Ke(i,o.valid)}</b
-          ><span>${Ve(i,1===o.valid?"valid_days_one":"valid_days")}</span>
+          <b>${Je(a,o.valid)}</b
+          ><span>${Ge(a,1===o.valid?"valid_days_one":"valid_days")}</span>
         </div>
         <div class="sub">
-          ${null===o.events?"":Ve(i,"events_count",{count:Ke(i,o.events)})}
+          ${null===o.events?"":Ge(a,"events_count",{count:Je(a,o.events)})}
         </div>
       </div>
-    </div>`}const l=[];return null!==s.minDays&&l.push(Ve(i,"min_nights",{value:Ke(i,s.minDays)})),null!==s.builtAt&&l.push(Ve(i,"rebuilt",{time:Qe(s.builtAt)})),J`<div class="grid two figures gauges">
-    <div class="tile" role="button" tabindex="0" @keydown=${zt} @click=${e.open("realism")}>
-      <div class="label"><span>${Ve(i,"realism")}</span></div>
+    </div>`}const l=[];return null!==s.minDays&&l.push(Ge(a,"min_nights",{value:Je(a,s.minDays)})),null!==s.builtAt&&l.push(Ge(a,"rebuilt",{time:Ze(s.builtAt)})),Y`<div class="grid two figures gauges">
+    <div class="tile" role="button" tabindex="0" @keydown=${Pt} @click=${e.open("realism")}>
+      <div class="label"><span>${Ge(a,"realism")}</span></div>
       <div class="gauge-wrap">
-        ${function(e,t,i){const a=null===t?null:[gt(t/100,73),gt(t/100,95)];return J`<svg class="gauge" viewBox="0 0 ${200} 112" role="img" aria-label=${i}>
-    <path class="track" d=${_t(1)}></path>
-    ${null!==e&&e>0?Y`<path class="value ${null!==t&&e<t?"low":""}" d=${_t(e/100)}></path>`:null}
-    ${a?Y`<path class="mark" d="M${a[0][0].toFixed(1)} ${a[0][1].toFixed(1)}L${a[1][0].toFixed(1)} ${a[1][1].toFixed(1)}"></path>`:null}
-  </svg>`}(n.score,n.min,Wt(e))}
+        ${function(e,t,a){const i=null===t?null:[vt(t/100,73),vt(t/100,95)];return Y`<svg class="gauge" viewBox="0 0 ${200} 112" role="img" aria-label=${a}>
+    <path class="track" d=${ft(1)}></path>
+    ${null!==e&&e>0?J`<path class="value ${null!==t&&e<t?"low":""}" d=${ft(e/100)}></path>`:null}
+    ${i?J`<path class="mark" d="M${i[0][0].toFixed(1)} ${i[0][1].toFixed(1)}L${i[1][0].toFixed(1)} ${i[1][1].toFixed(1)}"></path>`:null}
+  </svg>`}(n.score,n.min,Gt(e))}
         <div class="gauge-value"><b>${r}</b><span>%</span></div>
       </div>
-      <div class="sub centre">${Vt(e)}</div>
+      <div class="sub centre">${Kt(e)}</div>
     </div>
-    <div class="tile" role="button" tabindex="0" @keydown=${zt} @click=${e.open("model")}>
-      <div class="label"><span>${Ve(i,"dream_model")}</span></div>
+    <div class="tile" role="button" tabindex="0" @keydown=${Pt} @click=${e.open("model")}>
+      <div class="label"><span>${Ge(a,"dream_model")}</span></div>
       <div class="figure">
-        <b>${Ke(i,s.nights)}</b
-        ><span>${Ve(i,1===s.nights?"nights_one":"nights")}</span>
+        <b>${Je(a,s.nights)}</b
+        ><span>${Ge(a,1===s.nights?"nights_one":"nights")}</span>
       </div>
-      ${Gt(e)}
-      <div class="sub">${Kt(e)}</div>
+      ${Yt(e)}
+      <div class="sub">${Jt(e)}</div>
       <div class="sub dim">${l.join(" · ")}</div>
     </div>
-  </div>`}function Yt(e){const{lang:t,snap:i}=e,a=[["window",Ve(t,"legend_window")]];return null!==i.window.lateEnd&&a.push(["late",Ve(t,"legend_late")]),i.lit.length&&a.push(["lights",Ve(t,"legend_lights")]),i.plan&&i.plan.bars.length&&a.push(["planned",Ve(t,"legend_planned")]),i.sequences.enabled&&a.push(["walks",Ve(t,"legend_walks")]),i.morning&&a.push(["morning",Ve(t,"legend_morning")]),J`<div class="legend">
-    ${a.map(([e,t])=>J`<span><i class=${e}></i>${t}</span>`)}
-  </div>`}function Qt(e,t){const{lang:i,snap:a}=e,n=Ve(i,"tonight");if("facades"===t){if(!a.lights.length)return Nt(e,"tonight",n);const t=null===a.maxLights?"":null===a.minLights?Ve(i,"max_only",{max:Ke(i,a.maxLights)}):Ve(i,"max_min",{max:Ke(i,a.maxLights),min:Ke(i,a.minLights)});return Dt("tonight facades",n,J`${Ft.filter(e=>a.byFacade[e].length).map(t=>{const n=a.byFacade[t],s=n.filter(e=>e.on).length;return J`<div class="facade-row">
-          <span class="facade-name">${Ve(i,`facade_${t}`)}</span>
+  </div>`}function Xt(e){const{lang:t,snap:a}=e,i=[["window",Ge(t,"legend_window")]];return null!==a.window.lateEnd&&i.push(["late",Ge(t,"legend_late")]),a.lit.length&&i.push(["lights",Ge(t,"legend_lights")]),a.plan&&a.plan.bars.length&&i.push(["planned",Ge(t,"legend_planned")]),a.sequences.enabled&&i.push(["walks",Ge(t,"legend_walks")]),a.morning&&i.push(["morning",Ge(t,"legend_morning")]),Y`<div class="legend">
+    ${i.map(([e,t])=>Y`<span><i class=${e}></i>${t}</span>`)}
+  </div>`}function Zt(e,t){const{lang:a,snap:i}=e,n=Ge(a,"tonight");if("facades"===t){if(!i.lights.length)return qt(e,"tonight",n);const t=null===i.maxLights?"":null===i.minLights?Ge(a,"max_only",{max:Je(a,i.maxLights)}):Ge(a,"max_min",{max:Je(a,i.maxLights),min:Je(a,i.minLights)});return Rt("tonight facades",n,Y`${Dt.filter(e=>i.byFacade[e].length).map(t=>{const n=i.byFacade[t],s=n.filter(e=>e.on).length;return Y`<div class="facade-row">
+          <span class="facade-name">${Ge(a,`facade_${t}`)}</span>
           <span class="squares">
-            ${n.map(t=>J`<button
+            ${n.map(t=>Y`<button
                   type="button"
                   class="square ${t.on?"on":""}"
-                  aria-label="${t.name}: ${Ve(i,t.on?"on":"off")}"
+                  aria-label="${t.name}: ${Ge(a,t.on?"on":"off")}"
                   title=${t.name}
                   @click=${()=>e.openId(t.id)}
                 ></button>`)}
           </span>
-          <span class="facade-count">${Ve(i,"of",{on:s,total:n.length})}</span>
+          <span class="facade-count">${Ge(a,"of",{on:s,total:n.length})}</span>
         </div>`})}
-      ${t?J`<button type="button" class="sub link" @click=${e.open("max_lights")}>${t}</button>`:X}`)}if("clock"===t)return Dt("tonight clockface",n,J`<div class="clock-wrap">${Ut(e)}</div>
-        ${Yt(e)}
-        <div class="sub centre">${It(e)}</div>`);return!("idle"!==a.status&&null!==a.status||a.plan||a.lit.length)&&e.hideEmpty?null:Dt("tonight timeline-block",n,J`<div
+      ${t?Y`<button type="button" class="sub link" @click=${e.open("max_lights")}>${t}</button>`:X}`)}if("clock"===t)return Rt("tonight clockface",n,Y`<div class="clock-wrap">${Bt(e)}</div>
+        ${Xt(e)}
+        <div class="sub centre">${Wt(e)}</div>`);return!("idle"!==i.status&&null!==i.status||i.plan||i.lit.length)&&e.hideEmpty?null:Rt("tonight timeline-block",n,Y`<div
         class="timeline-wrap"
         role="button"
         tabindex="0"
-        @keydown=${zt}
+        @keydown=${Pt}
         @click=${e.open("tonight_plan")}
       >
-        ${function(e,t){const i=[],a=e=>{let t=i.indexOf(e.target);return t<0&&(i.push(e.target),t=i.length-1),t};for(const t of e.lights)e.lit.some(e=>e.target===t.id)&&i.push(t.id);const n=e.plan?e.plan.bars:[],s=null===e.status?null:dt(e.clock),o=null!==s&&s<=st,r=[];for(const t of e.lit)r.push({bar:t,row:a(t),plan:!1});for(const t of n){const i=o&&!e.plan.preview&&e.lit.length?Math.max(t.start,s):t.start;t.end>i&&r.push({bar:{...t,start:i},row:a(t),plan:!0})}const l=Re(i.length,3,8),d=11*l+5*(l-1),c=6+d+12,p=c+10,h=p+16,{window:u,morning:m,sequences:g}=e,_=null!==u.start&&null!==u.end?ft(u.start,u.end):null,v=null!==u.end&&null!==u.lateEnd?ft(u.end,u.lateEnd):null,f=m?ft(m.start,m.end):null,b=g.past.slice();if(g.enabled&&null!==g.next){const e=new Date(g.next);b.push(dt(60*e.getHours()+e.getMinutes()))}const w=(e,t)=>Y`<rect class=${t} x=${vt(e[0]).toFixed(1)} y=${2} width=${Math.max(vt(e[1])-vt(e[0]),1).toFixed(1)} height=${d+8} rx="6"></rect>`;return J`<svg class="timeline" viewBox="0 0 ${640} ${h}" role="img" aria-label=${t}>
+        ${function(e,t){const a=[],i=e=>{let t=a.indexOf(e.target);return t<0&&(a.push(e.target),t=a.length-1),t};for(const t of e.lights)e.lit.some(e=>e.target===t.id)&&a.push(t.id);const n=e.plan?e.plan.bars:[],s=null===e.status?null:pt(e.clock),o=null!==s&&s<=rt,r=[];for(const t of e.lit)r.push({bar:t,row:i(t),plan:!1});for(const t of n){const a=o&&!e.plan.preview&&e.lit.length?Math.max(t.start,s):t.start;t.end>a&&r.push({bar:{...t,start:a},row:i(t),plan:!0})}const l=qe(a.length,3,8),d=11*l+5*(l-1),c=6+d+12,p=c+10,h=p+16,{window:u,morning:m,sequences:g}=e,_=null!==u.start&&null!==u.end?wt(u.start,u.end):null,v=null!==u.end&&null!==u.lateEnd?wt(u.end,u.lateEnd):null,f=m?wt(m.start,m.end):null,b=g.past.slice();if(g.enabled&&null!==g.next){const e=new Date(g.next);b.push(pt(60*e.getHours()+e.getMinutes()))}const w=(e,t)=>J`<rect class=${t} x=${bt(e[0]).toFixed(1)} y=${2} width=${Math.max(bt(e[1])-bt(e[0]),1).toFixed(1)} height=${d+8} rx="6"></rect>`;return Y`<svg class="timeline" viewBox="0 0 ${640} ${h}" role="img" aria-label=${t}>
     ${_?w(_,"band window"):null}
     ${v?w(v,"band late "+(u.late?"active":"")):null}
     ${f?w(f,"band morning"):null}
-    ${[...Array(l).keys()].map(e=>Y`<rect class="lane" x=${8} y=${6+16*e} width=${624} height=${11} rx="5.5"></rect>`)}
-    ${r.filter(e=>e.row<8).map(({bar:e,row:t,plan:i})=>Y`<rect
-          class="bar ${i?"plan":""}"
-          x=${vt(e.start).toFixed(1)}
+    ${[...Array(l).keys()].map(e=>J`<rect class="lane" x=${8} y=${6+16*e} width=${624} height=${11} rx="5.5"></rect>`)}
+    ${r.filter(e=>e.row<8).map(({bar:e,row:t,plan:a})=>J`<rect
+          class="bar ${a?"plan":""}"
+          x=${bt(e.start).toFixed(1)}
           y=${6+16*t}
-          width=${Math.max(vt(e.end)-vt(e.start),3).toFixed(1)}
+          width=${Math.max(bt(e.end)-bt(e.start),3).toFixed(1)}
           height=${11}
           rx="5.5"
         ><title>${e.name}</title></rect>`)}
-    ${b.filter(e=>e>=0&&e<=st).map(e=>Y`<circle class="walk" cx=${vt(e).toFixed(1)} cy=${c} r="4"></circle>`)}
-    ${[0,2,4,6,8,10,12,14,16].map(e=>{const t=((16+e)%24).toString().padStart(2,"0"),i=0===e?"start":16===e?"end":"middle";return Y`<text class="hour" x=${vt(60*e).toFixed(1)} y=${p+12} text-anchor=${i}>${t}</text>`})}
-    ${o?Y`<g class="needle">
-          <path d="M${vt(s).toFixed(1)} ${0}V${c+6}"></path>
-          <circle cx=${vt(s).toFixed(1)} cy=${0} r="3.5"></circle>
+    ${b.filter(e=>e>=0&&e<=rt).map(e=>J`<circle class="walk" cx=${bt(e).toFixed(1)} cy=${c} r="4"></circle>`)}
+    ${[0,2,4,6,8,10,12,14,16].map(e=>{const t=((16+e)%24).toString().padStart(2,"0"),a=0===e?"start":16===e?"end":"middle";return J`<text class="hour" x=${bt(60*e).toFixed(1)} y=${p+12} text-anchor=${a}>${t}</text>`})}
+    ${o?J`<g class="needle">
+          <path d="M${bt(s).toFixed(1)} ${0}V${c+6}"></path>
+          <circle cx=${bt(s).toFixed(1)} cy=${0} r="3.5"></circle>
         </g>`:null}
-  </svg>`}(a,Ve(i,"timeline_label"))}
+  </svg>`}(i,Ge(a,"timeline_label"))}
       </div>
-      ${Yt(e)}
-      <div class="sub">${It(e)}</div>`,a.plan&&a.plan.preview?J`<em class="tag">${Ve(i,"preview")}</em>`:X)}function Xt(e,t){const{lang:i,snap:a}=e,{model:n}=a;if("rhythm"===t){if(!n.hourly)return Nt(e,"model",Ve(i,"rhythm"));const t=e=>J`<span class="rhythm-name">${Ve(i,`row_${e}`)}</span>
-        ${bt.map(t=>{return J`<i class="cell ${e}" style="opacity:${i=n.hourly[e][t],(.08+.92*Re(i,0,1)).toFixed(2)}"></i>`;var i})}`;return Dt("model rhythm",Ve(i,"rhythm"),J`<div
+      ${Xt(e)}
+      <div class="sub">${Wt(e)}</div>`,i.plan&&i.plan.preview?Y`<em class="tag">${Ge(a,"preview")}</em>`:X)}function ea(e,t){const{lang:a,snap:i}=e,{model:n}=i;if("rhythm"===t){if(!n.hourly)return qt(e,"model",Ge(a,"rhythm"));const t=e=>Y`<span class="rhythm-name">${Ge(a,`row_${e}`)}</span>
+        ${yt.map(t=>{return Y`<i class="cell ${e}" style="opacity:${a=n.hourly[e][t],(.08+.92*qe(a,0,1)).toFixed(2)}"></i>`;var a})}`;return Rt("model rhythm",Ge(a,"rhythm"),Y`<div
         class="rhythm-grid"
         role="img"
-        aria-label=${Ve(i,"rhythm_label")}
+        aria-label=${Ge(a,"rhythm_label")}
         @click=${e.open("model")}
       >
         ${t("weekday")} ${t("weekend")}
         <span></span>
-        ${bt.map(e=>J`<span class="rhythm-hour">${String(e).padStart(2,"0")}</span>`)}
-      </div>`)}if(null===n.nights||null===n.weekday&&null===n.weekend)return Nt(e,"model",Ve(i,"model"));const s=t=>{const a=n[t];return J`<div
+        ${yt.map(e=>Y`<span class="rhythm-hour">${String(e).padStart(2,"0")}</span>`)}
+      </div>`)}if(null===n.nights||null===n.weekday&&null===n.weekend)return qt(e,"model",Ge(a,"model"));const s=t=>{const i=n[t];return Y`<div
       class="tile ${t}"
       role="button"
       tabindex="0"
-      @keydown=${zt}
+      @keydown=${Pt}
       @click=${e.open("model")}
     >
-      <div class="label"><span>${Ve(i,`${t}_nights`)}</span></div>
+      <div class="label"><span>${Ge(a,`${t}_nights`)}</span></div>
       <div class="figure">
-        <b>${Ke(i,a)}</b><span>${Ve(i,1===a?"nights_one":"nights")}</span>
+        <b>${Je(a,i)}</b><span>${Ge(a,1===i?"nights_one":"nights")}</span>
       </div>
-      ${n.firstOn[t]?J`<div class="sub">${Ve(i,"first_light",{time:n.firstOn[t]})}</div>
-            ${null===n.mornings[t]?X:J`<div class="sub dim">
-                  ${Ve(i,"from_mornings",{count:Ke(i,n.mornings[t])})}
+      ${n.firstOn[t]?Y`<div class="sub">${Ge(a,"first_light",{time:n.firstOn[t]})}</div>
+            ${null===n.mornings[t]?X:Y`<div class="sub dim">
+                  ${Ge(a,"from_mornings",{count:Je(a,n.mornings[t])})}
                 </div>`}`:X}
-    </div>`};return J`<div class="grid two model split-tiles">${s("weekday")}${s("weekend")}</div>`}function Zt(e){const t=function(e,t){const i=[],{status:a,window:n,realism:s,model:o,sequences:r}=t;if("idle"===a){const a=it(t);i.push(a&&!0!==t.enabled?Ve(e,"msg_idle_alarm",{modes:Ve(e,`msg_modes_${a}`)}):Ve(e,"msg_idle"))}else"waiting"===a?i.push(t.nextEvent&&"start"===t.nextEvent.kind?Ve(e,"msg_waiting",{time:Qe(t.nextEvent.time)}):Ve(e,"msg_waiting_plain")):"simulating"===a?i.push(Ve(e,"msg_simulating",{mode:at(e,t.mode),on:t.lightsOn,total:t.lights.length})):"stopping"===a&&i.push(Ve(e,"msg_stopping"));const l=n.late&&null!==n.lateEnd?n.lateEnd:n.end;if(t.nightType&&null!==n.start&&null!==l&&i.push(Ve(e,n.late?"msg_window_late":"msg_window",{night:Ve(e,`msg_night_${t.nightType}`),start:Ye(n.start),end:Ye(l)})),"dream"===t.mode&&null!==s.score){const t=Ke(e,s.score,1);"low_score"===s.reason&&null!==s.min?i.push(Ve(e,"msg_realism_low",{score:t,minimum:Ke(e,s.min)})):"best_candidate"===s.reason&&s.candidates?i.push(Ve(e,"msg_realism",{score:t,count:s.candidates})):i.push(Ve(e,"msg_realism_plain",{score:t}))}return"dream"!==t.mode&&"idle"!==a||null===o.nights||null===o.weekday||null===o.weekend||i.push(Ve(e,"msg_model",{nights:Ke(e,o.nights),weekday:Ke(e,o.weekday),weekend:Ke(e,o.weekend)})),t.badWeather&&"idle"!==a&&i.push(Ve(e,"msg_weather")),r.running?i.push(Ve(e,"msg_walk_running")):r.enabled&&null!==r.next?i.push(Ve(e,"msg_walk_next",{time:Qe(r.next)})):r.enabled&&null!==r.start&&i.push(Ve(e,"msg_walk_from",{time:Ye(r.start)})),t.morning&&"idle"!==a&&i.push(Ve(e,"msg_morning",{time:Ye(t.morning.start)})),i}(e.lang,e.snap);return t.length?J`<p class="night-message">${t.join(" ")}</p>`:null}const ei=p`
+    </div>`};return Y`<div class="grid two model split-tiles">${s("weekday")}${s("weekend")}</div>`}function ta(e){const t=function(e,t){const a=[],{status:i,window:n,realism:s,model:o,sequences:r}=t;if("idle"===i){const i=nt(t);a.push(i&&!0!==t.enabled?Ge(e,"msg_idle_alarm",{modes:Ge(e,`msg_modes_${i}`)}):Ge(e,"msg_idle"))}else"waiting"===i?a.push(t.nextEvent&&"start"===t.nextEvent.kind?Ge(e,"msg_waiting",{time:Ze(t.nextEvent.time)}):Ge(e,"msg_waiting_plain")):"simulating"===i?a.push(Ge(e,"msg_simulating",{mode:st(e,t.mode),on:t.lightsOn,total:t.lights.length})):"stopping"===i&&a.push(Ge(e,"msg_stopping"));const l=n.late&&null!==n.lateEnd?n.lateEnd:n.end;if(t.nightType&&null!==n.start&&null!==l&&a.push(Ge(e,n.late?"msg_window_late":"msg_window",{night:Ge(e,`msg_night_${t.nightType}`),start:Xe(n.start),end:Xe(l)})),"dream"===t.mode&&null!==s.score){const t=Je(e,s.score,1);"low_score"===s.reason&&null!==s.min?a.push(Ge(e,"msg_realism_low",{score:t,minimum:Je(e,s.min)})):"best_candidate"===s.reason&&s.candidates?a.push(Ge(e,"msg_realism",{score:t,count:s.candidates})):a.push(Ge(e,"msg_realism_plain",{score:t}))}return"dream"!==t.mode&&"idle"!==i||null===o.nights||null===o.weekday||null===o.weekend||a.push(Ge(e,"msg_model",{nights:Je(e,o.nights),weekday:Je(e,o.weekday),weekend:Je(e,o.weekend)})),t.badWeather&&"idle"!==i&&a.push(Ge(e,"msg_weather")),r.running?a.push(Ge(e,"msg_walk_running")):r.enabled&&null!==r.next?a.push(Ge(e,"msg_walk_next",{time:Ze(r.next)})):r.enabled&&null!==r.start&&a.push(Ge(e,"msg_walk_from",{time:Xe(r.start)})),t.morning&&"idle"!==i&&a.push(Ge(e,"msg_morning",{time:Xe(t.morning.start)})),a}(e.lang,e.snap);return t.length?Y`<p class="night-message">${t.join(" ")}</p>`:null}const aa=p`
   :host {
     display: block;
     --lp-bg: linear-gradient(170deg, #0f1b30 0%, #0a1322 100%);
@@ -768,6 +769,12 @@ var e,t,i,a,n,s;const o=globalThis,r=o.ShadowRoot&&(void 0===o.ShadyCSS||o.Shady
   .unit {
     font-size: 15px;
     color: var(--lp-muted);
+  }
+  .now-sub .line {
+    display: block;
+  }
+  .now-sub .next {
+    white-space: nowrap;
   }
   .now-sub {
     margin-top: 6px;
@@ -1706,20 +1713,20 @@ var e,t,i,a,n,s;const o=globalThis,r=o.ShadowRoot&&(void 0===o.ShadyCSS||o.Shady
     line-height: 1;
     text-align: center;
   }
-`,ti={header:1,now:4,figures:3,tonight:3,model:2,learning:2,chips:1,controls:5,message:2},ii=["late_arrival","night_walks","window","late_end","sequence_start","max_lights","min_lights","stop_behavior","random_start_end"];class ai extends me{constructor(){super(...arguments),this._failed=!1,this._tab=null,this._pending={},this._toast=null,this._confirm=null,this._history={},this._now=Date.now(),this._loading=!1,this._retryAt=0,this._historyAt=0,this._historyBase=0,this._historyLoading=!1,this._sent=0,this._tokens={},this._moreInfo=e=>{e&&this.dispatchEvent(new CustomEvent("hass-more-info",{detail:{entityId:e},bubbles:!0,composed:!0}))},this._open=e=>()=>this._moreInfo(this._eid(e)),this._setMode=e=>{var t;e!==this._shown("mode",null===(t=this._entity("mode"))||void 0===t?void 0:t.state)&&this._send("mode",e,"select","select_option",{option:e},Ve(this._lang,"mode"))},this._requestStop=()=>{var e;!1===(null===(e=this._config)||void 0===e?void 0:e.confirm_stop)?this._stop():this._ask("stop")},this._confirmKey=e=>{"Escape"===e.key&&(this._confirm=null)},this._tabKey=e=>{if("ArrowRight"!==e.key&&"ArrowLeft"!==e.key)return;const t=Array.prototype.slice.call(this.renderRoot.querySelectorAll(".tabs .tab")),i=t.indexOf(e.target);if(i<0)return;e.preventDefault();const a=t[(i+("ArrowRight"===e.key?1:t.length-1))%t.length];a.click(),this.updateComplete.then(()=>a.focus())}}static getConfigElement(){return document.createElement("luma-presence-card-editor")}static getStubConfig(){return{preset:"facade"}}setConfig(e){if(!e||"object"!=typeof e)throw new Error("Invalid configuration");this._config={...e}}getCardSize(){const e=Me(this._config).filter(e=>!e.hidden),t="tabs"===Le(this._config),i=e.reduce((e,t)=>e+ti[t.name],0);return Math.max(3,t?Math.ceil(i/2)+1:i)}getGridOptions(){return{columns:12,min_columns:6,rows:"auto",min_rows:3}}get _lang(){var e;return We(this.hass,null===(e=this._config)||void 0===e?void 0:e.language)}connectedCallback(){super.connectedCallback(),"ResizeObserver"in window&&!this._sizer&&(this._sizer=new ResizeObserver(e=>{const t=e[0].contentRect.width;t&&window.requestAnimationFrame(()=>{this.classList.toggle("lp-narrow",t<=420),this.classList.toggle("lp-wide",t>=640)})}),this._sizer.observe(this)),void 0===this._ticker&&(this._ticker=window.setInterval(()=>{this._now=Date.now(),this._now-this._historyAt>3e5&&this._loadHistory()},3e4))}disconnectedCallback(){super.disconnectedCallback(),this._sizer&&(this._sizer.disconnect(),this._sizer=void 0),window.clearInterval(this._ticker),this._ticker=void 0,window.clearTimeout(this._toastTimer),window.clearTimeout(this._historyTimer),this._historyTimer=void 0,this._confirm=null}willUpdate(e){var t,i;if(e.has("_config")){const e=this._config,t="auto"===(null==e?void 0:e.theme)?"auto":"glass";this.getAttribute("theme")!==t&&this.setAttribute("theme",t),this.classList.toggle("lp-still",!1===(null==e?void 0:e.animations))}if(e.has("hass")||e.has("_config")){const e=!1===(null===(i=null===(t=this.hass)||void 0===t?void 0:t.themes)||void 0===i?void 0:i.darkMode)?"light":"dark";this.getAttribute("scheme")!==e&&this.setAttribute("scheme",e)}if(this._maybeLoad(),e.has("hass")&&this.hass){let t=this._pending;for(const e of Object.keys(t)){const i=this.hass.states[this._eid(e)||""];i&&this._same(i.state,t[e])&&(t={...t},delete t[e])}this._pending=t;const i=e.get("hass");if(i&&this._luma&&void 0===this._historyTimer){this._historyIds().some(e=>i.states[e]!==this.hass.states[e])&&(this._historyTimer=window.setTimeout(()=>{this._historyTimer=void 0,this._loadHistory()},3e3))}}e.has("_luma")&&this._luma&&this._loadHistory()}shouldUpdate(e){var t,i,a,n,s;if(e.size>1||!e.has("hass"))return!0;const o=e.get("hass");if(!o||!this.hass||!this._luma)return!0;const r=null===(t=this._config)||void 0===t?void 0:t.language;if(We(o,r)!==We(this.hass,r)||Be(o)!==Be(this.hass)||(null===(i=o.themes)||void 0===i?void 0:i.darkMode)!==(null===(a=this.hass.themes)||void 0===a?void 0:a.darkMode)||(null===(n=o.user)||void 0===n?void 0:n.is_admin)!==(null===(s=this.hass.user)||void 0===s?void 0:s.is_admin))return!0;for(const e of this._watched())if(o.states[e]!==this.hass.states[e])return!0;return!1}_watched(){var e,t,i,a;const n=this._luma,s=n.lights||{front:[],rear:[],interior:[]},o=[...Object.keys(n.entities).map(e=>n.entities[e]),...Object.keys((null===(e=this._config)||void 0===e?void 0:e.entities)||{}).map(e=>this._config.entities[e]),...s.front||[],...s.rear||[],...s.interior||[],null===(t=n.alarm)||void 0===t?void 0:t.entity_id,"sun.sun"],r=null===(a=null===(i=this.hass)||void 0===i?void 0:i.states[this._eid("simulation_lights")||""])||void 0===a?void 0:a.attributes;for(const e of["front","rear","interior"])r&&Array.isArray(r[e])&&o.push(...r[e]);return o.filter(e=>!!e)}_maybeLoad(){if(!this.hass||!this._config||this._loading)return;const e=this._config.entry_id||null;this._luma&&this._loadedEntry===e||this._failed&&this._loadedEntry===e&&Date.now()<this._retryAt||(this._loading=!0,this._loadedEntry=e,function(e,t){const i={type:"luma_presence/config"};return t&&(i.entry_id=t),e.callWS(i)}(this.hass,e||void 0).then(e=>{this._luma=e,this._failed=!1}).catch(()=>{this._luma=void 0,this._failed=!0,this._retryAt=Date.now()+3e4,window.setTimeout(()=>this.requestUpdate(),30100)}).finally(()=>{this._loading=!1}))}_historyIds(){const e=this._luma;if(!e)return[];const t=e.lights||{front:[],rear:[],interior:[]},i=this._eid("sequence_running");return[...t.front||[],...t.rear||[],...t.interior||[]].concat(i?[i]:[])}_loadHistory(){const e=this.hass;if(!e||!this._luma||this._historyLoading)return;const t=Date.now(),i=lt(t);if(this._historyAt=t,i>=t)return Object.keys(this._history).length&&(this._history={}),void(this._historyBase=i);this._historyLoading=!0,function(e,t,i,a){return t.length?e.callWS({type:"history/history_during_period",start_time:new Date(i).toISOString(),end_time:new Date(a).toISOString(),entity_ids:t,minimal_response:!0,no_attributes:!0,significant_changes_only:!1}).then(e=>{var n,s,o,r;const l={};for(const d of t){const t=e&&e[d]||[],c=[];let p=null;for(const e of t){const t=null!==(n=e.s)&&void 0!==n?n:e.state,a=null!==(r=null!==(o=null!==(s=e.lu)&&void 0!==s?s:e.lc)&&void 0!==o?o:e.last_changed)&&void 0!==r?r:e.last_updated,l="number"==typeof a?1e3*a:"string"==typeof a?Date.parse(a):NaN;if(!Number.isFinite(l))continue;const d=Math.max(l,i);"on"===t?null===p&&(p=d):null!==p&&(d>p&&c.push([p,d]),p=null)}null!==p&&a>p&&c.push([p,a]),l[d]=c}return l}):Promise.resolve({})}(e,this._historyIds(),i,t).then(e=>{this._history=e,this._historyBase=i}).catch(()=>{this._historyBase!==i&&(this._history={}),this._historyBase=i}).finally(()=>{this._historyLoading=!1})}_eid(e){var t,i,a;return(null===(i=null===(t=this._config)||void 0===t?void 0:t.entities)||void 0===i?void 0:i[e])||(null===(a=this._luma)||void 0===a?void 0:a.entities[e])}_entity(e){return Oe(this.hass,this._eid(e))}get _admin(){var e,t;return!1!==(null===(t=null===(e=this.hass)||void 0===e?void 0:e.user)||void 0===t?void 0:t.is_admin)}_same(e,t){return"boolean"==typeof t?e===(t?"on":"off"):"number"==typeof t?Number(e)===t:String(t)===e||`${t}:00`===e}_shown(e,t){return Object.prototype.hasOwnProperty.call(this._pending,e)?this._pending[e]:t}_busy(e){return Object.prototype.hasOwnProperty.call(this._pending,e)}_settle(e,t){if(this._tokens[e]!==t||!this._busy(e))return;const i={...this._pending};delete i[e],this._pending=i}_send(e,t,i,a,n,s){const o=this.hass,r=this._eid(e);if(!o||!r)return;const l=++this._sent;this._tokens[e]=l,this._pending={...this._pending,[e]:t};const d="button"===i;Promise.resolve().then(()=>o.callService(i,a,{entity_id:r,...n})).then(()=>{d?this._settle(e,l):window.setTimeout(()=>this._settle(e,l),4e3)}).catch(t=>{console.error(`LumaPresence: ${i}.${a} failed for ${r}`,t),this._settle(e,l),this._say(Ve(this._lang,d?"failed_press":"failed",{name:s}))})}_say(e){this._toast=e,window.clearTimeout(this._toastTimer),this._toastTimer=window.setTimeout(()=>this._toast=null,6e3)}_toggle(e,t,i){this._send(e,t,"switch",t?"turn_on":"turn_off",{},i)}_stop(){this._confirm=null,this._toggle("simulation",!1,Ve(this._lang,"ctl_simulation"))}_ask(e){this._confirm=e,this.updateComplete.then(()=>{const e=this.renderRoot.querySelector(".confirm .cancel");e&&e.focus()})}render(){try{const e=this._renderCard();return this._lastError=void 0,e}catch(e){const t=e instanceof Error?e.message:String(e);return this._lastError!==t&&(this._lastError=t,console.error("LumaPresence: the card could not be drawn",e)),J`<ha-card>
+`,ia={header:1,now:4,figures:3,tonight:3,model:2,learning:2,chips:1,controls:5,message:2},na=["late_arrival","night_walks","window","late_end","sequence_start","max_lights","min_lights","stop_behavior","random_start_end"];class sa extends me{constructor(){super(...arguments),this._failed=!1,this._tab=null,this._pending={},this._toast=null,this._confirm=null,this._history={},this._now=Date.now(),this._loading=!1,this._retryAt=0,this._historyAt=0,this._historyBase=0,this._historyLoading=!1,this._sent=0,this._tokens={},this._moreInfo=e=>{e&&this.dispatchEvent(new CustomEvent("hass-more-info",{detail:{entityId:e},bubbles:!0,composed:!0}))},this._open=e=>()=>this._moreInfo(this._eid(e)),this._setMode=e=>{var t;e!==this._shown("mode",null===(t=this._entity("mode"))||void 0===t?void 0:t.state)&&this._send("mode",e,"select","select_option",{option:e},Ge(this._lang,"mode"))},this._requestStop=()=>{var e;!1===(null===(e=this._config)||void 0===e?void 0:e.confirm_stop)?this._stop():this._ask("stop")},this._confirmKey=e=>{"Escape"===e.key&&(this._confirm=null)},this._tabKey=e=>{if("ArrowRight"!==e.key&&"ArrowLeft"!==e.key)return;const t=Array.prototype.slice.call(this.renderRoot.querySelectorAll(".tabs .tab")),a=t.indexOf(e.target);if(a<0)return;e.preventDefault();const i=t[(a+("ArrowRight"===e.key?1:t.length-1))%t.length];i.click(),this.updateComplete.then(()=>i.focus())}}static getConfigElement(){return document.createElement("luma-presence-card-editor")}static getStubConfig(){return{preset:"facade"}}setConfig(e){if(!e||"object"!=typeof e)throw new Error("Invalid configuration");this._config={...e}}getCardSize(){const e=Me(this._config).filter(e=>!e.hidden),t="tabs"===ze(this._config),a=e.reduce((e,t)=>e+ia[t.name],0);return Math.max(3,t?Math.ceil(a/2)+1:a)}getGridOptions(){return{columns:12,min_columns:6,rows:"auto",min_rows:3}}get _lang(){var e;return Ve(this.hass,null===(e=this._config)||void 0===e?void 0:e.language)}connectedCallback(){super.connectedCallback(),"ResizeObserver"in window&&!this._sizer&&(this._sizer=new ResizeObserver(e=>{const t=e[0].contentRect.width;t&&window.requestAnimationFrame(()=>{this.classList.toggle("lp-narrow",t<=420),this.classList.toggle("lp-wide",t>=640)})}),this._sizer.observe(this)),void 0===this._ticker&&(this._ticker=window.setInterval(()=>{this._now=Date.now(),this._now-this._historyAt>3e5&&this._loadHistory()},3e4))}disconnectedCallback(){super.disconnectedCallback(),this._sizer&&(this._sizer.disconnect(),this._sizer=void 0),window.clearInterval(this._ticker),this._ticker=void 0,window.clearTimeout(this._toastTimer),window.clearTimeout(this._historyTimer),this._historyTimer=void 0,this._confirm=null}willUpdate(e){var t,a;if(e.has("_config")){const e=this._config,t="auto"===(null==e?void 0:e.theme)?"auto":"glass";this.getAttribute("theme")!==t&&this.setAttribute("theme",t),this.classList.toggle("lp-still",!1===(null==e?void 0:e.animations))}if(e.has("hass")||e.has("_config")){const e=!1===(null===(a=null===(t=this.hass)||void 0===t?void 0:t.themes)||void 0===a?void 0:a.darkMode)?"light":"dark";this.getAttribute("scheme")!==e&&this.setAttribute("scheme",e)}if(this._maybeLoad(),e.has("hass")&&this.hass){let t=this._pending;for(const e of Object.keys(t)){const a=this.hass.states[this._eid(e)||""];a&&this._same(a.state,t[e])&&(t={...t},delete t[e])}this._pending=t;const a=e.get("hass");if(a&&this._luma&&void 0===this._historyTimer){this._historyIds().some(e=>a.states[e]!==this.hass.states[e])&&(this._historyTimer=window.setTimeout(()=>{this._historyTimer=void 0,this._loadHistory()},3e3))}}e.has("_luma")&&this._luma&&this._loadHistory()}shouldUpdate(e){var t,a,i,n,s;if(e.size>1||!e.has("hass"))return!0;const o=e.get("hass");if(!o||!this.hass||!this._luma)return!0;const r=null===(t=this._config)||void 0===t?void 0:t.language;if(Ve(o,r)!==Ve(this.hass,r)||We(o)!==We(this.hass)||(null===(a=o.themes)||void 0===a?void 0:a.darkMode)!==(null===(i=this.hass.themes)||void 0===i?void 0:i.darkMode)||(null===(n=o.user)||void 0===n?void 0:n.is_admin)!==(null===(s=this.hass.user)||void 0===s?void 0:s.is_admin))return!0;for(const e of this._watched())if(o.states[e]!==this.hass.states[e])return!0;return!1}_watched(){var e,t,a,i;const n=this._luma,s=n.lights||{front:[],rear:[],interior:[]},o=[...Object.keys(n.entities).map(e=>n.entities[e]),...Object.keys((null===(e=this._config)||void 0===e?void 0:e.entities)||{}).map(e=>this._config.entities[e]),...s.front||[],...s.rear||[],...s.interior||[],null===(t=n.alarm)||void 0===t?void 0:t.entity_id,"sun.sun"],r=null===(i=null===(a=this.hass)||void 0===a?void 0:a.states[this._eid("simulation_lights")||""])||void 0===i?void 0:i.attributes;for(const e of["front","rear","interior"])r&&Array.isArray(r[e])&&o.push(...r[e]);return o.filter(e=>!!e)}_maybeLoad(){if(!this.hass||!this._config||this._loading)return;const e=this._config.entry_id||null;this._luma&&this._loadedEntry===e||this._failed&&this._loadedEntry===e&&Date.now()<this._retryAt||(this._loading=!0,this._loadedEntry=e,function(e,t){const a={type:"luma_presence/config"};return t&&(a.entry_id=t),e.callWS(a)}(this.hass,e||void 0).then(e=>{this._luma=e,this._failed=!1}).catch(()=>{this._luma=void 0,this._failed=!0,this._retryAt=Date.now()+3e4,window.setTimeout(()=>this.requestUpdate(),30100)}).finally(()=>{this._loading=!1}))}_historyIds(){const e=this._luma;if(!e)return[];const t=e.lights||{front:[],rear:[],interior:[]},a=this._eid("sequence_running");return[...t.front||[],...t.rear||[],...t.interior||[]].concat(a?[a]:[])}_loadHistory(){const e=this.hass;if(!e||!this._luma||this._historyLoading)return;const t=Date.now(),a=ct(t);if(this._historyAt=t,a>=t)return Object.keys(this._history).length&&(this._history={}),void(this._historyBase=a);this._historyLoading=!0,function(e,t,a,i){return t.length?e.callWS({type:"history/history_during_period",start_time:new Date(a).toISOString(),end_time:new Date(i).toISOString(),entity_ids:t,minimal_response:!0,no_attributes:!0,significant_changes_only:!1}).then(e=>{var n,s,o,r;const l={};for(const d of t){const t=e&&e[d]||[],c=[];let p=null;for(const e of t){const t=null!==(n=e.s)&&void 0!==n?n:e.state,i=null!==(r=null!==(o=null!==(s=e.lu)&&void 0!==s?s:e.lc)&&void 0!==o?o:e.last_changed)&&void 0!==r?r:e.last_updated,l="number"==typeof i?1e3*i:"string"==typeof i?Date.parse(i):NaN;if(!Number.isFinite(l))continue;const d=Math.max(l,a);"on"===t?null===p&&(p=d):null!==p&&(d>p&&c.push([p,d]),p=null)}null!==p&&i>p&&c.push([p,i]),l[d]=c}return l}):Promise.resolve({})}(e,this._historyIds(),a,t).then(e=>{this._history=e,this._historyBase=a}).catch(()=>{this._historyBase!==a&&(this._history={}),this._historyBase=a}).finally(()=>{this._historyLoading=!1})}_eid(e){var t,a,i;return(null===(a=null===(t=this._config)||void 0===t?void 0:t.entities)||void 0===a?void 0:a[e])||(null===(i=this._luma)||void 0===i?void 0:i.entities[e])}_entity(e){return Fe(this.hass,this._eid(e))}get _admin(){var e,t;return!1!==(null===(t=null===(e=this.hass)||void 0===e?void 0:e.user)||void 0===t?void 0:t.is_admin)}_same(e,t){return"boolean"==typeof t?e===(t?"on":"off"):"number"==typeof t?Number(e)===t:String(t)===e||`${t}:00`===e}_shown(e,t){return Object.prototype.hasOwnProperty.call(this._pending,e)?this._pending[e]:t}_busy(e){return Object.prototype.hasOwnProperty.call(this._pending,e)}_settle(e,t){if(this._tokens[e]!==t||!this._busy(e))return;const a={...this._pending};delete a[e],this._pending=a}_send(e,t,a,i,n,s){const o=this.hass,r=this._eid(e);if(!o||!r)return;const l=++this._sent;this._tokens[e]=l,this._pending={...this._pending,[e]:t};const d="button"===a;Promise.resolve().then(()=>o.callService(a,i,{entity_id:r,...n})).then(()=>{d?this._settle(e,l):window.setTimeout(()=>this._settle(e,l),4e3)}).catch(t=>{console.error(`LumaPresence: ${a}.${i} failed for ${r}`,t),this._settle(e,l),this._say(Ge(this._lang,d?"failed_press":"failed",{name:s}))})}_say(e){this._toast=e,window.clearTimeout(this._toastTimer),this._toastTimer=window.setTimeout(()=>this._toast=null,6e3)}_toggle(e,t,a){this._send(e,t,"switch",t?"turn_on":"turn_off",{},a)}_stop(){this._confirm=null,this._toggle("simulation",!1,Ge(this._lang,"ctl_simulation"))}_ask(e){this._confirm=e,this.updateComplete.then(()=>{const e=this.renderRoot.querySelector(".confirm .cancel");e&&e.focus()})}render(){try{const e=this._renderCard();return this._lastError=void 0,e}catch(e){const t=e instanceof Error?e.message:String(e);return this._lastError!==t&&(this._lastError=t,console.error("LumaPresence: the card could not be drawn",e)),Y`<ha-card>
         <div class="notice" role="alert">
-          <b>${Ve(this._lang,"render_error")}</b>
+          <b>${Ge(this._lang,"render_error")}</b>
           <code>${t}</code>
         </div>
-      </ha-card>`}}_renderCard(){const e=this.hass,t=this._config;if(!e||!t)return J``;const i=this._lang,a=this._luma;if(!a)return J`<ha-card>
+      </ha-card>`}}_renderCard(){const e=this.hass,t=this._config;if(!e||!t)return Y``;const a=this._lang,i=this._luma;if(!i)return Y`<ha-card>
         <div class="notice">
-          ${this._failed?J`<b>${Ve(i,"error")}</b>${Ve(i,"error_hint")}`:Ve(i,"loading")}
+          ${this._failed?Y`<b>${Ge(a,"error")}</b>${Ge(a,"error_hint")}`:Ge(a,"loading")}
         </div>
-      </ha-card>`;const n=ut(e,a,e=>this._eid(e),this._history,this._now),s={lang:i,snap:n,hideEmpty:!1!==t.hide_empty,open:this._open,openId:this._moreInfo,mode:this._shown("mode",n.mode),setMode:this._setMode,canStop:!!this._eid("simulation")&&!0===this._shown("simulation",n.enabled),requestStop:this._requestStop},o="tabs"===Le(t),r=[];for(const e of Me(t)){if(e.hidden)continue;const i=this._renderSection(e,s);i&&r.push({place:o?ze(t,e.name):"all",body:i})}const l=fe.filter(e=>r.some(t=>t.place===e)),d=this._tab&&l.indexOf(this._tab)>=0?this._tab:l[0];return J`<ha-card class="status-${n.status||"unknown"}">
+      </ha-card>`;const n=gt(e,i,e=>this._eid(e),this._history,this._now),s={lang:a,snap:n,hideEmpty:!1!==t.hide_empty,open:this._open,openId:this._moreInfo,mode:this._shown("mode",n.mode),setMode:this._setMode,canStop:!!this._eid("simulation")&&!0===this._shown("simulation",n.enabled),requestStop:this._requestStop},o="tabs"===ze(t),r=[];for(const e of Me(t)){if(e.hidden)continue;const a=this._renderSection(e,s);a&&r.push({place:o?Le(t,e.name):"all",body:a})}const l=fe.filter(e=>r.some(t=>t.place===e)),d=this._tab&&l.indexOf(this._tab)>=0?this._tab:l[0];return Y`<ha-card class="status-${n.status||"unknown"}">
       <div class="stack">
         ${r.filter(e=>"all"===e.place).map(e=>e.body)}
-        ${l.length?J`<div class="tabs" role="tablist" @keydown=${this._tabKey}>
-                ${l.map(e=>J`<button
+        ${l.length?Y`<div class="tabs" role="tablist" @keydown=${this._tabKey}>
+                ${l.map(e=>Y`<button
                       type="button"
                       role="tab"
                       id="tab-${e}"
@@ -1729,134 +1736,134 @@ var e,t,i,a,n,s;const o=globalThis,r=o.ShadowRoot&&(void 0===o.ShadyCSS||o.Shady
                       tabindex=${e===d?"0":"-1"}
                       @click=${()=>this._tab=e}
                     >
-                      ${Ve(i,`tab_${e}`)}
+                      ${Ge(a,`tab_${e}`)}
                     </button>`)}
               </div>
               <div class="stack panel" id="panel" role="tabpanel" aria-labelledby="tab-${d}">
                 ${r.filter(e=>e.place===d).map(e=>e.body)}
               </div>`:X}
       </div>
-      ${this._renderConfirm(i)}
-      ${this._toast?J`<div class="toast" role="alert">
+      ${this._renderConfirm(a)}
+      ${this._toast?Y`<div class="toast" role="alert">
             <span>${this._toast}</span>
-            <button type="button" aria-label=${Ve(i,"dismiss")} @click=${()=>this._toast=null}>
+            <button type="button" aria-label=${Ge(a,"dismiss")} @click=${()=>this._toast=null}>
               ×
             </button>
           </div>`:X}
-    </ha-card>`}_renderSection(e,t){switch(e.name){case"header":return function(e,t){const{lang:i,snap:a}=e,n=a.status||"unknown",s=jt(i,a)+("simulating"===a.status&&a.mode?` · ${at(i,a.mode)}`:"");return J`<div class="header ${"mode_pills"===t&&a.modes.length?"with-modes":""}">
-    <span class="logo ${n}">${Tt}</span>
-    <span class="name">${Ve(i,"title")}</span>
-    ${"mode_pills"===t&&a.modes.length?J`<span
+    </ha-card>`}_renderSection(e,t){switch(e.name){case"header":return function(e,t){const{lang:a,snap:i}=e,n=i.status||"unknown",s=Nt(a,i)+("simulating"===i.status&&i.mode?` · ${st(a,i.mode)}`:"");return Y`<div class="header ${"mode_pills"===t&&i.modes.length?"with-modes":""}">
+    <span class="logo ${n}">${Ot}</span>
+    <span class="name">${Ge(a,"title")}</span>
+    ${"mode_pills"===t&&i.modes.length?Y`<span
             class="dot ${n}"
             role="img"
             aria-label=${s}
             title=${s}
           ></span>
-          <div class="modes" role="group" aria-label=${Ve(i,"mode")}>
-            ${a.modes.map(t=>J`<button
+          <div class="modes" role="group" aria-label=${Ge(a,"mode")}>
+            ${i.modes.map(t=>Y`<button
                   type="button"
                   class="mode ${e.mode===t?"active":""}"
                   aria-pressed=${e.mode===t?"true":"false"}
                   @click=${()=>e.setMode(t)}
                 >
-                  ${at(i,t)}
+                  ${st(a,t)}
                 </button>`)}
-          </div>`:J`<span></span>
+          </div>`:Y`<span></span>
           <button type="button" class="pill status ${n}" @click=${e.open("status")}>
             <i class="dot ${n}"></i>${s}
           </button>`}
-  </div>`}(t,e.variant);case"now":return Bt(t,e.variant);case"figures":return Jt(t,e.variant);case"tonight":return Qt(t,e.variant);case"model":return Xt(t,e.variant);case"learning":return function(e,t){var i,a,n;const{lang:s,snap:o}=e,{learning:r,deterrence:l}=o;if(null===r.valid)return Nt(e,"learning",Ve(s,"learning"));if("breakdown"===t){const t=r.valid,n=null!==(i=r.partial)&&void 0!==i?i:0,l=null!==(a=r.excluded)&&void 0!==a?a:0,d=Math.max(t+n+l,1),c=[...o.model.atypical.weekday,...o.model.atypical.weekend].sort(),p=[];return r.firstDay&&p.push(Ve(s,"since",{date:et(s,r.firstDay)})),null!==r.events&&p.push(Ve(s,"events_count",{count:Ke(s,r.events)})),null!==r.lights&&p.push(Ve(s,"lights_count",{count:Ke(s,r.lights)})),Dt("learning breakdown",Ve(s,"learning"),J`<div
+  </div>`}(t,e.variant);case"now":return Vt(t,e.variant);case"figures":return Qt(t,e.variant);case"tonight":return Zt(t,e.variant);case"model":return ea(t,e.variant);case"learning":return function(e,t){var a,i,n;const{lang:s,snap:o}=e,{learning:r,deterrence:l}=o;if(null===r.valid)return qt(e,"learning",Ge(s,"learning"));if("breakdown"===t){const t=r.valid,n=null!==(a=r.partial)&&void 0!==a?a:0,l=Math.max((null!==(i=r.excluded)&&void 0!==i?i:0)-n,0),d=Math.max(t+n+l,1),c=[...o.model.atypical.weekday,...o.model.atypical.weekend].sort(),p=[];return r.firstDay&&p.push(Ge(s,"since",{date:at(s,r.firstDay)})),null!==r.events&&p.push(Ge(s,"events_count",{count:Je(s,r.events)})),null!==r.lights&&p.push(Ge(s,"lights_count",{count:Je(s,r.lights)})),Rt("learning breakdown",Ge(s,"learning"),Y`<div
           class="days"
           role="img"
-          aria-label=${Ve(s,"breakdown_label",{valid:t,partial:n,excluded:l})}
+          aria-label=${Ge(s,l>0?"breakdown_label_other":"breakdown_label",{valid:t,partial:n,other:l})}
           @click=${e.open("learning_days")}
         >
           <i class="valid" style="width:${(t/d*100).toFixed(1)}%"></i
           ><i class="partial" style="width:${(n/d*100).toFixed(1)}%"></i
-          ><i class="excluded" style="width:${(l/d*100).toFixed(1)}%"></i>
+          >${l>0?Y`<i class="excluded" style="width:${(l/d*100).toFixed(1)}%"></i>`:X}
         </div>
         <div class="legend">
-          <span><i class="valid"></i><b>${Ke(s,t)}</b> ${Ve(s,"days_valid")}</span>
-          <span><i class="partial"></i><b>${Ke(s,n)}</b> ${Ve(s,"days_partial")}</span>
-          <span><i class="excluded"></i><b>${Ke(s,l)}</b> ${Ve(s,"days_excluded")}</span>
+          <span><i class="valid"></i><b>${Je(s,t)}</b> ${Ge(s,"days_valid")}</span>
+          <span><i class="partial"></i><b>${Je(s,n)}</b> ${Ge(s,"days_partial")}</span>
+          ${l>0?Y`<span><i class="excluded"></i><b>${Je(s,l)}</b> ${Ge(s,"days_other")}</span>`:X}
         </div>
         <div class="sub">${p.join(" · ")}</div>
-        ${c.length?J`<div class="atypical">
-              <span class="sub dim">${Ve(s,"atypical")}</span>
+        ${c.length?Y`<div class="atypical">
+              <span class="sub dim">${Ge(s,"atypical")}</span>
               <span class="pills"
-                >${c.map(e=>J`<span class="pill small">${et(s,e)}</span>`)}</span
+                >${c.map(e=>Y`<span class="pill small">${at(s,e)}</span>`)}</span
               >
-            </div>`:X}`)}const d=null!==(n=l.reactions)&&void 0!==n?n:0;return J`<div class="grid three learning tiles">
+            </div>`:X}`)}const d=null!==(n=l.reactions)&&void 0!==n?n:0;let c=Ge(s,"reactions_tonight");if(d>0&&null!==l.last){const e=l.facade;if(c=Ge(s,"last_reaction",{time:Ze(l.last)}),e){const t=`facade_${e}`;c+=` · ${Ke(t)?Ge(s,t):e}`}}return Y`<div class="grid three learning tiles">
     <div
       class="tile"
       role="button"
       tabindex="0"
-      @keydown=${zt}
+      @keydown=${Pt}
       @click=${e.open("learning_days")}
     >
-      <div class="label"><span>${Ve(s,"learning")}</span></div>
+      <div class="label"><span>${Ge(s,"learning")}</span></div>
       <div class="figure">
-        <b>${Ke(s,r.valid)}</b
-        ><span>${Ve(s,1===r.valid?"valid_days_one":"valid_days")}</span>
+        <b>${Je(s,r.valid)}</b
+        ><span>${Ge(s,1===r.valid?"valid_days_one":"valid_days")}</span>
       </div>
       <div class="sub">
-        ${null===r.events?"":Ve(s,"events_count",{count:Ke(s,r.events)})}
+        ${null===r.events?"":Ge(s,"events_count",{count:Je(s,r.events)})}
       </div>
     </div>
     <div
       class="tile"
       role="button"
       tabindex="0"
-      @keydown=${zt}
+      @keydown=${Pt}
       @click=${e.open("simulation_lights")}
     >
-      <div class="label"><span>${Ve(s,"simulation_lights")}</span></div>
+      <div class="label"><span>${Ge(s,"simulation_lights")}</span></div>
       <div class="figure">
-        <b>${Ke(s,r.simulationLights)}</b
-        ><span>${Ve(s,1===r.simulationLights?"lights_one":"lights")}</span>
+        <b>${Je(s,r.simulationLights)}</b
+        ><span>${Ge(s,1===r.simulationLights?"lights_one":"lights")}</span>
       </div>
       <div class="sub">
-        ${null===r.lights?"":`${Ve(s,"learned_lights")}: ${Ke(s,r.lights)}`}
+        ${null===r.lights?"":`${Ge(s,"learned_lights")}: ${Je(s,r.lights)}`}
       </div>
     </div>
     <div
       class="tile ${l.active?"alert":""}"
       role="button"
       tabindex="0"
-      @keydown=${zt}
+      @keydown=${Pt}
       @click=${e.open("last_deterrence")}
     >
-      <div class="label"><span>${Ve(s,"deterrence")}</span></div>
-      <div class="figure"><b>${Ke(s,d)}</b></div>
+      <div class="label"><span>${Ge(s,"deterrence")}</span></div>
+      <div class="figure"><b>${Je(s,d)}</b></div>
       <div class="sub">
-        ${1===d?Ve(s,"reactions_tonight_one"):Ve(s,"reactions_tonight",{count:Ke(s,d)})}
+        ${c}
       </div>
     </div>
-  </div>`}(t,e.variant);case"chips":return function(e){const{lang:t,snap:i}=e,a=[];if(i.alarm.id&&i.alarm.state){const n=i.alarm.states.indexOf(i.alarm.state)>=0;a.push(J`<button
+  </div>`}(t,e.variant);case"chips":return function(e){const{lang:t,snap:a}=e,i=[];if(a.alarm.id&&a.alarm.state){const n=a.alarm.states.indexOf(a.alarm.state)>=0;i.push(Y`<button
         type="button"
         class="chip ${n?"amber":""}"
-        @click=${()=>e.openId(i.alarm.id)}
+        @click=${()=>e.openId(a.alarm.id)}
       >
-        ${Ve(t,"chip_alarm",{state:Ge(t,`alarm_${i.alarm.state}`,i.alarm.state.replace(/_/g," "))})}
-      </button>`)}if(null!==i.learning.active||null!==i.learning.paused){const n=!0===i.learning.active;a.push(J`<button
+        ${Ge(t,"chip_alarm",{state:Ye(t,`alarm_${a.alarm.state}`,a.alarm.state.replace(/_/g," "))})}
+      </button>`)}if(null!==a.learning.active||null!==a.learning.paused){const n=!0===a.learning.active;i.push(Y`<button
         type="button"
         class="chip ${n?"green":""}"
         @click=${e.open("learning_active")}
       >
-        ${Ve(t,n?"chip_learning_on":"simulating"===i.status&&!0!==i.learning.paused?"chip_learning_simulating":"chip_learning_paused")}
-      </button>`)}if(null!==i.delayedStart||null!==i.delayedEnd){const n=!0===i.delayedStart,s=!0===i.delayedEnd;a.push(J`<button
+        ${Ge(t,n?"chip_learning_on":"simulating"===a.status&&!0!==a.learning.paused?"chip_learning_simulating":"chip_learning_paused")}
+      </button>`)}if(null!==a.delayedStart||null!==a.delayedEnd){const n=!0===a.delayedStart,s=!0===a.delayedEnd;i.push(Y`<button
         type="button"
         class="chip ${n||s?"indigo":""}"
         @click=${e.open(n||!s?"delayed_start":"delayed_end")}
       >
-        ${Ve(t,n&&s?"chip_random_on":n?"chip_random_start":s?"chip_random_end":"chip_random_off")}
-      </button>`)}return null!==i.window.lateEnd&&a.push(J`<button
+        ${Ge(t,n&&s?"chip_random_on":n?"chip_random_start":s?"chip_random_end":"chip_random_off")}
+      </button>`)}return null!==a.window.lateEnd&&i.push(Y`<button
         type="button"
-        class="chip ${i.window.late?"amber":""}"
+        class="chip ${a.window.late?"amber":""}"
         @click=${e.open("late_arrival")}
       >
-        ${Ve(t,i.window.late?"chip_late_on":"chip_late_off")}
-      </button>`),a.length?J`<div class="chips">${a}</div>`:null}(t);case"controls":return this._renderControls(t,e.variant);case"message":return Zt(t);default:return null}}_renderConfirm(e){if(!this._confirm)return X;const t="stop"===this._confirm;return J`<div class="scrim" @click=${()=>this._confirm=null}></div>
+        ${Ge(t,a.window.late?"chip_late_on":"chip_late_off")}
+      </button>`),i.length?Y`<div class="chips">${i}</div>`:null}(t);case"controls":return this._renderControls(t,e.variant);case"message":return ta(t);default:return null}}_renderConfirm(e){if(!this._confirm)return X;const t="stop"===this._confirm;return Y`<div class="scrim" @click=${()=>this._confirm=null}></div>
       <div
         class="confirm"
         role="alertdialog"
@@ -1865,24 +1872,24 @@ var e,t,i,a,n,s;const o=globalThis,r=o.ShadowRoot&&(void 0===o.ShadyCSS||o.Shady
         aria-describedby="confirm-hint"
         @keydown=${this._confirmKey}
       >
-        <b id="confirm-title">${Ve(e,t?"confirm_stop":"confirm_deterrence")}</b>
-        <span id="confirm-hint">${Ve(e,t?"confirm_stop_hint":"confirm_deterrence_hint")}</span>
+        <b id="confirm-title">${Ge(e,t?"confirm_stop":"confirm_deterrence")}</b>
+        <span id="confirm-hint">${Ge(e,t?"confirm_stop_hint":"confirm_deterrence_hint")}</span>
         <div class="confirm-buttons">
           <button type="button" class="cancel" @click=${()=>this._confirm=null}>
-            ${Ve(e,"cancel")}
+            ${Ge(e,"cancel")}
           </button>
           <button
             type="button"
             class="go"
-            @click=${()=>{t?this._stop():(this._confirm=null,this._send("test_deterrence",!0,"button","press",{},Ve(e,"ctl_test_deterrence")))}}
+            @click=${()=>{t?this._stop():(this._confirm=null,this._send("test_deterrence",!0,"button","press",{},Ge(e,"ctl_test_deterrence")))}}
           >
-            ${Ve(e,t?"stop":"run_test")}
+            ${Ge(e,t?"stop":"run_test")}
           </button>
         </div>
-      </div>`}_switch(e,t,i,a,n){const s=this._entity(e);if(!s)return X;const o=this._shown(e,"on"===s.state),r=this._busy(e);return J`<div class="switch-row ${r?"pending":""}">
-      <div class="text" role="button" tabindex="0" @keydown=${zt} @click=${this._open(e)}>
+      </div>`}_switch(e,t,a,i,n){const s=this._entity(e);if(!s)return X;const o=this._shown(e,"on"===s.state),r=this._busy(e);return Y`<div class="switch-row ${r?"pending":""}">
+      <div class="text" role="button" tabindex="0" @keydown=${Pt} @click=${this._open(e)}>
         <span class="first">${t}</span>
-        ${i?J`<span class="second">${i}</span>`:X}
+        ${a?Y`<span class="second">${a}</span>`:X}
       </div>
       <button
         type="button"
@@ -1892,141 +1899,141 @@ var e,t,i,a,n,s;const o=globalThis,r=o.ShadowRoot&&(void 0===o.ShadyCSS||o.Shady
         aria-checked=${o?"true":"false"}
         aria-label=${t}
         aria-busy=${r?"true":"false"}
-        ?disabled=${a}
+        ?disabled=${i}
         @click=${()=>n?n(!o):this._toggle(e,!o,t)}
       >
         <i></i>
       </button>
-    </div>`}_time(e,t,i){const a=this._entity(e);if(!a)return X;const n=String(this._shown(e,a.state)).slice(0,5);return J`<input
+    </div>`}_time(e,t,a){const i=this._entity(e);if(!i)return X;const n=String(this._shown(e,i.state)).slice(0,5);return Y`<input
       type="time"
       class="time ${this._busy(e)?"pending":""}"
       data-key=${e}
       aria-label=${t}
       .value=${n}
-      ?disabled=${i}
-      @change=${i=>{const a=i.target.value;/^\d{2}:\d{2}/.test(a)&&a.slice(0,5)!==n&&this._send(e,a.slice(0,5),"time","set_value",{time:`${a.slice(0,5)}:00`},t)}}
-    />`}_stepper(e,t,i){var a,n;const s=this._entity(e);if(!s)return X;const o=this._lang,r=Number(this._shown(e,Number(s.state))),l=Number(null!==(a=s.attributes.min)&&void 0!==a?a:0),d=Number(null!==(n=s.attributes.max)&&void 0!==n?n:20),c=Number(s.attributes.step)||1,p=i=>{const a=Math.min(Math.max(i,l),d);a!==r&&this._send(e,a,"number","set_value",{value:a},t)};return J`<div class="setting ${this._busy(e)?"pending":""}">
-      <span class="setting-name" role="button" tabindex="0" @keydown=${zt} @click=${this._open(e)}
+      ?disabled=${a}
+      @change=${a=>{const i=a.target.value;/^\d{2}:\d{2}/.test(i)&&i.slice(0,5)!==n&&this._send(e,i.slice(0,5),"time","set_value",{time:`${i.slice(0,5)}:00`},t)}}
+    />`}_stepper(e,t,a){var i,n;const s=this._entity(e);if(!s)return X;const o=this._lang,r=Number(this._shown(e,Number(s.state))),l=Number(null!==(i=s.attributes.min)&&void 0!==i?i:0),d=Number(null!==(n=s.attributes.max)&&void 0!==n?n:20),c=Number(s.attributes.step)||1,p=a=>{const i=Math.min(Math.max(a,l),d);i!==r&&this._send(e,i,"number","set_value",{value:i},t)};return Y`<div class="setting ${this._busy(e)?"pending":""}">
+      <span class="setting-name" role="button" tabindex="0" @keydown=${Pt} @click=${this._open(e)}
         >${t}</span
       >
       <span class="stepper" data-key=${e}>
         <button
           type="button"
-          aria-label=${Ve(o,"decrease",{name:t})}
-          ?disabled=${i||r<=l}
+          aria-label=${Ge(o,"decrease",{name:t})}
+          ?disabled=${a||r<=l}
           @click=${()=>p(r-c)}
         >
           −
         </button>
-        <b aria-live="polite">${Ke(o,r)}</b>
+        <b aria-live="polite">${Je(o,r)}</b>
         <button
           type="button"
-          aria-label=${Ve(o,"increase",{name:t})}
-          ?disabled=${i||r>=d}
+          aria-label=${Ge(o,"increase",{name:t})}
+          ?disabled=${a||r>=d}
           @click=${()=>p(r+c)}
         >
           +
         </button>
       </span>
-    </div>`}_action(e,t,i){var a;if(!this._eid(e)||!(null===(a=this.hass)||void 0===a?void 0:a.states[this._eid(e)]))return X;const n=this._busy(e);return J`<button
+    </div>`}_action(e,t,a){var i;if(!this._eid(e)||!(null===(i=this.hass)||void 0===i?void 0:i.states[this._eid(e)]))return X;const n=this._busy(e);return Y`<button
       type="button"
       class="action ${n?"pending":""}"
       data-key=${e}
       aria-busy=${n?"true":"false"}
       ?disabled=${n}
-      @click=${i||(()=>this._send(e,!0,"button","press",{},t))}
+      @click=${a||(()=>this._send(e,!0,"button","press",{},t))}
     >
       ${t}
-    </button>`}_simulationLine(e,t,i){var a;if(!i)return Ve(e,"off");const n=null===(a=this._entity("simulation"))||void 0===a?void 0:a.attributes.activated_by,s=`alarm_short_${t.alarm.state}`;return"alarm"===n&&t.alarm.state?Ve(e,"sim_by_alarm",{state:Ge(e,s,t.alarm.state.replace(/_/g," "))}):Ve(e,"on")}_renderControls(e,t){const{lang:i,snap:a}=e,n=Te(this._config,t),s=e=>n.indexOf(e)>=0,o=this._admin,r=e=>!o&&ii.indexOf(e)>=0,l=e=>e!==X,d=[];if(s("simulation")){const e=this._shown("simulation",!0===a.enabled);d.push(this._switch("simulation",Ve(i,"ctl_simulation"),this._simulationLine(i,a,e),!1,e=>e?this._toggle("simulation",!0,Ve(i,"ctl_simulation")):this._requestStop()))}if(s("late_arrival")){const{window:e}=a;d.push(this._switch("late_arrival",Ve(i,"ctl_late_arrival"),null!==e.lateEnd&&null!==e.end?Ve(i,"late_line",{late:Ye(e.lateEnd),end:Ye(e.end)}):"",r("late_arrival")))}if(s("night_walks")){const{sequences:e}=a;d.push(this._switch("sequences",Ve(i,"ctl_night_walks"),null===e.start?"":null!==e.min&&null!==e.max?Ve(i,"walks_line",{time:Ye(e.start),min:Ke(i,e.min),max:Ke(i,e.max)}):Ve(i,"walks_line_plain",{time:Ye(e.start)}),r("night_walks")))}if(s("pause_learning")){const e=this._shown("learning_paused",!0===a.learning.paused);d.push(this._switch("learning_paused",Ve(i,"ctl_pause_learning"),Ve(i,e?"learning_line_paused":"learning_line_on"),!1))}s("random_start_end")&&d.push(this._switch("delayed_start",Ve(i,"ctl_random_start"),Ve(i,"random_start_line"),r("random_start_end")),this._switch("delayed_end",Ve(i,"ctl_random_end"),Ve(i,"random_end_line"),r("random_start_end")));const c=[];if(s("window")){const e=this._time("start_time",Ve(i,"ctl_start_time"),r("window")),t=this._time("end_time",Ve(i,"ctl_end_time"),r("window"));(l(e)||l(t))&&c.push(J`<div class="setting">
-            <span class="setting-name">${Ve(i,"ctl_window")}</span>
+    </button>`}_simulationLine(e,t,a){var i;if(!a)return Ge(e,"off");const n=null===(i=this._entity("simulation"))||void 0===i?void 0:i.attributes.activated_by,s=`alarm_short_${t.alarm.state}`;return"alarm"===n&&t.alarm.state?Ge(e,"sim_by_alarm",{state:Ye(e,s,t.alarm.state.replace(/_/g," "))}):Ge(e,"on")}_renderControls(e,t){const{lang:a,snap:i}=e,n=Pe(this._config,t),s=e=>n.indexOf(e)>=0,o=this._admin,r=e=>!o&&na.indexOf(e)>=0,l=e=>e!==X,d=[];if(s("simulation")){const e=this._shown("simulation",!0===i.enabled);d.push(this._switch("simulation",Ge(a,"ctl_simulation"),this._simulationLine(a,i,e),!1,e=>e?this._toggle("simulation",!0,Ge(a,"ctl_simulation")):this._requestStop()))}if(s("late_arrival")){const{window:e}=i;d.push(this._switch("late_arrival",Ge(a,"ctl_late_arrival"),null!==e.lateEnd&&null!==e.end?Ge(a,"late_line",{late:Xe(e.lateEnd),end:Xe(e.end)}):"",r("late_arrival")))}if(s("night_walks")){const{sequences:e}=i;d.push(this._switch("sequences",Ge(a,"ctl_night_walks"),null===e.start?"":null!==e.min&&null!==e.max?Ge(a,"walks_line",{time:Xe(e.start),min:Je(a,e.min),max:Je(a,e.max)}):Ge(a,"walks_line_plain",{time:Xe(e.start)}),r("night_walks")))}if(s("pause_learning")){const e=this._shown("learning_paused",!0===i.learning.paused);d.push(this._switch("learning_paused",Ge(a,"ctl_pause_learning"),Ge(a,e?"learning_line_paused":"learning_line_on"),!1))}s("random_start_end")&&d.push(this._switch("delayed_start",Ge(a,"ctl_random_start"),Ge(a,"random_start_line"),r("random_start_end")),this._switch("delayed_end",Ge(a,"ctl_random_end"),Ge(a,"random_end_line"),r("random_start_end")));const c=[];if(s("window")){const e=this._time("start_time",Ge(a,"ctl_start_time"),r("window")),t=this._time("end_time",Ge(a,"ctl_end_time"),r("window"));(l(e)||l(t))&&c.push(Y`<div class="setting">
+            <span class="setting-name">${Ge(a,"ctl_window")}</span>
             <span class="times">${e}<span class="arrow" aria-hidden="true">→</span>${t}</span>
-          </div>`)}const p=(e,t,i)=>{if(!s(e))return;const a=this._time(t,i,r(e));l(a)&&c.push(J`<div class="setting">
-            <span class="setting-name">${i}</span><span class="times">${a}</span>
-          </div>`)};p("late_end","late_end_time",Ve(i,"ctl_late_end")),p("sequence_start","sequence_start_time",Ve(i,"ctl_sequence_start")),s("max_lights")&&c.push(this._stepper("max_lights",Ve(i,"ctl_max_lights"),r("max_lights"))),s("min_lights")&&c.push(this._stepper("min_lights",Ve(i,"ctl_min_lights"),r("min_lights")));const h=s("stop_behavior")?this._entity("stop_behavior"):void 0;if(h){const e=Ve(i,"ctl_stop_behavior"),t=this._shown("stop_behavior",h.state),a=Array.isArray(h.attributes.options)?h.attributes.options:[t];c.push(J`<div class="setting ${this._busy("stop_behavior")?"pending":""}">
+          </div>`)}const p=(e,t,a)=>{if(!s(e))return;const i=this._time(t,a,r(e));l(i)&&c.push(Y`<div class="setting">
+            <span class="setting-name">${a}</span><span class="times">${i}</span>
+          </div>`)};p("late_end","late_end_time",Ge(a,"ctl_late_end")),p("sequence_start","sequence_start_time",Ge(a,"ctl_sequence_start")),s("max_lights")&&c.push(this._stepper("max_lights",Ge(a,"ctl_max_lights"),r("max_lights"))),s("min_lights")&&c.push(this._stepper("min_lights",Ge(a,"ctl_min_lights"),r("min_lights")));const h=s("stop_behavior")?this._entity("stop_behavior"):void 0;if(h){const e=Ge(a,"ctl_stop_behavior"),t=this._shown("stop_behavior",h.state),i=Array.isArray(h.attributes.options)?h.attributes.options:[t];c.push(Y`<div class="setting ${this._busy("stop_behavior")?"pending":""}">
           <span class="setting-name">${e}</span>
           <select
             data-key="stop_behavior"
             aria-label=${e}
             ?disabled=${r("stop_behavior")}
-            @change=${t=>{const i=t.target.value;this._send("stop_behavior",i,"select","select_option",{option:i},e)}}
+            @change=${t=>{const a=t.target.value;this._send("stop_behavior",a,"select","select_option",{option:a},e)}}
           >
-            ${a.map(e=>J`<option value=${e} ?selected=${e===t}>
-                  ${Ge(i,`stop_${e}`,e)}
+            ${i.map(e=>Y`<option value=${e} ?selected=${e===t}>
+                  ${Ye(a,`stop_${e}`,e)}
                 </option>`)}
           </select>
-        </div>`)}const u=[];s("dream_a_night")&&u.push(this._action("dream_night",Ve(i,"ctl_dream_a_night"))),s("test_walk")&&u.push(this._action("test_sequence",Ve(i,"ctl_test_walk"))),s("test_deterrence")&&u.push(this._action("test_deterrence",Ve(i,"ctl_test_deterrence"),()=>this._ask("deterrence")));const m=s("mode")&&a.modes.length?a.modes:[],g=d.filter(l),_=c.filter(l),v=u.filter(l);if(!(m.length||g.length||_.length||v.length))return null;const f=!o&&n.some(e=>ii.indexOf(e)>=0);return J`<section class="block controls">
-      <div class="label"><span>${Ve(i,"controls")}</span></div>
-      ${m.length?J`<div
+        </div>`)}const u=[];s("dream_a_night")&&u.push(this._action("dream_night",Ge(a,"ctl_dream_a_night"))),s("test_walk")&&u.push(this._action("test_sequence",Ge(a,"ctl_test_walk"))),s("test_deterrence")&&u.push(this._action("test_deterrence",Ge(a,"ctl_test_deterrence"),()=>this._ask("deterrence")));const m=s("mode")&&i.modes.length&&!Te(this._config)?i.modes:[],g=d.filter(l),_=c.filter(l),v=u.filter(l);if(!(m.length||g.length||_.length||v.length))return null;const f=!o&&n.some(e=>na.indexOf(e)>=0);return Y`<section class="block controls">
+      <div class="label"><span>${Ge(a,"controls")}</span></div>
+      ${m.length?Y`<div
             class="modes wide ${this._busy("mode")?"pending":""}"
             role="group"
-            aria-label=${Ve(i,"mode")}
+            aria-label=${Ge(a,"mode")}
           >
-            ${m.map(t=>J`<button
+            ${m.map(t=>Y`<button
                   type="button"
                   class="mode ${e.mode===t?"active":""}"
                   aria-pressed=${e.mode===t?"true":"false"}
                   @click=${()=>this._setMode(t)}
                 >
-                  ${at(i,t)}
+                  ${st(a,t)}
                 </button>`)}
           </div>`:X}
-      ${g.length?J`<div class="switches">${g}</div>`:X}
-      ${_.length?J`<div class="settings">${_}</div>`:X}
-      ${v.length?J`<div class="actions">${v}</div>`:X}
-      ${f?J`<p class="sub dim locked">${Ve(i,"read_only")}</p>`:X}
-    </section>`}}ai.properties={hass:{attribute:!1},_config:{state:!0},_luma:{state:!0},_failed:{state:!0},_tab:{state:!0},_pending:{state:!0},_toast:{state:!0},_confirm:{state:!0},_history:{state:!0},_now:{state:!0}},ai.styles=ei;const ni=["auto","es","en"],si={theme:"glass",language:"auto",hide_empty:!0,confirm_stop:!0,animations:!0},oi=[["status","sensor"],["simulation","switch"],["mode","select"],["context","sensor"],["realism","sensor"],["model","sensor"],["learning_days","sensor"],["learning_active","binary_sensor"],["learning_lights","sensor"],["simulation_lights","sensor"],["tonight_plan","sensor"],["next_event","sensor"],["next_sequence","sensor"],["sequence_running","binary_sensor"],["last_deterrence","sensor"],["late_arrival","switch"],["sequences","switch"],["learning_paused","switch"],["delayed_start","switch"],["delayed_end","switch"],["start_time","time"],["end_time","time"],["late_end_time","time"],["sequence_start_time","time"],["max_lights","number"],["min_lights","number"],["dream_min_score","number"],["dream_min_days","number"],["stop_behavior","select"],["dream_night","button"],["test_sequence","button"],["test_deterrence","button"]],ri={facade:Y`<rect x="6" y="6" width="84" height="30" rx="6" class="sky"></rect>
+      ${g.length?Y`<div class="switches">${g}</div>`:X}
+      ${_.length?Y`<div class="settings">${_}</div>`:X}
+      ${v.length?Y`<div class="actions">${v}</div>`:X}
+      ${f?Y`<p class="sub dim locked">${Ge(a,"read_only")}</p>`:X}
+    </section>`}}sa.properties={hass:{attribute:!1},_config:{state:!0},_luma:{state:!0},_failed:{state:!0},_tab:{state:!0},_pending:{state:!0},_toast:{state:!0},_confirm:{state:!0},_history:{state:!0},_now:{state:!0}},sa.styles=aa;const oa=["auto","es","en"],ra={theme:"glass",language:"auto",hide_empty:!0,confirm_stop:!0,animations:!0},la=[["status","sensor"],["simulation","switch"],["mode","select"],["context","sensor"],["realism","sensor"],["model","sensor"],["learning_days","sensor"],["learning_active","binary_sensor"],["learning_lights","sensor"],["simulation_lights","sensor"],["tonight_plan","sensor"],["next_event","sensor"],["next_sequence","sensor"],["sequence_running","binary_sensor"],["last_deterrence","sensor"],["late_arrival","switch"],["sequences","switch"],["learning_paused","switch"],["delayed_start","switch"],["delayed_end","switch"],["start_time","time"],["end_time","time"],["late_end_time","time"],["sequence_start_time","time"],["max_lights","number"],["min_lights","number"],["dream_min_score","number"],["dream_min_days","number"],["stop_behavior","select"],["dream_night","button"],["test_sequence","button"],["test_deterrence","button"]],da={facade:J`<rect x="6" y="6" width="84" height="30" rx="6" class="sky"></rect>
     <path d="M34 34V22l14-9 14 9v12z" class="house"></path>
     <rect x="40" y="24" width="5" height="6" rx="1" class="lit"></rect>
     <rect x="51" y="24" width="5" height="6" rx="1" class="lit"></rect>
     <circle cx="78" cy="14" r="4" class="moon"></circle>
     <rect x="6" y="40" width="40" height="12" rx="4" class="box"></rect>
     <rect x="50" y="40" width="40" height="12" rx="4" class="box"></rect>
-    <rect x="6" y="56" width="84" height="6" rx="3" class="bar"></rect>`,clock:Y`<circle cx="48" cy="26" r="19" class="ringtrack"></circle>
+    <rect x="6" y="56" width="84" height="6" rx="3" class="bar"></rect>`,clock:J`<circle cx="48" cy="26" r="19" class="ringtrack"></circle>
     <path d="M32.500 15A19 19 0 0 1 60 11.300" class="arc"></path>
     <path d="M48 26V12" class="hand"></path>
     <rect x="6" y="50" width="26" height="12" rx="4" class="box"></rect>
     <rect x="35" y="50" width="26" height="12" rx="4" class="box"></rect>
-    <rect x="64" y="50" width="26" height="12" rx="4" class="box"></rect>`,insight:Y`<rect x="6" y="6" width="84" height="10" rx="5" class="box"></rect>
+    <rect x="64" y="50" width="26" height="12" rx="4" class="box"></rect>`,insight:J`<rect x="6" y="6" width="84" height="10" rx="5" class="box"></rect>
     <rect x="8" y="8" width="26" height="6" rx="3" class="lit"></rect>
     <circle cx="26" cy="40" r="13" class="ringtrack"></circle>
     <path d="M26 27a13 13 0 1 1-12.400 9" class="arc"></path>
     <rect x="48" y="26" width="42" height="12" rx="4" class="indigo"></rect>
-    <rect x="48" y="42" width="42" height="12" rx="4" class="lilac"></rect>`,custom:Y`<rect x="6" y="6" width="84" height="16" rx="5" class="dashed"></rect>
+    <rect x="48" y="42" width="42" height="12" rx="4" class="lilac"></rect>`,custom:J`<rect x="6" y="6" width="84" height="16" rx="5" class="dashed"></rect>
     <rect x="6" y="26" width="40" height="16" rx="5" class="dashed"></rect>
     <rect x="50" y="26" width="40" height="16" rx="5" class="dashed"></rect>
     <rect x="6" y="46" width="84" height="16" rx="5" class="dashed"></rect>
-    <path d="M48 49v10M43 54h10" class="plus"></path>`};class li extends me{constructor(){super(...arguments),this._config={},this._view="visual",this._adding=!1,this._drag=null,this._over=null,this._codeError=!1,this._asked=!1}setConfig(e){this._config={...e}}willUpdate(){var e;this.hass&&!this._asked&&(this._asked=!0,(e=this.hass,e.callWS({type:"luma_presence/entries"})).then(e=>this._entries=e).catch(()=>this._entries=[]))}get _lang(){return We(this.hass,this._config.language)}_emit(e){this._config=e,this.dispatchEvent(new CustomEvent("config-changed",{detail:{config:e},bubbles:!0,composed:!0}))}_set(e,t){const i={...this._config};""===t||null==t||t===si[e]?delete i[e]:i[e]=t,this._emit(i)}_setEntity(e,t){const i={...this._config},a={...i.entities||{}};"string"==typeof t&&t.trim()?a[e]=t.trim():delete a[e],Object.keys(a).length?i.entities=a:delete i.entities,this._emit(i)}_sections(){return Me(this._config)}_pickPreset(e){const t={...this._config};"custom"===e?(t.sections=Ce(this._sections()),"stack"!==Le(this._config)?t.layout="tabs":delete t.layout,t.preset="custom"):(delete t.sections,delete t.layout,delete t.tabs,"facade"===e?delete t.preset:t.preset=e),this._emit(t)}_writeSections(e){const t={...this._config},i=Le(this._config);t.sections=Ce(e),t.preset="custom","tabs"===i?t.layout="tabs":delete t.layout,this._emit(t)}_setLayout(e){const t={...this._config},i=Ee(t);e===("custom"===i?"stack":ye[i].layout)?delete t.layout:t.layout=e,this._emit(t)}_setTab(e,t){const i={...this._config},a={...i.tabs||{}};t===we[e]?delete a[e]:a[e]=t,Object.keys(a).length?i.tabs=a:delete i.tabs,this._emit(i)}_change(e,t){const i=this._sections();i[e]={...i[e],...t},this._writeSections(i)}_move(e,t){const i=this._sections();if(t<0||t>=i.length||e===t)return;const[a]=i.splice(e,1);i.splice(t,0,a),this._writeSections(i),this.updateComplete.then(()=>{var i,a;const n=this.renderRoot.querySelectorAll(".row"),s=null===(i=n[t])||void 0===i?void 0:i.querySelector(t<e?".up":".down"),o=null===(a=n[t])||void 0===a?void 0:a.querySelector(t<e?".down":".up");s&&!s.disabled?s.focus():o&&o.focus()})}_remove(e){const t=this._sections();t.splice(e,1),this._writeSections(t)}_addable(){const e=this._sections(),t=[];for(const i of ve){const a=_e[i].find(t=>!e.some(e=>e.name===i&&e.variant===t));a&&t.push([i,a])}return t}_add(e,t){this._adding=!1,this._writeSections([...this._sections(),{name:e,variant:t,hidden:!1}])}_dragStart(e,t){if("mouse"!==e.pointerType||0===e.button){e.preventDefault();try{e.currentTarget.setPointerCapture(e.pointerId)}catch{}this._drag=t,this._over=t}}_dragMove(e){if(null===this._drag)return;const t=Array.prototype.slice.call(this.renderRoot.querySelectorAll(".row"));let i=t.length-1;for(let a=0;a<t.length;a++)if(e.clientY<t[a].getBoundingClientRect().bottom){i=a;break}this._over=i}_dragEnd(){const e=this._drag,t=this._over;if(this._drag=null,this._over=null,null!==e&&null!==t&&e!==t){const i=this._sections(),[a]=i.splice(e,1);i.splice(t,0,a),this._writeSections(i)}}_controlsVariant(){const e=this._sections().find(e=>"controls"===e.name);return e?e.variant:"quick"}_toggleControl(e,t){const i=this._controlsVariant(),a=Te(this._config,i),n=$e.filter(i=>i===e?t:a.indexOf(i)>=0),s="full"===i?$e:ke,o={...this._config};!function(e,t){return e.length===t.length&&e.every((e,i)=>e===t[i])}(n,s)?o.controls=n:delete o.controls,this._emit(o)}_entrySelector(){const e=this._lang,t=Ve(e,"ed_entry");if(customElements.get("ha-selector"))return J`<ha-selector
+    <path d="M48 49v10M43 54h10" class="plus"></path>`};class ca extends me{constructor(){super(...arguments),this._config={},this._view="visual",this._adding=!1,this._drag=null,this._over=null,this._codeError=!1,this._asked=!1}setConfig(e){this._config={...e}}willUpdate(){var e;this.hass&&!this._asked&&(this._asked=!0,(e=this.hass,e.callWS({type:"luma_presence/entries"})).then(e=>this._entries=e).catch(()=>this._entries=[]))}get _lang(){return Ve(this.hass,this._config.language)}_emit(e){this._config=e,this.dispatchEvent(new CustomEvent("config-changed",{detail:{config:e},bubbles:!0,composed:!0}))}_set(e,t){const a={...this._config};""===t||null==t||t===ra[e]?delete a[e]:a[e]=t,this._emit(a)}_setEntity(e,t){const a={...this._config},i={...a.entities||{}};"string"==typeof t&&t.trim()?i[e]=t.trim():delete i[e],Object.keys(i).length?a.entities=i:delete a.entities,this._emit(a)}_sections(){return Me(this._config)}_pickPreset(e){const t={...this._config};"custom"===e?(t.sections=Ce(this._sections()),"stack"!==ze(this._config)?t.layout="tabs":delete t.layout,t.preset="custom"):(delete t.sections,delete t.layout,delete t.tabs,"facade"===e?delete t.preset:t.preset=e),this._emit(t)}_writeSections(e){const t={...this._config},a=ze(this._config);t.sections=Ce(e),t.preset="custom","tabs"===a?t.layout="tabs":delete t.layout,this._emit(t)}_setLayout(e){const t={...this._config},a=Ee(t);e===("custom"===a?"stack":ye[a].layout)?delete t.layout:t.layout=e,this._emit(t)}_setTab(e,t){const a={...this._config},i={...a.tabs||{}};t===we[e]?delete i[e]:i[e]=t,Object.keys(i).length?a.tabs=i:delete a.tabs,this._emit(a)}_change(e,t){const a=this._sections();a[e]={...a[e],...t},this._writeSections(a)}_move(e,t){const a=this._sections();if(t<0||t>=a.length||e===t)return;const[i]=a.splice(e,1);a.splice(t,0,i),this._writeSections(a),this.updateComplete.then(()=>{var a,i;const n=this.renderRoot.querySelectorAll(".row"),s=null===(a=n[t])||void 0===a?void 0:a.querySelector(t<e?".up":".down"),o=null===(i=n[t])||void 0===i?void 0:i.querySelector(t<e?".down":".up");s&&!s.disabled?s.focus():o&&o.focus()})}_remove(e){const t=this._sections();t.splice(e,1),this._writeSections(t)}_addable(){const e=this._sections(),t=[];for(const a of ve){const i=_e[a].find(t=>!e.some(e=>e.name===a&&e.variant===t));i&&t.push([a,i])}return t}_add(e,t){this._adding=!1,this._writeSections([...this._sections(),{name:e,variant:t,hidden:!1}])}_dragStart(e,t){if("mouse"!==e.pointerType||0===e.button){e.preventDefault();try{e.currentTarget.setPointerCapture(e.pointerId)}catch{}this._drag=t,this._over=t}}_dragMove(e){if(null===this._drag)return;const t=Array.prototype.slice.call(this.renderRoot.querySelectorAll(".row"));let a=t.length-1;for(let i=0;i<t.length;i++)if(e.clientY<t[i].getBoundingClientRect().bottom){a=i;break}this._over=a}_dragEnd(){const e=this._drag,t=this._over;if(this._drag=null,this._over=null,null!==e&&null!==t&&e!==t){const a=this._sections(),[i]=a.splice(e,1);a.splice(t,0,i),this._writeSections(a)}}_controlsVariant(){const e=this._sections().find(e=>"controls"===e.name);return e?e.variant:"quick"}_toggleControl(e,t){const a=this._controlsVariant(),i=Pe(this._config,a),n=$e.filter(a=>a===e?t:i.indexOf(a)>=0),s="full"===a?$e:ke,o={...this._config};!function(e,t){return e.length===t.length&&e.every((e,a)=>e===t[a])}(n,s)?o.controls=n:delete o.controls,this._emit(o)}_entrySelector(){const e=this._lang,t=Ge(e,"ed_entry");if(customElements.get("ha-selector"))return Y`<ha-selector
         .hass=${this.hass}
         .selector=${{config_entry:{integration:"luma_presence"}}}
         .value=${this._config.entry_id}
         .label=${t}
         .required=${!1}
         @value-changed=${e=>{e.stopPropagation(),this._set("entry_id",e.detail.value)}}
-      ></ha-selector>`;const i=this._entries||[];return J`<label class="field">
+      ></ha-selector>`;const a=this._entries||[];return Y`<label class="field">
       <span>${t}</span>
       <select
         data-key="entry_id"
         @change=${e=>this._set("entry_id",e.target.value)}
       >
         <option value="" ?selected=${!this._config.entry_id}>
-          ${1===i.length?`${i[0].title} ${Ve(e,"ed_only_entry")}`:"—"}
+          ${1===a.length?`${a[0].title} ${Ge(e,"ed_only_entry")}`:"—"}
         </option>
-        ${i.map(e=>J`<option value=${e.entry_id} ?selected=${e.entry_id===this._config.entry_id}>
+        ${a.map(e=>Y`<option value=${e.entry_id} ?selected=${e.entry_id===this._config.entry_id}>
               ${e.title}
             </option>`)}
       </select>
-    </label>`}_select(e,t,i){var a;const n=this._lang,s=null!==(a=this._config[e])&&void 0!==a?a:si[e];return J`<label class="field">
-      <span>${Ve(n,t)}</span>
+    </label>`}_select(e,t,a){var i;const n=this._lang,s=null!==(i=this._config[e])&&void 0!==i?i:ra[e];return Y`<label class="field">
+      <span>${Ge(n,t)}</span>
       <select
         data-key=${e}
         @change=${t=>this._set(e,t.target.value)}
       >
-        ${i.map(([e,t])=>J`<option value=${e} ?selected=${s===e}>${Ve(n,t)}</option>`)}
+        ${a.map(([e,t])=>Y`<option value=${e} ?selected=${s===e}>${Ge(n,t)}</option>`)}
       </select>
-    </label>`}_switch(e,t){var i;const a=this._lang,n=!0===(null!==(i=this._config[e])&&void 0!==i?i:si[e]),s=Ve(a,`ed_${e}`);return J`<div class="option">
+    </label>`}_switch(e,t){var a;const i=this._lang,n=!0===(null!==(a=this._config[e])&&void 0!==a?a:ra[e]),s=Ge(i,`ed_${e}`);return Y`<div class="option">
       <span class="option-text">
         <span>${s}</span>
-        ${t?J`<small>${Ve(a,t)}</small>`:X}
+        ${t?Y`<small>${Ge(i,t)}</small>`:X}
       </span>
       <button
         type="button"
@@ -2039,31 +2046,31 @@ var e,t,i,a,n,s;const o=globalThis,r=o.ShadowRoot&&(void 0===o.ShadyCSS||o.Shady
       >
         <i></i>
       </button>
-    </div>`}_entityField(e,t){const i=(this._config.entities||{})[e]||"";return customElements.get("ha-selector")?J`<ha-selector
+    </div>`}_entityField(e,t){const a=(this._config.entities||{})[e]||"";return customElements.get("ha-selector")?Y`<ha-selector
         .hass=${this.hass}
         .selector=${{entity:{domain:t}}}
-        .value=${i||void 0}
+        .value=${a||void 0}
         .label=${e}
         .required=${!1}
         @value-changed=${t=>{t.stopPropagation(),this._setEntity(e,t.detail.value)}}
-      ></ha-selector>`:J`<label class="field">
+      ></ha-selector>`:Y`<label class="field">
       <span>${e}</span>
       <input
         type="text"
         data-entity=${e}
         placeholder=${`${t}.…`}
-        .value=${i}
+        .value=${a}
         @change=${t=>this._setEntity(e,t.target.value)}
       />
-    </label>`}_renderRow(e,t,i,a){const n=this._lang,s=Ve(n,`sec_${e.name}`),o=_e[e.name],r=this._drag===t,l=null!==this._drag&&this._over===t&&!r;return J`<li
+    </label>`}_renderRow(e,t,a,i){const n=this._lang,s=Ge(n,`sec_${e.name}`),o=_e[e.name],r=this._drag===t,l=null!==this._drag&&this._over===t&&!r;return Y`<li
       class="row ${e.hidden?"off":""} ${r?"dragging":""} ${l?this._over>this._drag?"drop-after":"drop-before":""}"
       data-section=${e.name}
     >
       <span
         class="handle"
         role="img"
-        aria-label=${Ve(n,"ed_drag",{name:s})}
-        title=${Ve(n,"ed_drag",{name:s})}
+        aria-label=${Ge(n,"ed_drag",{name:s})}
+        title=${Ge(n,"ed_drag",{name:s})}
         @pointerdown=${e=>this._dragStart(e,t)}
         @pointermove=${e=>this._dragMove(e)}
         @pointerup=${()=>this._dragEnd()}
@@ -2077,8 +2084,8 @@ var e,t,i,a,n,s;const o=globalThis,r=o.ShadowRoot&&(void 0===o.ShadyCSS||o.Shady
         <button
           type="button"
           class="up"
-          aria-label=${Ve(n,"ed_move_up",{name:s})}
-          title=${Ve(n,"ed_move_up",{name:s})}
+          aria-label=${Ge(n,"ed_move_up",{name:s})}
+          title=${Ge(n,"ed_move_up",{name:s})}
           ?disabled=${0===t}
           @click=${()=>this._move(t,t-1)}
         >
@@ -2087,9 +2094,9 @@ var e,t,i,a,n,s;const o=globalThis,r=o.ShadowRoot&&(void 0===o.ShadyCSS||o.Shady
         <button
           type="button"
           class="down"
-          aria-label=${Ve(n,"ed_move_down",{name:s})}
-          title=${Ve(n,"ed_move_down",{name:s})}
-          ?disabled=${t===i-1}
+          aria-label=${Ge(n,"ed_move_down",{name:s})}
+          title=${Ge(n,"ed_move_down",{name:s})}
+          ?disabled=${t===a-1}
           @click=${()=>this._move(t,t+1)}
         >
           ▼
@@ -2097,26 +2104,26 @@ var e,t,i,a,n,s;const o=globalThis,r=o.ShadowRoot&&(void 0===o.ShadyCSS||o.Shady
       </span>
       <span class="row-main">
         <span class="row-name">${s}</span>
-        ${o.length>1?J`<span class="variants" role="group" aria-label=${s}>
-              ${o.map(i=>J`<button
+        ${o.length>1?Y`<span class="variants" role="group" aria-label=${s}>
+              ${o.map(a=>Y`<button
                     type="button"
-                    class="variant ${i===e.variant?"active":""}"
-                    aria-pressed=${i===e.variant?"true":"false"}
-                    @click=${()=>this._change(t,{variant:i})}
+                    class="variant ${a===e.variant?"active":""}"
+                    aria-pressed=${a===e.variant?"true":"false"}
+                    @click=${()=>this._change(t,{variant:a})}
                   >
-                    ${Ve(n,`var_${i}`)}
+                    ${Ge(n,`var_${a}`)}
                   </button>`)}
             </span>`:X}
-        ${a?J`<select
+        ${i?Y`<select
               class="tab-select"
-              aria-label=${Ve(n,"ed_tab",{name:s})}
+              aria-label=${Ge(n,"ed_tab",{name:s})}
               @change=${t=>this._setTab(e.name,t.target.value)}
             >
-              ${be.map(t=>J`<option
+              ${be.map(t=>Y`<option
                     value=${t}
-                    ?selected=${ze(this._config,e.name)===t}
+                    ?selected=${Le(this._config,e.name)===t}
                   >
-                    ${Ve(n,`tab_${t}`)}
+                    ${Ge(n,`tab_${t}`)}
                   </option>`)}
             </select>`:X}
       </span>
@@ -2125,52 +2132,54 @@ var e,t,i,a,n,s;const o=globalThis,r=o.ShadowRoot&&(void 0===o.ShadyCSS||o.Shady
         role="switch"
         class="onoff ${e.hidden?"":"on"}"
         aria-checked=${e.hidden?"false":"true"}
-        aria-label=${Ve(n,"ed_show",{name:s})}
+        aria-label=${Ge(n,"ed_show",{name:s})}
         @click=${()=>this._change(t,{hidden:!e.hidden})}
       >
-        ${Ve(n,e.hidden?"off":"on")}
+        ${Ge(n,e.hidden?"off":"on")}
       </button>
       <button
         type="button"
         class="remove"
-        aria-label=${Ve(n,"ed_remove",{name:s})}
-        title=${Ve(n,"ed_remove",{name:s})}
+        aria-label=${Ge(n,"ed_remove",{name:s})}
+        title=${Ge(n,"ed_remove",{name:s})}
         @click=${()=>this._remove(t)}
       >
         ×
       </button>
-    </li>`}_renderControls(){if(!this._sections().some(e=>"controls"===e.name))return X;const e=this._lang,t=Te(this._config,this._controlsVariant());return J`<details class="group" open>
-      <summary>${Ve(e,"ed_controls")}</summary>
-      <p class="hint">${Ve(e,"ed_controls_hint")}</p>
+    </li>`}_renderControls(){if(!this._sections().some(e=>"controls"===e.name))return X;const e=this._lang,t=Pe(this._config,this._controlsVariant()),a=Te(this._config);return Y`<details class="group" open>
+      <summary>${Ge(e,"ed_controls")}</summary>
+      <p class="hint">${Ge(e,"ed_controls_hint")}</p>
       <div class="checks">
-        ${$e.map(i=>J`<label class="check">
+        ${$e.map(i=>Y`<label class="check">
               <input
                 type="checkbox"
                 data-control=${i}
                 .checked=${t.indexOf(i)>=0}
                 @change=${e=>this._toggleControl(i,e.target.checked)}
               />
-              <span>${Ve(e,`ctl_${i}`)}</span>
+              <span
+                >${Ge(e,`ctl_${i}`)}${"mode"===i&&a?Y` <small class="note">${Ge(e,"ed_in_header")}</small>`:X}</span
+              >
             </label>`)}
       </div>
       ${this._switch("confirm_stop")}
-    </details>`}_renderCode(){const e=this._lang;return customElements.get("ha-yaml-editor")?J`<p class="hint">${Ve(e,"ed_code_hint")}</p>
+    </details>`}_renderCode(){const e=this._lang;return customElements.get("ha-yaml-editor")?Y`<p class="hint">${Ge(e,"ed_code_hint")}</p>
         <ha-yaml-editor
           .hass=${this.hass}
           .defaultValue=${this._config}
           @value-changed=${e=>{e.stopPropagation(),this._codeError=!1===e.detail.isValid;const t=e.detail.value;!1!==e.detail.isValid&&t&&"object"==typeof t&&this._emit(t)}}
         ></ha-yaml-editor>
-        ${this._codeError?J`<p class="hint error">${Ve(e,"ed_code_invalid")}</p>`:X}`:J`<p class="hint">${Ve(e,"ed_code_hint")}</p>
+        ${this._codeError?Y`<p class="hint error">${Ge(e,"ed_code_invalid")}</p>`:X}`:Y`<p class="hint">${Ge(e,"ed_code_hint")}</p>
       <textarea
         class="code"
         spellcheck="false"
-        aria-label=${Ve(e,"ed_code")}
+        aria-label=${Ge(e,"ed_code")}
         .value=${JSON.stringify(this._config,null,2)}
         @change=${e=>{try{const t=JSON.parse(e.target.value);this._codeError=!1,t&&"object"==typeof t&&this._emit(t)}catch{this._codeError=!0}}}
       ></textarea>
-      ${this._codeError?J`<p class="hint error">${Ve(e,"ed_code_invalid")}</p>`:X}`}render(){if(!this.hass)return J``;const e=this._lang,t=this._config,i=Ee(t),a=Le(t),n=this._sections(),s=this._addable();return J`<div class="form">
+      ${this._codeError?Y`<p class="hint error">${Ge(e,"ed_code_invalid")}</p>`:X}`}render(){if(!this.hass)return Y``;const e=this._lang,t=this._config,a=Ee(t),i=ze(t),n=this._sections(),s=this._addable();return Y`<div class="form">
       <div class="views" role="tablist">
-        ${["visual","code"].map(t=>J`<button
+        ${["visual","code"].map(t=>Y`<button
               type="button"
               role="tab"
               class="view ${this._view===t?"active":""}"
@@ -2178,47 +2187,47 @@ var e,t,i,a,n,s;const o=globalThis,r=o.ShadowRoot&&(void 0===o.ShadyCSS||o.Shady
               data-view=${t}
               @click=${()=>this._view=t}
             >
-              ${Ve(e,`ed_${t}`)}
+              ${Ge(e,`ed_${t}`)}
             </button>`)}
       </div>
-      ${"code"===this._view?this._renderCode():J`${this._entrySelector()}
+      ${"code"===this._view?this._renderCode():Y`${this._entrySelector()}
             <div class="group plain">
-              <span class="legend">${Ve(e,"ed_start_from")}</span>
-              <div class="presets" role="group" aria-label=${Ve(e,"ed_start_from")}>
-                ${xe.map(t=>J`<button
+              <span class="legend">${Ge(e,"ed_start_from")}</span>
+              <div class="presets" role="group" aria-label=${Ge(e,"ed_start_from")}>
+                ${xe.map(t=>Y`<button
                       type="button"
-                      class="preset ${i===t?"active":""}"
+                      class="preset ${a===t?"active":""}"
                       data-preset=${t}
-                      aria-pressed=${i===t?"true":"false"}
+                      aria-pressed=${a===t?"true":"false"}
                       @click=${()=>this._pickPreset(t)}
                     >
-                      <svg viewBox="0 0 96 68" aria-hidden="true">${ri[t]}</svg>
-                      <b>${Ve(e,`ed_preset_${t}`)}</b>
-                      <small>${Ve(e,`ed_preset_${t}_hint`)}</small>
+                      <svg viewBox="0 0 96 68" aria-hidden="true">${da[t]}</svg>
+                      <b>${Ge(e,`ed_preset_${t}`)}</b>
+                      <small>${Ge(e,`ed_preset_${t}_hint`)}</small>
                     </button>`)}
               </div>
             </div>
             <div class="group plain">
-              <span class="legend">${Ve(e,"ed_layout")}</span>
-              <div class="segments" role="group" aria-label=${Ve(e,"ed_layout")}>
-                ${["stack","tabs"].map(t=>J`<button
+              <span class="legend">${Ge(e,"ed_layout")}</span>
+              <div class="segments" role="group" aria-label=${Ge(e,"ed_layout")}>
+                ${["stack","tabs"].map(t=>Y`<button
                       type="button"
-                      class="segment ${a===t?"active":""}"
+                      class="segment ${i===t?"active":""}"
                       data-layout=${t}
-                      aria-pressed=${a===t?"true":"false"}
+                      aria-pressed=${i===t?"true":"false"}
                       @click=${()=>this._setLayout(t)}
                     >
-                      <b>${Ve(e,`ed_layout_${t}`)}</b>
-                      <small>${Ve(e,`ed_layout_${t}_hint`)}</small>
+                      <b>${Ge(e,`ed_layout_${t}`)}</b>
+                      <small>${Ge(e,`ed_layout_${t}_hint`)}</small>
                     </button>`)}
               </div>
               ${this._switch("hide_empty","ed_hide_empty_hint")}
             </div>
             <div class="group plain">
-              <span class="legend">${Ve(e,"ed_sections")}</span>
-              <p class="hint">${Ve(e,"ed_sections_hint")}</p>
+              <span class="legend">${Ge(e,"ed_sections")}</span>
+              <p class="hint">${Ge(e,"ed_sections_hint")}</p>
               <ol class="rows">
-                ${n.map((e,t)=>this._renderRow(e,t,n.length,"tabs"===a))}
+                ${n.map((e,t)=>this._renderRow(e,t,n.length,"tabs"===i))}
               </ol>
               <div class="adder">
                 <button
@@ -2227,30 +2236,30 @@ var e,t,i,a,n,s;const o=globalThis,r=o.ShadowRoot&&(void 0===o.ShadyCSS||o.Shady
                   aria-haspopup="true"
                   aria-expanded=${this._adding?"true":"false"}
                   ?disabled=${!s.length}
-                  title=${s.length?"":Ve(e,"ed_add_none")}
+                  title=${s.length?"":Ge(e,"ed_add_none")}
                   @click=${()=>this._adding=!this._adding}
                 >
-                  + ${Ve(e,"ed_add")}
+                  + ${Ge(e,"ed_add")}
                 </button>
-                ${this._adding&&s.length?J`<div class="menu" role="menu">
-                      ${s.map(([t,i])=>J`<button
+                ${this._adding&&s.length?Y`<div class="menu" role="menu">
+                      ${s.map(([t,a])=>Y`<button
                             type="button"
                             role="menuitem"
                             data-add=${t}
-                            @click=${()=>this._add(t,i)}
+                            @click=${()=>this._add(t,a)}
                           >
-                            ${Ve(e,`sec_${t}`)}
-                            ${_e[t].length>1?J`<small>${Ve(e,`var_${i}`)}</small>`:X}
+                            ${Ge(e,`sec_${t}`)}
+                            ${_e[t].length>1?Y`<small>${Ge(e,`var_${a}`)}</small>`:X}
                           </button>`)}
                     </div>`:X}
               </div>
             </div>
             ${this._renderControls()}
             <div class="group plain">
-              <span class="legend">${Ve(e,"ed_appearance")}</span>
+              <span class="legend">${Ge(e,"ed_appearance")}</span>
               <div class="pair">
                 ${this._select("theme","ed_theme",[["glass","ed_theme_glass"],["auto","ed_theme_auto"]])}
-                ${this._select("language","ed_language",ni.map(e=>[e,`ed_language_${e}`]))}
+                ${this._select("language","ed_language",oa.map(e=>[e,`ed_language_${e}`]))}
               </div>
               ${this._switch("animations","ed_animations_hint")}
             </div>
@@ -2258,13 +2267,13 @@ var e,t,i,a,n,s;const o=globalThis,r=o.ShadowRoot&&(void 0===o.ShadyCSS||o.Shady
               class="group"
               ?open=${Boolean(t.entities&&Object.keys(t.entities).length)}
             >
-              <summary>${Ve(e,"ed_entities")}</summary>
-              <p class="hint">${Ve(e,"ed_entities_hint")}</p>
+              <summary>${Ge(e,"ed_entities")}</summary>
+              <p class="hint">${Ge(e,"ed_entities_hint")}</p>
               <div class="entities">
-                ${oi.map(([e,t])=>this._entityField(e,t))}
+                ${la.map(([e,t])=>this._entityField(e,t))}
               </div>
             </details>`}
-    </div>`}}li.properties={hass:{attribute:!1},_config:{state:!0},_entries:{state:!0},_view:{state:!0},_adding:{state:!0},_drag:{state:!0},_over:{state:!0},_codeError:{state:!0}},li.styles=p`
+    </div>`}}ca.properties={hass:{attribute:!1},_config:{state:!0},_entries:{state:!0},_view:{state:!0},_adding:{state:!0},_drag:{state:!0},_over:{state:!0},_codeError:{state:!0}},ca.styles=p`
     :host {
       --ed-amber: #f5b84a;
       --ed-on-amber: #1c1404;
@@ -2659,6 +2668,11 @@ var e,t,i,a,n,s;const o=globalThis,r=o.ShadowRoot&&(void 0===o.ShadyCSS||o.Shady
       min-height: 32px;
       cursor: pointer;
     }
+    .check .note {
+      display: block;
+      font-size: 11px;
+      color: var(--ed-muted);
+    }
     .check input {
       width: 18px;
       height: 18px;
@@ -2673,4 +2687,4 @@ var e,t,i,a,n,s;const o=globalThis,r=o.ShadowRoot&&(void 0===o.ShadyCSS||o.Shady
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       gap: 12px;
     }
-  `;const di=[["luma-presence-card",ai],["luma-presence-card-editor",li]];for(const[e,t]of di)customElements.get(e)||customElements.define(e,t);const ci=window;ci.customCards=ci.customCards||[];const pi={type:"luma-presence-card",name:"LumaPresence",description:Ve((document.documentElement.lang||navigator.language||"en").toLowerCase(),"picker"),preview:!0,documentationURL:"https://github.com/horizonteroot/ha-luma-presence#lovelace-card"};ci.customCards.some(e=>e.type===pi.type)||ci.customCards.push(pi);
+  `;const pa=[["luma-presence-card",sa],["luma-presence-card-editor",ca]];for(const[e,t]of pa)customElements.get(e)||customElements.define(e,t);const ha=window;ha.customCards=ha.customCards||[];const ua={type:"luma-presence-card",name:"LumaPresence",description:Ge((document.documentElement.lang||navigator.language||"en").toLowerCase(),"picker"),preview:!0,documentationURL:"https://github.com/horizonteroot/ha-luma-presence#lovelace-card"};ha.customCards.some(e=>e.type===ua.type)||ha.customCards.push(ua);

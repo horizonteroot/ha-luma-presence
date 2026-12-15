@@ -39,7 +39,17 @@ A dashboard card. The simulation, the learning and Dream do not change.
 
 ### Fixed
 
-- Nothing in this version.
+Fixes to the card made during the review of this version:
+
+- **Learning breakdown:** partial days were counted twice, because the sensor's
+  `excluded_days` already includes them. The bar and its legend now show valid and partial
+  days, plus *other excluded* only when there are any. The sensor does not change.
+- **Mode selector shown once:** while the header shows its mode buttons (`mode_pills`), the
+  Controls section leaves its own mode selector out. The editor says so next to *Mode*.
+- **House scene:** *Next change* has a line of its own under the lights by facade, so it
+  never breaks in the middle.
+- **Deterrence tile:** the big figure is the number of reactions tonight; under it,
+  *reactions tonight* or, once there has been one, the time and facade of the last.
 
 ### When updating
 
