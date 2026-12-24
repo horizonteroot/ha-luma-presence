@@ -211,10 +211,14 @@ class LightController:
             self._save()
 
     @callback
-    def release(self, owner: str | None = None) -> None:
-        """Forget ownership without touching the lights."""
+    def release(self, owner: str | None = None, *, keep: str | None = None) -> None:
+        """Forget ownership without touching the lights.
+
+        The lights of the owner `keep` stay owned.
+        """
         for entity_id in self.owned(owner):
-            del self._owned[entity_id]
+            if keep is None or self.owner_of(entity_id) != keep:
+                del self._owned[entity_id]
         self._save()
 
     def is_own_context(self, context_id: str) -> bool:

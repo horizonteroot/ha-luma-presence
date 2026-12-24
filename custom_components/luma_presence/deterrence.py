@@ -10,6 +10,11 @@ Reaction: after 2-6 s one light of the trigger's facade goes on, after
 10-25 s the path lights in order, they stay on for 3-8 minutes, and then the
 lights are handed back: to tonight's plan or the simulation if one is
 running, otherwise switched off gradually.
+
+A reaction is cut short when the master switch is turned off or the real
+absence ends while it runs: it switches no other light on, and the lights it
+already switched on end their hold and go off. Stopping the simulation never
+takes those lights away from the reaction, whatever is done with the others.
 """
 
 from __future__ import annotations
@@ -31,7 +36,10 @@ from homeassistant.core import (
     callback,
 )
 from homeassistant.exceptions import ServiceValidationError
-from homeassistant.helpers.dispatcher import async_dispatcher_send
+from homeassistant.helpers.dispatcher import (
+    async_dispatcher_connect,
+    async_dispatcher_send,
+)
 from homeassistant.helpers.event import async_track_state_change_event
 from homeassistant.util import dt as dt_util
 
@@ -166,6 +174,9 @@ class DeterrenceEngine:
         self._task: asyncio.Task[None] | None = None
         self._off_task: asyncio.Task[None] | None = None
         self._trigger: DeterrenceTrigger | None = None
+        self._test = False
+        # The master switch was turned off or the absence ended meanwhile.
+        self._cut_short = False
         self._held: list[str] = []  # lights this reaction switched on
         self._locked: list[str] = []
         self._unsubs: list[CALLBACK_TYPE] = []
@@ -182,6 +193,20 @@ class DeterrenceEngine:
     def async_start(self) -> None:
         """Follow the triggers."""
         self._unsubs.append(self._controller.add_failure_listener(self._handle_failure))
+        self._unsubs.append(self._engine.add_enabled_listener(self._handle_enabled))
+        self._unsubs.append(
+            async_dispatcher_connect(
+                self.hass, signal_update(self._entry_id), self._handle_update
+            )
+        )
+        lights = {light for facade in self._facades.values() for light in facade}
+        lights.update(light for trigger in self.triggers for light in trigger.path)
+        if lights:
+            self._unsubs.append(
+                async_track_state_change_event(
+                    self.hass, sorted(lights), self._handle_light
+                )
+            )
         # A reaction interrupted by a restart is not resumed: its lights go off.
         if self._controller.owned_on(OWNER_DETERRENCE):
             self._turn_off(
@@ -278,8 +303,10 @@ class DeterrenceEngine:
 
     @callback
     def _start(self, trigger: DeterrenceTrigger, *, test: bool) -> None:
-        self.reactions_tonight += 1
         self._trigger = trigger
+        self._test = test
+        self._cut_short = False
+        self._held = []
         self._task = self.hass.async_create_background_task(
             self._async_react(trigger, test),
             f"{DOMAIN}_deterrence_{self._entry_id}",
@@ -320,9 +347,11 @@ class DeterrenceEngine:
 
     async def _async_react(self, trigger: DeterrenceTrigger, test: bool) -> None:
         controller = self._controller
-        self._held = []
         try:
             await _sleep(random.uniform(*DETERRENCE_FIRST_DELAY_S))
+            if self._stopped():
+                return  # people are back before it began: it never happened
+            self.reactions_tonight += 1
             first = self.choose_light(trigger.facade)
             lights = [light for light in (first, *trigger.path) if light is not None]
             self._lock(lights)
@@ -355,9 +384,13 @@ class DeterrenceEngine:
             if trigger.path:
                 await _sleep(random.uniform(*DETERRENCE_PATH_DELAY_S))
                 for index, light in enumerate(trigger.path):
+                    if self._stopped():
+                        break
                     if index:
                         await _sleep(random.uniform(*DETERRENCE_STEP_DELAY_S))
                     await self._async_on(light, trigger)
+            if self._stopped() and not self._holding():
+                return  # nothing to hold: the locks are released right away
             await _sleep(random.uniform(*DETERRENCE_HOLD_MIN) * 60)
             self._hand_back()
         except asyncio.CancelledError:
@@ -372,6 +405,8 @@ class DeterrenceEngine:
             self._notify()
 
     async def _async_on(self, light: str, trigger: DeterrenceTrigger) -> None:
+        if self._stopped():
+            return  # no light goes on with people back in the house
         state = self.hass.states.get(light)
         if state is None or state.state != STATE_OFF:
             return  # already on (or unavailable): nothing to hand back
@@ -409,14 +444,78 @@ class DeterrenceEngine:
         if not self.daylight():
             return
         lights = self._controller.owned_on(OWNER_DETERRENCE)
+        self._cancel()
+        if lights:
+            self._turn_off(lights, DAYLIGHT_OFF_MAX_S / max(len(lights) - 1, 1))
+        self._notify()
+
+    @callback
+    def _cancel(self) -> None:
+        """End the running reaction now and release its locks."""
         if self._task is not None:
             self._task.cancel()
             self._task = None
             self._trigger = None
         self._unlock()
-        if lights:
-            self._turn_off(lights, DAYLIGHT_OFF_MAX_S / max(len(lights) - 1, 1))
+
+    # ------------------------------------------------------------------
+    # Cut short: the master switch goes off or the absence ends
+    # ------------------------------------------------------------------
+    def _stopped(self) -> bool:
+        """Return True once a real reaction must not switch anything else on.
+
+        The test button reacts in full with people at home, whatever the
+        master switch does.
+        """
+        if self._test:
+            return False
+        if not self._cut_short and not self.real_absence():
+            self._cut_short = True
+        return self._cut_short
+
+    def _holding(self) -> bool:
+        """Return True while the reaction still owns a light it switched on."""
+        return any(
+            self._controller.owner_of(light) == OWNER_DETERRENCE
+            for light in self._held
+        )
+
+    @callback
+    def _end_if_idle(self) -> None:
+        """A reaction cut short with no light left to switch off ends now."""
+        if self._task is None or not self._stopped() or self._holding():
+            return
+        self._cancel()
         self._notify()
+
+    @callback
+    def _handle_enabled(self) -> None:
+        """The master switch changed: turned off, a real reaction goes no further.
+
+        With the master switch already off nothing calls this, so the end of
+        the absence is followed apart (see `_handle_update`).
+        """
+        if self._task is None or self._test or self._engine.enabled:
+            return
+        self._cut_short = True
+        self._end_if_idle()
+
+    @callback
+    def _handle_update(self) -> None:
+        """Something changed: the absence may be over, or a light switched off."""
+        if self._task is not None:
+            self._end_if_idle()
+
+    @callback
+    def _handle_light(self, event: Event[EventStateChangedData]) -> None:
+        """A person may have taken over a light of a reaction cut short."""
+        if (
+            self._task is not None
+            and self._cut_short
+            and event.data["entity_id"] in self._held
+        ):
+            # Once the controller has handled this same change.
+            self.hass.loop.call_soon(self._end_if_idle)
 
     @callback
     def _turn_off(self, lights: list[str], interval: float) -> None:
@@ -463,6 +562,9 @@ class DeterrenceEngine:
             or not turn_on
             or entity_id not in self._held
         ):
+            return
+        if self._stopped():
+            self._end_if_idle()  # no replacement with people back in the house
             return
         if (alternative := self.choose_light(trigger.facade)) is None:
             return

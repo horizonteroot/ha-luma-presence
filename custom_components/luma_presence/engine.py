@@ -54,6 +54,7 @@ from .const import (
     ORIGIN_MANUAL,
     ORIGIN_RESTORE,
     ORIGIN_SCHEDULE,
+    OWNER_DETERRENCE,
     OWNER_SIMULATION,
     SOURCE_FALLBACK,
     SOURCE_REPLAY,
@@ -686,7 +687,10 @@ class SimulationEngine:
         owner = None if all_owners else OWNER_SIMULATION
         lights = self.controller.owned_on(owner)
         if behavior == STOP_KEEP_ON or not lights:
-            self.controller.release(owner)
+            # The lights stay as they are, except those of a deterrence
+            # reaction: they are temporary, so the reaction keeps owning them
+            # and switches them off itself when its hold ends.
+            self.controller.release(owner, keep=OWNER_DETERRENCE)
         elif behavior == STOP_OFF_NOW:
             for entity_id in lights:
                 await self._async_switch(entity_id, False)

@@ -2,6 +2,30 @@
 
 Earlier versions are described in the [GitHub releases](https://github.com/horizonteroot/ha-luma-presence/releases).
 
+## 0.11.1
+
+Two fixes for a deterrence reaction that is still running when the house stops being empty.
+Nothing to configure.
+
+### Fixed
+
+- **Deterrence lights left on after stopping.** When the simulation stopped during a
+  reaction (for example the alarm was disarmed) and *Lights when stopping* kept the lights
+  on — *Keep them on*, or *Keep them on at night* at night — the reaction lost its lights and never
+  switched them off, neither at the end of its hold nor while it was switching them off
+  gradually. Stopping now leaves the deterrence lights to the reaction, which ends its hold
+  and switches them off as usual. *Turn them off at once* and *Turn them off gradually* still switch
+  them off with the rest, and a light a person touched is still left alone.
+- **A reaction kept switching lights on after disarming.** A reaction did not notice that
+  the master switch was turned off or that the real absence ended, so disarming during its
+  first seconds, or before the path lights, still switched lights on with people at home —
+  with the master switch on or off. A real reaction now switches no other light on (facade
+  light, path or replacement light); the lights already on end their hold and go off. A
+  reaction cut short before its first light ends at once and is not counted or announced
+  (no event, no *Last deterrence* update, nothing in the report), and the locks are
+  released as soon as no deterrence light is left. *Test deterrence* still runs the whole
+  reaction with people at home.
+
 ## 0.11.0
 
 A dashboard card. The simulation, the learning and Dream do not change.

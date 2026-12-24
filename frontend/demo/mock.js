@@ -294,7 +294,7 @@ if (params.get("fail") === "1") {
 const config = {
   entry_id: "demo",
   title: "LumaPresence",
-  version: "0.11.0",
+  version: "0.11.1",
   entities,
   lights: { front: lightIds("front"), rear: lightIds("rear"), interior: lightIds("interior") },
   alarm: {
