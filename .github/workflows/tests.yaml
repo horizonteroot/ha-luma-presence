@@ -16,7 +16,9 @@ jobs:
         with:
           python-version: "3.14"
       - name: Install dependencies
-        run: pip install pytest-homeassistant-custom-component ruff
+        # habluetooth 10 dropped a function the Home Assistant test plugin
+        # still patches, so every test fails at setup with it.
+        run: pip install pytest-homeassistant-custom-component ruff "habluetooth<10"
       - name: Ruff
         run: ruff check .
       - name: Pytest
