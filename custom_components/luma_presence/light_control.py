@@ -14,6 +14,7 @@ from __future__ import annotations
 import asyncio
 from collections import Counter, deque
 from collections.abc import Callable, Iterable
+from dataclasses import dataclass
 import logging
 import random
 from typing import Any
@@ -38,7 +39,7 @@ from homeassistant.core import (
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.dispatcher import async_dispatcher_send
-from homeassistant.helpers.event import async_track_state_change_event
+from homeassistant.helpers.event import async_call_later, async_track_state_change_event
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
@@ -48,8 +49,10 @@ from .const import (
     DEFAULT_VERIFY_TIMEOUT,
     DOMAIN,
     EVENT_ACTION,
+    ORDER_EXPIRY_S,
     OWN_CONTEXT_MAXLEN,
     OWNER_COVERS,
+    OWNER_DETERRENCE,
     OWNER_SIMULATION,
     STORE_VERSION,
     UNRESPONSIVE_FAILURES,
@@ -62,6 +65,19 @@ _IGNORED_STATES = (STATE_UNAVAILABLE, STATE_UNKNOWN)
 # cover.CoverEntityFeature.SET_POSITION
 _COVER_SET_POSITION = 4
 _COVER_POSITION_TOLERANCE = 2
+
+
+@dataclass(eq=False)
+class _Order:
+    """A switch command whose result has not been reported yet."""
+
+    state: str
+    # It replaced an opposite order: that one may still be reported first.
+    replaces: bool = False
+    # The light reported it, someone else changed the light, or a newer order
+    # replaced this one: nothing left to verify.
+    settled: bool = False
+    unsub: CALLBACK_TYPE | None = None
 
 
 class LightController:
@@ -91,6 +107,10 @@ class LightController:
         self._owned: dict[str, tuple[str, str]] = {}
         self._own_ids: deque[str] = deque(maxlen=OWN_CONTEXT_MAXLEN)
         self._own_set: set[str] = set()
+        # Many devices report their new state after the service call returns:
+        # until then (or until it expires) the ordered state is the expected one.
+        self._orders: dict[str, _Order] = {}
+        self._expiry_listeners: list[Callable[[str], None]] = []
         self._locks: Counter[str] = Counter()
         self._unlock_listeners: list[Callable[[list[str]], None]] = []
         self._data: dict[str, Any] = {}
@@ -164,6 +184,18 @@ class LightController:
         return _remove
 
     @callback
+    def add_expiry_listener(self, listener: Callable[[str], None]) -> CALLBACK_TYPE:
+        """Call `listener(entity_id)` when an order expires without a result."""
+        self._expiry_listeners.append(listener)
+
+        @callback
+        def _remove() -> None:
+            if listener in self._expiry_listeners:
+                self._expiry_listeners.remove(listener)
+
+        return _remove
+
+    @callback
     def end_night(self) -> dict[str, int]:
         """Return tonight's failures per light and start a new night.
 
@@ -188,6 +220,8 @@ class LightController:
             self._unsub_state()
             self._unsub_state = None
         self._tracked.clear()
+        for entity_id in list(self._orders):
+            self._forget_order(entity_id)
         await self._store.async_save(self._data_to_save())
 
     # ------------------------------------------------------------------
@@ -202,13 +236,19 @@ class LightController:
         )
 
     def owned_on(self, owner: str | None = None) -> list[str]:
-        """Owned lights that are currently on."""
-        return [
-            entity_id
-            for entity_id in self.owned(owner)
-            if (state := self.hass.states.get(entity_id)) is not None
-            and state.state == STATE_ON
-        ]
+        """Owned lights that are on, or ordered on and still to report it.
+
+        A deterrence light counts once it is really on: its reaction switches
+        it off by itself in any case.
+        """
+
+        def _on(entity_id: str) -> bool:
+            if self.owner_of(entity_id) != OWNER_DETERRENCE:
+                return self.effective_state(entity_id) == STATE_ON
+            state = self.hass.states.get(entity_id)
+            return state is not None and state.state == STATE_ON
+
+        return [entity_id for entity_id in self.owned(owner) if _on(entity_id)]
 
     def owner_of(self, entity_id: str) -> str | None:
         """Return which part of LumaPresence owns a light."""
@@ -288,6 +328,94 @@ class LightController:
         return self._locks[entity_id] > 0
 
     # ------------------------------------------------------------------
+    # Expected state
+    # ------------------------------------------------------------------
+    def effective_state(self, entity_id: str) -> str | None:
+        """State of a light, or the one just ordered while it has not reported.
+
+        An unavailable light is unavailable whatever was ordered.
+        """
+        state = self.hass.states.get(entity_id)
+        if state is None:
+            return None
+        if state.state in (STATE_ON, STATE_OFF) and (order := self._orders.get(entity_id)):
+            return order.state
+        return state.state
+
+    def is_pending(self, entity_id: str) -> bool:
+        """Return True while a light has not reported the state ordered."""
+        return entity_id in self._orders
+
+    @callback
+    def _place_order(self, entity_id: str, state: str) -> _Order:
+        """Expect a state from now on; it always expires."""
+        self.async_track([entity_id])
+        order = _Order(state)
+        if (previous := self._orders.get(entity_id)) is not None:
+            order.replaces = previous.replaces or previous.state != state
+            previous.settled = True
+            self._forget_order(entity_id)
+        self._orders[entity_id] = order
+        self._arm_expiry(entity_id, order)
+        return order
+
+    @callback
+    def _arm_expiry(self, entity_id: str, order: _Order) -> None:
+        """Expire an order; the verification, when it is on, ends before."""
+
+        @callback
+        def _expired(_now: Any) -> None:
+            order.unsub = None
+            if self._orders.get(entity_id) is not order:
+                return
+            del self._orders[entity_id]
+            state = self.hass.states.get(entity_id)
+            if state is None or state.state != order.state:
+                for listener in list(self._expiry_listeners):
+                    listener(entity_id)
+
+        if order.unsub is not None:
+            order.unsub()
+        order.unsub = async_call_later(
+            self.hass, 2 * self.verify_timeout + ORDER_EXPIRY_S, _expired
+        )
+
+    @callback
+    def _forget_order(self, entity_id: str) -> None:
+        order = self._orders.pop(entity_id, None)
+        if order is not None and order.unsub is not None:
+            order.unsub()
+            order.unsub = None
+
+    @callback
+    def _order_reported(self, entity_id: str, event: Event[EventStateChangedData]) -> bool:
+        """Match a change with the pending order; True if it is its result."""
+        if (order := self._orders.get(entity_id)) is None:
+            return False
+        new, old = event.data["new_state"], event.data["old_state"]
+        if new is None or new.state in _IGNORED_STATES:
+            self._forget_order(entity_id)
+            return False
+        if new.context.id in self._own_set:
+            # Another state is the late report of an order this one replaced.
+            if new.state == order.state:
+                order.settled = True
+                self._forget_order(entity_id)
+            return True
+        changed = old is None or old.state != new.state
+        if new.context.user_id is None:
+            if not changed:
+                return False  # only an attribute: still waiting
+            if new.state == order.state and new.context.parent_id is None:
+                # Home Assistant drops the context of slow devices.
+                order.settled = True
+                self._forget_order(entity_id)
+                return True
+        order.settled = True  # someone else decides
+        self._forget_order(entity_id)
+        return False
+
+    # ------------------------------------------------------------------
     # Switching
     # ------------------------------------------------------------------
     async def async_switch(
@@ -306,6 +434,7 @@ class LightController:
             return False
         context = Context()
         self._remember_context(context.id)
+        order = self._place_order(entity_id, STATE_ON if turn_on else STATE_OFF)
         if turn_on:
             self._owned[entity_id] = (owner, context.id)
         try:
@@ -324,10 +453,12 @@ class LightController:
             self._owned.pop(entity_id, None)
         self.record(entity_id, STATE_ON if turn_on else STATE_OFF, **extra)
         self._save()
+        if self._orders.get(entity_id) is order:
+            self._arm_expiry(entity_id, order)  # counted from the end of the call
         if self.verify_timeout > 0:
             # Never blocks the caller: verification runs in its own task.
             self.hass.async_create_background_task(
-                self._async_verify(entity_id, turn_on, owner),
+                self._async_verify(entity_id, turn_on, owner, order),
                 f"{DOMAIN}_verify_{entity_id}",
             )
         return True
@@ -426,10 +557,27 @@ class LightController:
         _LOGGER.warning("%s did not %s", entity_id, action)
         self._failed(entity_id, action != COVER_CLOSE, OWNER_COVERS)
 
-    async def _async_verify(self, entity_id: str, turn_on: bool, owner: str) -> None:
-        """Wait for the expected state; retry once; then count a failure."""
+    async def _async_verify(
+        self, entity_id: str, turn_on: bool, owner: str, order: _Order
+    ) -> None:
+        """Wait for the expected state; retry once; then count a failure.
+
+        Once the light has obeyed, or someone else has changed it, it is
+        neither retried nor a failure.
+        """
+        if order.settled:
+            return
         expected = STATE_ON if turn_on else STATE_OFF
+
+        def _obeyed() -> None:
+            # After an opposite order, the state seen may still be the old one.
+            if self._orders.get(entity_id) is order and not order.replaces:
+                self._forget_order(entity_id)
+
         if await self._async_wait_for(entity_id, expected):
+            _obeyed()
+            return
+        if order.settled:
             return
         context = Context()
         self._remember_context(context.id)
@@ -445,7 +593,10 @@ class LightController:
             pass
         else:
             if await self._async_wait_for(entity_id, expected):
+                _obeyed()
                 return
+        if order.settled:
+            return
         _LOGGER.warning("%s did not turn %s", entity_id, expected)
         self._failed(entity_id, turn_on, owner)
 
@@ -481,6 +632,7 @@ class LightController:
     @callback
     def _failed(self, entity_id: str, turn_on: bool, owner: str) -> None:
         """A light did not obey: count it, raise an issue after 3, tell listeners."""
+        self._forget_order(entity_id)
         self.failures += 1
         count = self.failure_counts[entity_id] = self.failure_counts.get(entity_id, 0) + 1
         self.failed_tonight.add(entity_id)
@@ -540,7 +692,7 @@ class LightController:
     @callback
     def _handle_light_change(self, event: Event[EventStateChangedData]) -> None:
         entity_id = event.data["entity_id"]
-        if entity_id not in self._owned:
+        if self._order_reported(entity_id, event) or entity_id not in self._owned:
             return
         new = event.data["new_state"]
         old = event.data["old_state"]

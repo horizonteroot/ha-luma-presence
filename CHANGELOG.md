@@ -2,6 +2,39 @@
 
 Earlier versions are described in the [GitHub releases](https://github.com/horizonteroot/ha-luma-presence/releases).
 
+## 0.12.1
+
+Many real lights report their new state a few milliseconds after the service call has
+returned. LumaPresence read the states before that and drew the wrong conclusions.
+
+### Fixed
+
+- **More lights on than needed in Replay and Dream.** The minimum lights were checked again
+  before the light just switched on had reported it, so another one was switched on, and then
+  another: with a minimum of 3, five or even seven lights could go on, above *Maximum lights
+  on*, and some of them were not followed as fillers. A light now counts as ordered from the
+  moment the order is sent until it reports, the order fails or the wait expires (it always
+  does, also with the verification turned off). An unavailable light never counts as on, and
+  a person's change always wins over a pending order.
+- **Plan changes skipped right after a night route.** If the plan wanted a light on just as a
+  route switched it off, the light could stay off.
+- **A light left on when stopping.** A light ordered on just before the simulation stopped was
+  not switched off with the others.
+- **Night routes with no waits.** With the step delay or the time at the destination set to 0,
+  a route could leave its lights on.
+- **Relief without a dark moment.** A filler goes off only once the light that replaces it has
+  really reported on.
+- **Switched on again against a person.** Switching a light off within seconds of LumaPresence
+  switching it on could be taken for a light that did not obey, and it was switched on again.
+- **Fillers that fail or drop out.** A filler that does not obey is replaced by the minimum
+  lights rule only, not also as if it were a light of the plan, and is not chosen again until
+  it changes state. A filler that becomes unavailable for a while is still followed when it
+  comes back.
+
+### When updating
+
+- Nothing to configure. Restart Home Assistant.
+
 ## 0.12.0
 
 Replay and Dream no longer leave the house dark, keep the lights that are already on at the

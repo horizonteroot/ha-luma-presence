@@ -164,6 +164,8 @@ BAD_WEATHER_CONDITIONS: Final = frozenset(
 )
 COLD_BELOW_C: Final = 8.0
 UNRESPONSIVE_FAILURES: Final = 3
+# How long an ordered state is expected, besides the verification (if any).
+ORDER_EXPIRY_S: Final = 10
 
 # Covers (v0.8.0)
 CONF_COVERS: Final = "covers"

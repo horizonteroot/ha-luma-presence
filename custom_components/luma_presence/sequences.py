@@ -431,8 +431,8 @@ class SequenceEngine:
         await _sleep(random.uniform(*self._step_delay))
 
     def _is_on(self, entity_id: str) -> bool:
-        state = self.hass.states.get(entity_id)
-        return state is not None and state.state == STATE_ON
+        # With no wait between steps, a light may not have reported yet.
+        return self._controller.effective_state(entity_id) == STATE_ON
 
     @callback
     def _set_step(self, step: str) -> None:

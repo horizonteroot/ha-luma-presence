@@ -440,6 +440,9 @@ class PlanPlayer:
         self._unsub_failure: CALLBACK_TYPE = controller.add_failure_listener(
             self._handle_failure
         )
+        self._unsub_expiry: CALLBACK_TYPE = controller.add_expiry_listener(
+            self._handle_expiry
+        )
         # Same-room fallback (set by the integration): other lights of a
         # light's room, in room-mapping order, and whether map-by-room is on.
         self.alternatives: Callable[[str], list[str]] | None = None
@@ -464,6 +467,10 @@ class PlanPlayer:
         # Lights on at the start beyond the maximum, and when they go off.
         self._excess: dict[str, datetime] = {}
         self._last_fill: str | None = None
+        # Lights switched on as fillers tonight and still ours.
+        self._filled: set[str] = set()
+        # Lights that never answered an order: not chosen again until they do.
+        self._silent: set[str] = set()
         self._evening = False
         self._task: asyncio.Task[None] | None = None
         self._check_lock = asyncio.Lock()
@@ -476,6 +483,7 @@ class PlanPlayer:
         """Stop listening to unlocks and failures."""
         self._unsub_unlock()
         self._unsub_failure()
+        self._unsub_expiry()
         self._stop_minimum()
 
     @property
@@ -554,6 +562,7 @@ class PlanPlayer:
         self._pending.clear()
         self._remap.clear()
         self._clear_minimum()
+        self._silent.clear()
         try:
             # At the window start, or after a restart: reconcile the current state.
             now = max(
@@ -595,8 +604,9 @@ class PlanPlayer:
         if target in self._remap:
             original = original or target
             target = self._remap[target]
-        state = self.hass.states.get(target)
-        if state is None or state.state not in (STATE_ON, STATE_OFF):
+        # What it will be: a light may still have to report its last order.
+        state = self._controller.effective_state(target)
+        if state not in (STATE_ON, STATE_OFF):
             return  # unavailable now: skip
         if self._controller.is_locked(target):
             # A route is using it: apply the desired state once it is released.
@@ -609,14 +619,15 @@ class PlanPlayer:
             self._retiring.pop(target, None)
             self._kept.discard(target)
             self._excess.pop(target, None)
+            self._filled.discard(target)
         extra: dict[str, Any] = {"mode": self._mode}
         if original is not None and original != target:
             extra["original"] = original
-        if desired == STATE_ON and state.state == STATE_OFF:
+        if desired == STATE_ON and state == STATE_OFF:
             await self._controller.async_switch(target, True, OWNER_SIMULATION, **extra)
         elif (
             desired == STATE_OFF
-            and state.state == STATE_ON
+            and state == STATE_ON
             and (
                 self._controller.owner_of(target) == OWNER_SIMULATION
                 or self.real_absence()
@@ -668,12 +679,18 @@ class PlanPlayer:
         )
 
     def _is_on(self, entity_id: str) -> bool:
-        state = self.hass.states.get(entity_id)
-        return state is not None and state.state == STATE_ON
+        """On now, or just ordered on (off once it is ordered off)."""
+        return self._controller.effective_state(entity_id) == STATE_ON
 
     def _on_lights(self) -> set[str]:
         """Simulation lights on now, whoever switched them on."""
         return {light for light in self.sim_lights if self._is_on(light)}
+
+    def _reported_on(self) -> set[str]:
+        """Those that have already reported on."""
+        return {
+            light for light in self._on_lights() if not self._controller.is_pending(light)
+        }
 
     def _short(self, on: set[str]) -> list[str]:
         """Groups below their minimum: front, rear, then the whole house."""
@@ -719,8 +736,8 @@ class PlanPlayer:
             for light in self.sim_lights
             if light in members
             and light not in exclude
-            and (state := self.hass.states.get(light)) is not None
-            and state.state == STATE_OFF
+            and light not in self._silent
+            and self._controller.effective_state(light) == STATE_OFF
             and not self._controller.is_locked(light)
             and light not in self._controller.failed_tonight
         ]
@@ -822,6 +839,7 @@ class PlanPlayer:
         for light in saved.get("fill", []):
             if ours(light):
                 self._fill[light] = (now, now + self._relief_delay())
+                self._filled.add(light)
         for light in saved.get("kept", []):
             if ours(light):
                 self._kept.add(light)
@@ -853,10 +871,22 @@ class PlanPlayer:
         self._retiring.clear()
         self._kept.clear()
         self._excess.clear()
+        self._filled.clear()
 
     @callback
-    def _handle_light(self, _event: Event[EventStateChangedData]) -> None:
-        self.async_check_minimum()
+    def _handle_light(self, event: Event[EventStateChangedData]) -> None:
+        new, old = event.data["new_state"], event.data["old_state"]
+        if new is not None and (old is None or old.state != new.state):
+            self._silent.discard(event.data["entity_id"])
+        # Once the controller has handled this same change.
+        self.hass.loop.call_soon(self.async_check_minimum)
+
+    @callback
+    def _handle_expiry(self, entity_id: str) -> None:
+        """A light never answered an order (nothing verifies it): do not insist."""
+        if self._active:
+            self._silent.add(entity_id)
+            self.async_check_minimum()
 
     @callback
     def async_check_minimum(self) -> None:
@@ -902,12 +932,27 @@ class PlanPlayer:
         controller = self._controller
         now = dt_util.utcnow()
         # Someone changed a light, or it went off: it is not ours any more.
+        # One that is unavailable may come back on, still ours.
         for light in [*self._fill, *self._retiring, *self._kept, *self._excess]:
-            if controller.owner_of(light) != OWNER_SIMULATION or not self._is_on(light):
+            if (
+                controller.owner_of(light) != OWNER_SIMULATION
+                or controller.effective_state(light) == STATE_OFF
+            ):
                 self._fill.pop(light, None)
                 self._retiring.pop(light, None)
                 self._kept.discard(light)
                 self._excess.pop(light, None)
+        # A filler that answered after it was given up: a filler again.
+        for light in list(self._filled):
+            if controller.owner_of(light) != OWNER_SIMULATION:
+                self._filled.discard(light)
+            elif (
+                self._is_on(light)
+                and light not in self._fill
+                and light not in self._retiring
+                and self._plan_state(light) != STATE_ON
+            ):
+                self._fill[light] = (now, now + self._relief_delay())
 
         # Lights left on beyond the maximum go off when their time comes.
         for light, due in list(self._excess.items()):
@@ -919,6 +964,14 @@ class PlanPlayer:
         # A relieved light goes off once its replacement is on.
         for light, due in list(self._retiring.items()):
             if due <= now and self._keeping():
+                if self._needed_for(light) is None and self._needed_for(
+                    light, self._reported_on()
+                ):
+                    # Its replacement has not reported on yet: wait for it.
+                    self._retiring[light] = now + timedelta(
+                        seconds=MINIMUM_RELIEF_OVERLAP_S[0]
+                    )
+                    continue
                 del self._retiring[light]
                 if self._plan_state(light) == STATE_ON:
                     continue
@@ -938,7 +991,11 @@ class PlanPlayer:
                 continue
             group = self._needed_for(light)
             if group is None:
-                if now >= since + self._min_dwell():
+                # The lights that replace it must have reported on; their
+                # report, or their failure, checks again.
+                if now >= since + self._min_dwell() and not self._needed_for(
+                    light, self._reported_on()
+                ):
                     await self._async_switch_off(light)
                 continue
             if now < relief:
@@ -973,14 +1030,18 @@ class PlanPlayer:
     async def _async_switch_on(self, light: str) -> bool:
         if not self._keeping():
             return False
-        if not await self._controller.async_switch(
-            light, True, OWNER_SIMULATION, mode=self._mode, reason=ACTION_REASON_MINIMUM
-        ):
-            return False
+        # A filler from the order on, so its failure is one of a filler.
         now = dt_util.utcnow()
         self._fill[light] = (now, now + self._relief_delay())
+        self._filled.add(light)
         self._last_fill = light
-        return True
+        if await self._controller.async_switch(
+            light, True, OWNER_SIMULATION, mode=self._mode, reason=ACTION_REASON_MINIMUM
+        ):
+            return True
+        self._fill.pop(light, None)
+        self._filled.discard(light)
+        return False
 
     async def _async_switch_off(self, light: str) -> None:
         self._fill.pop(light, None)
@@ -1040,6 +1101,7 @@ class PlanPlayer:
     def _handle_failure(self, entity_id: str, turn_on: bool, owner: str) -> None:
         """A light did not obey: use another light of the same room tonight."""
         plan = self.plan
+        filler = entity_id in self._fill or entity_id in self._retiring
         if self._active and owner == OWNER_SIMULATION:
             self.async_check_minimum()  # a filler may be missing now
         if (
@@ -1049,7 +1111,7 @@ class PlanPlayer:
             or self.alternatives is None
             or not self.map_by_room()
             or entity_id in self._remap
-            or entity_id in self._fill
+            or filler
         ):
             return
         for alternative in self.alternatives(entity_id):

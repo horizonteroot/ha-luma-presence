@@ -41,9 +41,12 @@ from custom_components.luma_presence.plan import (
     to_night_seconds,
 )
 
-from .conftest import until
+from .conftest import LIGHT_DELAYS, until
 from .test_v0_7_0 import TODAY, _disobey, _local, _move
 from .test_v0_8_0 import _setup
+
+# Every test also runs with lights that report their state late (v0.12.1).
+pytestmark = pytest.mark.parametrize("light_delay", LIGHT_DELAYS)
 
 # Two front lights, one rear light and one interior light.
 # (A switch would not do: loading the integration replaces its fake service.)
@@ -483,10 +486,11 @@ async def test_more_lights_on_than_the_maximum(
     events = async_capture_events(hass, EVENT_ACTION)
     task = await _play(hass, entry, _plan(initial=dict.fromkeys(lamps, STATE_OFF)))
     assert _on(hass, lamps) == set(lamps)  # not all at once
+    assert len(set(player._excess.values())) == 2  # each one at its own time
     await _later(hass, freezer, KEEP_STAGGER_S + 60, step=20)
     assert _on(hass, lamps) == {"light.lamp_5", "light.lamp_4", "light.lamp_1"}
     offs = [e.time_fired for e in events if e.data["action"] == STATE_OFF]
-    assert len(offs) == 2 and offs[0] != offs[1]
+    assert len(offs) == 2
     task.cancel()
 
 

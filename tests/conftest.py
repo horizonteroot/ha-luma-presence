@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from collections.abc import Callable
 import time
 
@@ -42,8 +43,22 @@ def auto_enable_custom_integrations(enable_custom_integrations):
     return
 
 
+# Event loop turns between the end of the service call and the new state.
+LIGHT_DELAYS = [0, 3, 30]
+
+
 @pytest.fixture
-async def fake_lights(hass: HomeAssistant) -> list[str]:
+def light_delay() -> int:
+    """How late the fake lights report their state; 0: inside the service call.
+
+    Real devices report it after the call returns, even a blocking one.
+    Parametrize a test with `light_delay` to run it with late lights.
+    """
+    return 0
+
+
+@pytest.fixture
+async def fake_lights(hass: HomeAssistant, light_delay: int) -> list[str]:
     """Create lights whose turn_on/turn_off services keep the caller context."""
     await hass.config.async_set_time_zone("Europe/Madrid")
     hass.config.latitude = 40.4
@@ -53,11 +68,19 @@ async def fake_lights(hass: HomeAssistant) -> list[str]:
     for entity_id in LIGHTS:
         hass.states.async_set(entity_id, STATE_OFF)
 
+    async def _report(entity_id: str, state: str, call: ServiceCall) -> None:
+        for _ in range(light_delay):
+            await asyncio.sleep(0)
+        hass.states.async_set(entity_id, state, context=call.context)
+
     def _make(state: str):
         async def _handler(call: ServiceCall) -> None:
             ids = call.data["entity_id"]
             for entity_id in [ids] if isinstance(ids, str) else ids:
-                hass.states.async_set(entity_id, state, context=call.context)
+                if light_delay:
+                    hass.async_create_task(_report(entity_id, state, call))
+                else:
+                    await _report(entity_id, state, call)
 
         return _handler
 

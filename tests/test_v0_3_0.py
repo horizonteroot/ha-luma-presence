@@ -47,7 +47,7 @@ from custom_components.luma_presence.const import (
     SUBENTRY_ROUTE,
 )
 
-from .conftest import until
+from .conftest import LIGHT_DELAYS, until
 from .test_v0_2_0 import OPTIONS
 
 BEDROOM = "light.dormitorio"
@@ -198,6 +198,7 @@ async def test_route_subentry_flow(hass: HomeAssistant, fake_lights) -> None:
 # ----------------------------------------------------------------------
 # Route execution
 # ----------------------------------------------------------------------
+@pytest.mark.parametrize("light_delay", LIGHT_DELAYS)
 async def test_route_order_and_timings(
     hass: HomeAssistant, fake_lights, waits: list[float]
 ) -> None:
@@ -230,6 +231,7 @@ async def test_route_order_and_timings(
     assert hass.states.get("sensor.luma_presence_last_action").attributes["route"] == "Bathroom"
 
 
+@pytest.mark.parametrize("light_delay", LIGHT_DELAYS)
 async def test_route_leaves_prelit_lights_on(
     hass: HomeAssistant, fake_lights, waits: list[float]
 ) -> None:
