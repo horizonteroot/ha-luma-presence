@@ -287,7 +287,22 @@ REPLAY_REASONS: Final = [
 REPLAY_MIN_COVERAGE: Final = 0.8
 REPLAY_SAME_WEEKDAY_DAYS: Final = 14
 REPLAY_SAME_DAY_TYPE_DAYS: Final = 28
-REPLAY_MIN_GAP_S: Final = 60
+# Jitter moves each visit (switch-on and switch-off) as a block: its length
+# varies by this share, it never lasts less than the minimum, and two visits
+# of a light closer than the gap become one.
+REPLAY_DURATION_JITTER: Final = 0.1
+REPLAY_MIN_VISIT_S: Final = 120
+REPLAY_MERGE_GAP_S: Final = 180
+
+# Minimum lights in Replay and Dream (v0.12.0)
+# Lights the plan switches on within this margin are chosen first to fill.
+MINIMUM_PLANNED_MARGIN_S: Final = 1800
+# A relieved light goes off this many seconds after its replacement went on.
+MINIMUM_RELIEF_OVERLAP_S: Final = (3.0, 8.0)
+# Lights left on at the window start beyond the maximum go off within this time.
+KEEP_STAGGER_S: Final = 900
+# Extra data of the actions of the lights kept on for the minimums.
+ACTION_REASON_MINIMUM: Final = "minimum"
 
 # What to do with the lights the simulation turned on when it is stopped
 STOP_KEEP_ON: Final = "keep_on"

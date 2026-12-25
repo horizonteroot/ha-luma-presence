@@ -103,7 +103,7 @@ const KEYS = {
     "context", "last_deterrence", "last_action", "learning_days", "simulation_lights", "learning_lights",
   ],
   binary_sensor: ["simulating", "sequence_running", "learning_active"],
-  switch: ["simulation", "late_arrival", "delayed_start", "delayed_end", "learning_paused", "sequences", "replay_by_room"],
+  switch: ["simulation", "late_arrival", "delayed_start", "delayed_end", "learning_paused", "sequences", "replay_by_room", "keep_minimum"],
   select: ["mode", "stop_behavior"],
   number: [
     "min_lights", "max_lights", "min_front_lights", "min_rear_lights", "sequence_min_interval",
@@ -263,6 +263,7 @@ set("delayed_end", "on", {});
 set("learning_paused", "off", {});
 set("sequences", walksOn ? "on" : "off", {});
 set("replay_by_room", "on", {});
+set("keep_minimum", "on", {});
 set("mode", mode, { options: ["sun", "time", "replay", "dream"] });
 set("stop_behavior", "keep_if_night", { options: ["keep_on", "off_now", "off_gradual", "keep_if_night"] });
 const number = (key, value, min, max, step) => set(key, value, { min, max, step: step || 1 });
@@ -294,7 +295,7 @@ if (params.get("fail") === "1") {
 const config = {
   entry_id: "demo",
   title: "LumaPresence",
-  version: "0.11.1",
+  version: "0.12.0",
   entities,
   lights: { front: lightIds("front"), rear: lightIds("rear"), interior: lightIds("interior") },
   alarm: {

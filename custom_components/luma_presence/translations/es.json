@@ -468,6 +468,9 @@
       },
       "replay_by_room": {
         "name": "Mapear por estancias"
+      },
+      "keep_minimum": {
+        "name": "Mantener mínimos en Replay y Dream"
       }
     },
     "select": {

@@ -1,6 +1,6 @@
 {
   "name": "luma-presence-card",
-  "version": "0.11.1",
+  "version": "0.12.0",
   "description": "Lovelace card of the LumaPresence integration for Home Assistant",
   "private": true,
   "license": "MIT",

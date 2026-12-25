@@ -21,6 +21,7 @@ from .const import (
     CONF_REAR_LIGHTS,
     MODE_DREAM,
     MODE_REPLAY,
+    SOURCE_REPLAY,
     START_PENDING,
     STATUSES,
 )
@@ -122,9 +123,18 @@ class ReplaySourceSensor(LumaEntity, SensorEntity):
         super().__init__(entry, "replay_source", "sensor")
 
     def _status(self) -> dict[str, Any] | None:
-        if self._runtime.settings.mode != MODE_REPLAY:
-            return None
-        return self._runtime.replay.status
+        runtime = self._runtime
+        mode = runtime.settings.mode
+        if mode == MODE_REPLAY:
+            return runtime.replay.status
+        # Dream fell back to Replay tonight: the night it repeats.
+        if (
+            mode == MODE_DREAM
+            and runtime.dream is not None
+            and runtime.dream.status.get("source") == SOURCE_REPLAY
+        ):
+            return runtime.replay.status
+        return None
 
     @property
     def native_value(self) -> date | None:

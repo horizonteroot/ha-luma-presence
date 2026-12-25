@@ -133,6 +133,8 @@ Setup walks through the same sections that the integration's **Configure** butto
 
 Each simulation light is a **front** light (visible from the street), a **rear** light (visible from the back of the house) or, by default, an **interior** light. While simulating, LumaPresence keeps at least *Minimum front lights on* and *Minimum rear lights on* lit, front first, as long as *Maximum lights on* allows it. A facade light is never switched off if that would leave its facade below its minimum, unless the house is above the maximum and there is no other light to switch off.
 
+Since v0.12.0 the facade minimums also hold in Replay and Dream, in the evening window (see [Minimum lights in Replay and Dream](#minimum-lights-in-replay-and-dream)).
+
 ### Learning scope
 
 LumaPresence learns from every real indoor light, not only from the simulation lights:
@@ -193,14 +195,37 @@ Events for lights that are unavailable, disabled or no longer learned are skippe
 
 ### Playback
 
-- Every change is shifted by a random amount of up to *Replay time variation* minutes (10 by default), keeping each light's order, at least a minute apart.
-- At the window start, each light is set to the state it had at that time on the source night.
-- Replay is faithful: the minimum, maximum and facade limits are not applied. A light in use by a night route gets its Replay state once the route releases it.
-- During a real absence (the alarm is armed away or armed vacation, or nobody is home), Replay switches off any light of its timeline when the source night did, even if the simulation did not switch it on: a light left on when leaving follows the source night, as in Sun and Time modes. Without a real absence, for example in a test with people at home, the [ownership rule](#ownership-rule) applies: Replay only switches off the lights the simulation switched on.
+- Every **visit** (a light switched on and then off) is shifted as a block by a random amount of up to *Replay time variation* minutes (10 by default), and its length varies a little (up to 10 %, never more than the variation itself), so a five-minute visit still lasts about five minutes. Each light keeps its order.
+- Short visits are smoothed out, with or without variation: no visit lasts less than **2 minutes**, and two visits of the same light that overlap or are less than **3 minutes** apart become one. A light that was switched on and off several times in a few minutes on the source night is played as one visit, never as a chain of one-minute switches. The result is the same for the same night and seed.
+- At the window start, each light is set to the state it had at that time on the source night; lights that go on are switched on before those that go off.
+- In the evening window the minimum and facade limits hold, as in Sun mode (see [Minimum lights in Replay and Dream](#minimum-lights-in-replay-and-dream)). The plan itself may go above *Maximum lights on*. A light in use by a night route gets its Replay state once the route releases it.
+- During a real absence (the alarm is armed away or armed vacation, or nobody is home), Replay switches off any light of its timeline when the source night did, even if the simulation did not switch it on, as in Sun and Time modes. A light of the timeline that is **already on when the window starts** — left on when leaving, or switched on by an automation of the house — is kept on (see [Lights already on at the start](#lights-already-on-at-the-start)); once the plan switches it on, it follows the source night. Without a real absence, for example in a test with people at home, the [ownership rule](#ownership-rule) applies: Replay only switches off the lights the simulation switched on.
 - The window end works as in the other modes: lights the simulation turned on are switched off gradually.
 - After a restart during the night, Replay rebuilds the same timeline and continues.
 
-`sensor.luma_presence_replay_source` shows the source night (its start date) and, as attributes, the `reason` it was chosen (`same_weekday`, `same_day_type`, `most_recent`) or the reason for falling back (`fallback_no_data`, `fallback_not_enough_events`, `fallback_not_enough_exposure`), the number of `events` inside the window, the number of `eligible_nights` and `by_room`.
+`sensor.luma_presence_replay_source` shows the source night (its start date) and, as attributes, the `reason` it was chosen (`same_weekday`, `same_day_type`, `most_recent`) or the reason for falling back (`fallback_no_data`, `fallback_not_enough_events`, `fallback_not_enough_exposure`), the number of `events` inside the window, the number of `eligible_nights` and `by_room`. In Dream mode it shows the same when Dream falls back to Replay tonight, so the night being repeated is known; otherwise it is `unknown` in Dream mode.
+
+### Minimum lights in Replay and Dream
+
+With *Keep minimum lights in Replay and Dream* (`switch.luma_presence_keep_minimum`, on by default, also after updating) a plan never leaves the house darker than Sun mode would. It applies while a Replay or Dream plan plays in the **evening window**, never in the wake-up window.
+
+- The same limits and priority as Sun mode, counting the simulation lights that are on, whoever switched them on: *Minimum front lights on*, then *Minimum rear lights on*, then *Minimum lights on*. Lights of a night route or a deterrence reaction count while they are on; when they end, the minimums are checked again.
+- If a switch-off of the plan would break a minimum, that light stays on as a **filler** until another light covers the minimum. The house is never dark in between.
+- If a light is missing, a filler of the missing facade goes on: first one the plan switches on soon (within 30 minutes), otherwise one at random that is not the last one used. Never a locked, unavailable or failed light.
+- A filler stays on for at least *Minimum dwell*. If it is still needed after a random time between *Minimum dwell* and *Maximum dwell*, another light of the same facade may relieve it: the new one goes on first, and the old one goes off a few seconds later.
+- Fillers never go above *Maximum lights on*; the plan itself still may.
+- The minimums are checked at the start, after every change of a simulation light, when a route or a reaction ends, and when a setting changes.
+- Fillers belong to the simulation: the [ownership rule](#ownership-rule) and the daylight guard apply, *Lights when stopping* handles them, and their actions carry `reason: minimum`. After a restart they are still fillers.
+- With the switch off, Replay and Dream play the plan alone, exactly as before v0.12.0; turning it off during the night hands the fillers back to the plan at once.
+
+### Lights already on at the start
+
+With the same switch on and during a real absence, the lights of the plan that are on when the window starts and that the plan wants off are not switched off at once (before v0.12.0 they were):
+
+- They are kept on, as simulation lights, until the plan switches them on and off again, or until the window ends.
+- At most up to *Maximum lights on* lights on in total: those in the rooms Dream's model expects to be busiest at that hour first (when there is a model), otherwise in configuration order. The others go off one by one at random times during the first 15 minutes.
+- If a person or an automation changes a kept light, it is not the simulation's any more, as always.
+- Without a real absence, or with the switch off, nothing changes. After a restart the kept lights are still kept.
 
 ## Dream mode
 
@@ -227,7 +252,7 @@ From the [learned data](#learning) (only nights with people at home, only human 
    *visits* is the share of rooms whose number of visits is within the expected range (expected starts ± 2 standard deviations).
 3. Candidates too similar to one of the last 7 nights (*Maximum similarity with recent nights*, 0.7 by default: share of the same rooms in the same 15-minute slots) are discarded.
 4. The best remaining candidate with at least *Dream minimum realism* (60 by default) is chosen; if none qualifies, the best one runs anyway with reason `low_score`.
-5. Rooms are mapped to lights as in Replay (*Map by room*), the usual jitter is applied, and the plan is played like a Replay night: same ownership rule (including the [real-absence rule](#playback)), locks and restart behaviour. The plan is saved, so a restart continues the same night.
+5. Rooms are mapped to lights as in Replay (*Map by room*), the usual variation is applied by visit (no visit under 2 minutes, visits less than 3 minutes apart joined; the realism score is computed before, so it does not change), and the plan is played like a Replay night: same ownership rule (including the [real-absence rule](#playback)), [minimum lights](#minimum-lights-in-replay-and-dream), [lights already on at the start](#lights-already-on-at-the-start), locks and restart behaviour. The plan is saved, so a restart continues the same night.
 
 ### Minimum data and fallbacks
 
@@ -286,7 +311,7 @@ To try a route at home, press **Test sequence** (`button.luma_presence_test_sequ
 - `switch.luma_presence_simulation`: master switch. Its state is restored after a restart, and the simulation resumes if it is inside its window.
 - `select.luma_presence_mode`: **Sun** (starts at sunset), **Time** (starts at a fixed time), [**Replay**](#replay-mode) (reproduces a real night) or [**Dream**](#dream-mode) (a new night generated from what was learned).
 - `select.luma_presence_stop_behavior`: what to do with the lights the simulation turned on when it is stopped manually: keep them on, turn them off at once, turn them off gradually, or keep them on only at night.
-- Settings: minimum and maximum lights on, minimum front and rear lights on, dwell times, switch-off interval, start, end and late end times, late arrival, and random start and end delays.
+- Settings: minimum and maximum lights on, minimum front and rear lights on, dwell times, switch-off interval, start, end and late end times, late arrival, random start and end delays, and `switch.luma_presence_keep_minimum` (*Keep minimum lights in Replay and Dream*, on by default; see [Minimum lights in Replay and Dream](#minimum-lights-in-replay-and-dream)).
 - Replay settings: `switch.luma_presence_replay_by_room` (*Map by room*, also used by Dream), `number.luma_presence_replay_jitter` (also used by Dream) and `number.luma_presence_replay_min_events`.
 - Dream settings: `number.luma_presence_dream_min_days`, `number.luma_presence_dream_min_score` and `number.luma_presence_dream_half_life`; Dream sensors and button are described in [Dream mode](#dream-mode).
 - Sensors: status, next event, last action, simulating, learning, valid learning days and Replay source. The last action includes `mode: replay`, and the original light when it differs, for Replay actions.
@@ -410,6 +435,7 @@ Tapping a figure, a light or a pill opens the entity behind it.
 | `min_lights` | Minimum lights on. | |
 | `stop_behavior` | What happens to the lights when the simulation is stopped by hand. | |
 | `random_start_end` | Random start and random end switches. | |
+| `keep_minimum` | *Keep minimum lights in Replay and Dream* switch (v0.12.0). | |
 | `dream_a_night` | Preview a Dream night. | ✓ |
 | `test_walk` | Run a night walk now. | ✓ |
 | `test_deterrence` | Test the deterrence. It switches real lights on, so the card asks first. | ✓ |

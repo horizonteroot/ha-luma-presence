@@ -98,6 +98,7 @@ export const CONTROL_KEYS: ControlKey[] = [
   "min_lights",
   "stop_behavior",
   "random_start_end",
+  "keep_minimum",
   "dream_a_night",
   "test_walk",
   "test_deterrence",

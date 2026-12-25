@@ -719,6 +719,7 @@ async def test_plan_falls_back_to_the_same_room(
     """A Replay/Dream light that does not obey is replaced by its room mate."""
     entry = await _setup(hass, freezer, hour=21)
     runtime = entry.runtime_data
+    runtime.settings.keep_minimum = False  # the plan alone, as in 0.11.1
     player = runtime.player
     player.alternatives = lambda entity_id: ["light.hall"] if entity_id == "light.salon" else []
     _disobey(hass, {"light.salon"})

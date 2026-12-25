@@ -468,6 +468,9 @@
       },
       "replay_by_room": {
         "name": "Map by room"
+      },
+      "keep_minimum": {
+        "name": "Keep minimum lights in Replay and Dream"
       }
     },
     "select": {

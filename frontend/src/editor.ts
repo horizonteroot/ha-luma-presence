@@ -65,6 +65,7 @@ const OVERRIDES: Array<[key: string, domain: string]> = [
   ["learning_paused", "switch"],
   ["delayed_start", "switch"],
   ["delayed_end", "switch"],
+  ["keep_minimum", "switch"],
   ["start_time", "time"],
   ["end_time", "time"],
   ["late_end_time", "time"],

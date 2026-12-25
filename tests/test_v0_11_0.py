@@ -67,6 +67,7 @@ CARD_KEYS = {
     "delayed_start",
     "delayed_end",
     "replay_by_room",
+    "keep_minimum",
     "start_time",
     "end_time",
     "late_end_time",

@@ -64,6 +64,7 @@ const ADMIN_ONLY: ControlKey[] = [
   "min_lights",
   "stop_behavior",
   "random_start_end",
+  "keep_minimum",
 ];
 
 type Confirm = "stop" | "deterrence" | null;
@@ -812,6 +813,16 @@ export class LumaPresenceCard extends LitElement {
           t(lang, "ctl_random_end"),
           t(lang, "random_end_line"),
           locked("random_start_end"),
+        ),
+      );
+    }
+    if (has("keep_minimum")) {
+      switches.push(
+        this._switch(
+          "keep_minimum",
+          t(lang, "ctl_keep_minimum"),
+          t(lang, "keep_minimum_line"),
+          locked("keep_minimum"),
         ),
       );
     }

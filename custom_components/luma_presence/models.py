@@ -64,6 +64,8 @@ class LumaSettings:
     sequence_max_interval: int = 90
     # Replay and Dream map rooms to simulation lights (was replay_by_room).
     map_by_room: bool = True
+    # Replay and Dream keep the minimum lights (v0.12.0).
+    keep_minimum: bool = True
     replay_jitter: int = 10
     replay_min_events: int = 4
     dream_min_days: int = 14
@@ -89,6 +91,19 @@ SCHEDULE_SETTINGS = frozenset(
         "late_arrival",
         "delayed_start",
         "delayed_end",
+    }
+)
+
+# Settings that change how many lights Replay and Dream keep on.
+MINIMUM_SETTINGS = frozenset(
+    {
+        "keep_minimum",
+        "min_lights",
+        "max_lights",
+        "min_front_lights",
+        "min_rear_lights",
+        "min_dwell",
+        "max_dwell",
     }
 )
 
@@ -163,6 +178,8 @@ class LumaRuntime:
             await self.engine.async_settings_changed()
         if key in SEQUENCE_SETTINGS:
             await self.sequences.async_settings_changed(key)
+        if key in MINIMUM_SETTINGS and self.player is not None:
+            self.player.async_check_minimum()
         if key == "dream_half_life" and self.dream is not None:
             await self.dream.async_rebuild()
         if key == "mode" and self.covers is not None:

@@ -289,8 +289,17 @@ async def test_entry_and_stores_of_0_10_0_load_unchanged(
     assert runtime.replay._saved == stores["replay"]["data"]
     assert runtime.dream._saved == stores["dream"]["data"]
 
-    # 3. The same entities, unique IDs, devices and services.
-    assert _names(hass, entry.entry_id) == _read("names.json")
+    # 3. The same entities, unique IDs, devices and services; v0.12.0 only
+    # adds the Keep minimum lights switch, on after the update.
+    names = _names(hass, entry.entry_id)
+    saved = _read("names.json")
+    added = [item for item in names["entities"] if item not in saved["entities"]]
+    entry_id = entry.entry_id
+    assert added == [
+        ["switch.luma_presence_keep_minimum", f"{entry_id}_keep_minimum", DOMAIN, None]
+    ]
+    assert {**names, "entities": [i for i in names["entities"] if i not in added]} == saved
+    assert hass.states.get("switch.luma_presence_keep_minimum").state == "on"
     # The settings changed from the entities come back.
     for item in restored:
         entity_id = item["state"]["entity_id"]

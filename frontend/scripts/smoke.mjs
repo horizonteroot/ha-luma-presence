@@ -234,7 +234,7 @@ async function main() {
 
   await run("Controls: switches and settings", `case=simulating&${CONTROLS}`, async (tab) => {
     const names = await tab.eval("T.attrs('.toggle', 'aria-label')");
-    check("real switches", names.join("|") === "Simulation|Late arrival|Night walks|Pause learning|Random start|Random end" && (await tab.eval("T.attrs('.toggle', 'role')")).every((role) => role === "switch") && (await tab.eval("T.attrs('.toggle', 'aria-checked')")).join() === "true,false,true,false,true,true", names);
+    check("real switches", names.join("|") === "Simulation|Late arrival|Night walks|Pause learning|Random start|Random end|Keep minimum lights in Replay and Dream" && (await tab.eval("T.attrs('.toggle', 'role')")).every((role) => role === "switch") && (await tab.eval("T.attrs('.toggle', 'aria-checked')")).join() === "true,false,true,false,true,true,true", names);
     check("context lines", (await tab.eval("T.texts('.switch-row .second')")).slice(0, 4).join("|") === "On · alarm away|Ends 04:00 instead of 02:00|From 00:45 · every 45–90 min|Learning from the real lights", await tab.eval("T.texts('.switch-row .second')"));
     await tab.eval("T.click('.toggle[data-key=late_arrival]')");
     await sleep(100);
@@ -308,7 +308,7 @@ async function main() {
 
   await run("Controls: read only without admin rights", `case=simulating&admin=0&${CONTROLS}`, async (tab) => {
     const disabled = await tab.eval("Array.prototype.map.call(T.root().querySelectorAll('.toggle'), function (node) { return node.disabled; })");
-    check("settings are locked, the rest is not", disabled.join() === "false,true,true,false,true,true", disabled);
+    check("settings are locked, the rest is not", disabled.join() === "false,true,true,false,true,true,true", disabled);
     check("times, numbers and selects too", await tab.eval("T.one('.time').disabled && T.one('.stepper button').disabled && T.one('select[data-key=stop_behavior]').disabled && !T.one('.action').disabled"));
     check("and the card says why", (await tab.eval("T.text('.locked')")) === "Settings can only be changed by an administrator.");
     await tab.eval("T.click('.toggle[data-key=late_arrival]')");
@@ -461,7 +461,7 @@ async function main() {
 
   await run("Editor: controls, appearance and code", "case=simulating&view=editor&preset=clock", async (tab) => {
     check("Mode says it is in the header", (await tab.eval("T.text('.checks .note')")) === "Shown in the header" && (await tab.eval("T.count('.checks .note')")) === 1 && (await tab.eval("T.one('.checks .note').parentNode.parentNode.querySelector('input').getAttribute('data-control')")) === "mode");
-    check("the controls of the quick set are ticked", (await tab.eval("Array.prototype.filter.call(T.root().querySelectorAll('.checks input'), function (node) { return node.checked; }).length")) === 10 && (await tab.eval("T.count('.checks input')")) === 15);
+    check("the controls of the quick set are ticked", (await tab.eval("Array.prototype.filter.call(T.root().querySelectorAll('.checks input'), function (node) { return node.checked; }).length")) === 10 && (await tab.eval("T.count('.checks input')")) === 16);
     await tab.eval("T.change('.checks input[data-control=test_deterrence]', false)");
     let config = await tab.eval("T.lastConfig()");
     check("unticking writes the list", config.controls.join() === "simulation,mode,late_arrival,night_walks,pause_learning,window,max_lights,dream_a_night,test_walk" && config.preset === "clock", config);

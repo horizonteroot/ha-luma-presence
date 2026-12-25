@@ -25,6 +25,7 @@ from homeassistant.helpers import (
 from homeassistant.helpers.start import async_at_started
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.loader import async_get_integration
+from homeassistant.util import dt as dt_util
 
 from .ai import AiAssistant
 from .alarm import AlarmController
@@ -359,6 +360,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: LumaConfigEntry) -> bool
     }
     player.alternatives = sequences.alternatives = alternatives
     player.map_by_room = lambda: settings.map_by_room
+    # Minimums in Replay and Dream: the same lights and limits as Sun mode.
+    player.settings = settings
+    player.sim_lights = list(config.get(CONF_LIGHTS, []))
+    player.front = set(config.get(CONF_FRONT_LIGHTS, []))
+    player.rear = set(config.get(CONF_REAR_LIGHTS, []))
+    player.occupancy = lambda light: dream.expected_occupancy(
+        entity_area_id(hass, light), dt_util.utcnow()
+    )
     covers = CoverEngine(
         hass, entry.entry_id, config, settings, controller, learning, player, context, replay
     )

@@ -96,6 +96,7 @@ class LightController:
         self._data: dict[str, Any] = {}
         self._values: dict[str, Any] = {}
         self._unsub_state: CALLBACK_TYPE | None = None
+        self._tracked: set[str] = set()
         # Same storage key as v0.2, when the engine kept the owned lights.
         self._store: Store[dict[str, Any]] = Store(
             hass, STORE_VERSION, f"{DOMAIN}.{entry_id}.engine"
@@ -133,10 +134,20 @@ class LightController:
             if entity_id in tracked and state is not None and state.state == STATE_ON:
                 # Context ids do not survive a restart; keep ownership by entity.
                 self._owned[entity_id] = (owner, "")
-        if tracked:
-            self._unsub_state = async_track_state_change_event(
-                self.hass, tracked, self._handle_light_change
-            )
+        self.async_track(tracked)
+
+    @callback
+    def async_track(self, entities: Iterable[str]) -> None:
+        """Also follow these lights (the ownership rule needs to see them)."""
+        new = set(entities) - self._tracked
+        if not new:
+            return
+        self._tracked |= new
+        if self._unsub_state is not None:
+            self._unsub_state()
+        self._unsub_state = async_track_state_change_event(
+            self.hass, sorted(self._tracked), self._handle_light_change
+        )
 
     @callback
     def add_failure_listener(
@@ -176,6 +187,7 @@ class LightController:
         if self._unsub_state is not None:
             self._unsub_state()
             self._unsub_state = None
+        self._tracked.clear()
         await self._store.async_save(self._data_to_save())
 
     # ------------------------------------------------------------------
@@ -209,6 +221,16 @@ class LightController:
         if (owned := self._owned.get(entity_id)) is not None:
             self._owned[entity_id] = (owner, owned[1])
             self._save()
+
+    @callback
+    def claim(self, entity_id: str, owner: str) -> None:
+        """Own a light that is already on, as if LumaPresence had switched it on.
+
+        Like any owned light, it stops being owned once someone changes it.
+        """
+        self.async_track([entity_id])
+        self._owned[entity_id] = (owner, "")
+        self._save()
 
     @callback
     def release(self, owner: str | None = None, *, keep: str | None = None) -> None:

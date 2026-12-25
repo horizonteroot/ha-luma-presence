@@ -2,6 +2,70 @@
 
 Earlier versions are described in the [GitHub releases](https://github.com/horizonteroot/ha-luma-presence/releases).
 
+## 0.12.0
+
+Replay and Dream no longer leave the house dark, keep the lights that are already on at the
+start, and no longer flicker every minute. **This changes how Replay and Dream behave**: see
+*When updating*.
+
+### Added
+
+- **Keep minimum lights in Replay and Dream** (`switch.luma_presence_keep_minimum`, on by
+  default). While a Replay or Dream plan plays in the evening window, *Minimum front lights
+  on*, *Minimum rear lights on* and *Minimum lights on* hold as in Sun mode: a switch-off of
+  the plan that would break a minimum leaves that light on, and a missing light is filled
+  with one of the missing facade (one the plan uses soon first). Fillers stay at least
+  *Minimum dwell*, may be relieved by another light without a dark moment, never go above
+  *Maximum lights on*, follow the ownership rule and *Lights when stopping*, and their actions
+  carry `reason: minimum`. Route and deterrence lights count while they are on. Never in the
+  wake-up window. See [Minimum lights in Replay and Dream](README.md#minimum-lights-in-replay-and-dream).
+- **Lights already on at the start** (same switch, during a real absence): lights of the plan
+  that are on when the window starts — left on, or switched on by an automation of the house —
+  stay on until the plan switches them on and off again, up to *Maximum lights on* in total
+  (the busiest rooms of Dream's model first); the others go off one by one during the first
+  15 minutes. See [Lights already on at the start](README.md#lights-already-on-at-the-start).
+- The card can show the new switch: control `keep_minimum` (not in any preset).
+
+### Changed
+
+- **Replay and Dream shift whole visits.** The time variation moves each visit (switch-on
+  and switch-off together) and varies its length a little, instead of moving every change on
+  its own. No visit lasts less than 2 minutes, and two visits of a light that overlap or are
+  less than 3 minutes apart become one, also with *Replay time variation* at 0. The same night
+  and seed still give the same plan, and plans saved by 0.11.1 still load. Dream's realism
+  score does not change.
+- At the window start, lights that go on are switched on before those that go off.
+- LumaPresence now follows every light of tonight's plan, so the ownership rule also sees a
+  person changing a plan light that is not a simulation light.
+
+### Fixed
+
+- **A dark house in Replay and Dream.** The plan was applied as it was, so it could leave
+  only one light on, or none, for long stretches: for example a single bedroom lamp for
+  23 minutes, with the rest lit only by deterrence, or nothing at all for 45 minutes in the
+  small hours. The minimums now hold (see *Added*).
+- **Lamps switched off at the start.** The first reconciliation switched off at once every
+  light the source night had off, including lamps an automation of the house had just switched
+  on, which then stayed off all evening.
+- **One-minute flicker.** Each change was shifted on its own and then kept at least 60 s
+  from the previous one, so short visits close together piled up into chains of on/off every
+  60 s exactly (for example a kitchen light switching every minute for six minutes).
+- **Replay source unknown in Dream.** When Dream fell back to Replay,
+  `sensor.luma_presence_replay_source` was `unknown` with 0 events. It now shows the night
+  being repeated.
+
+### When updating
+
+- **Replay and Dream behave differently** from 0.11.1: they keep the minimum lights in the
+  evening and keep the lights already on at the start. To go back to the previous behaviour
+  (the plan alone, faithful to the source night), turn off **Keep minimum lights in Replay and
+  Dream** (`switch.luma_presence_keep_minimum`). The visit smoothing (no visits under 2
+  minutes, no one-minute flicker) applies either way.
+- Check *Minimum lights on*, *Minimum front lights on*, *Minimum rear lights on* and
+  *Maximum lights on*: they now also apply to Replay and Dream.
+- Nothing else to configure. If the card lists its controls, add `keep_minimum` to show the
+  new switch.
+
 ## 0.11.1
 
 Two fixes for a deterrence reaction that is still running when the house stops being empty.

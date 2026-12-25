@@ -21,6 +21,7 @@ SETTING_SWITCHES: tuple[tuple[str, EntityCategory | None, str | None], ...] = (
     ("learning_paused", None, None),
     ("sequences", EntityCategory.CONFIG, "sequences_enabled"),
     ("replay_by_room", EntityCategory.CONFIG, "map_by_room"),
+    ("keep_minimum", EntityCategory.CONFIG, None),
 )
 
 

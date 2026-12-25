@@ -557,6 +557,17 @@ class DreamEngine:
             self._notify()
         return model
 
+    def expected_occupancy(self, area_id: str | None, when: datetime) -> float | None:
+        """Learned occupied share of a room at a time of tonight's night type."""
+        if self.model is None or area_id is None:
+            return None
+        local = dt_util.as_local(when)
+        night = night_of(local)
+        kind = self.context.night_type(night) if self.context is not None else day_type(night)
+        day_model = self.model.day_types.get(kind)
+        stats = day_model.rooms.get(area_id) if day_model is not None else None
+        return stats.hours[(local.hour - 12) % 24] if stats is not None else None
+
     def morning_first_on(self, kind: str) -> time | None:
         """Learned first switch-on of the mornings of a type (20th percentile)."""
         model = self.morning_model.day_types.get(kind) if self.morning_model else None

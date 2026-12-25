@@ -21,6 +21,7 @@ from homeassistant.util import dt as dt_util
 from custom_components.luma_presence.const import (
     DOMAIN,
     EVENT_ACTION,
+    OWNER_SIMULATION,
     REASON_ALARM,
     REASON_AWAY,
     REASON_SIMULATION_TEST,
@@ -237,21 +238,29 @@ def test_aggregation_follows_room_occupancy() -> None:
 
 
 def test_jitter_keeps_order() -> None:
-    """Jitter is reproducible and keeps each light's order, a minute apart."""
+    """Jitter is reproducible and keeps each light's order (v0.12.0: by visit).
+
+    Visits of 20 minutes, 20 minutes apart: with 3 minutes of jitter none of
+    them merges, each keeps on before off, and none starts more than the
+    jitter away from its source.
+    """
     events = [
-        (clock(8) + i * 120, "light.a", STATE_ON if i % 2 == 0 else STATE_OFF, None)
+        (clock(8) + i * 1200, "light.a", STATE_ON if i % 2 == 0 else STATE_OFF, None)
         for i in range(10)
     ]
     data = _night(*events)
-    first = _build(data, by_room=False, jitter=10, seed=42)
-    assert _changes(first) == _changes(_build(data, by_room=False, jitter=10, seed=42))
-    assert _changes(first) != _changes(_build(data, by_room=False, jitter=10, seed=7))
+    first = _build(data, by_room=False, jitter=3, seed=42)
+    assert _changes(first) == _changes(_build(data, by_room=False, jitter=3, seed=42))
+    assert _changes(first) != _changes(_build(data, by_room=False, jitter=3, seed=7))
 
     times = [t.seconds for t in first.transitions]
     states = [t.state for t in first.transitions]
-    assert all(b - a >= 60 for a, b in pairwise(times))
+    assert all(b - a >= 120 for a, b in pairwise(times))
     assert states == [STATE_ON, STATE_OFF] * 5
-    assert all(abs(t - e[0]) <= 600 + 60 * 10 for t, e in zip(times, events, strict=True))
+    starts = [t for t, s in zip(times, states, strict=True) if s == STATE_ON]
+    assert all(
+        abs(t - e[0]) <= 180 for t, e in zip(starts, events[::2], strict=True)
+    )
 
 
 # ----------------------------------------------------------------------
@@ -296,6 +305,7 @@ async def _setup_replay(
     learned: dict | None,
     *,
     away: bool = True,
+    keep_minimum: bool = False,
 ) -> MockConfigEntry:
     freezer.move_to(_local(TONIGHT, 12))
     hass.states.async_set("person.alex", "not_home" if away else "home")
@@ -310,6 +320,9 @@ async def _setup_replay(
     settings = runtime.settings
     settings.delayed_start = settings.delayed_end = False
     settings.replay_jitter = 0
+    # These tests check what the plan alone does (v0.12.0: the switch off,
+    # exactly as in 0.11.1); the minimums are tested in test_v0_12_0.
+    settings.keep_minimum = keep_minimum
     await hass.services.async_call(
         "select", "select_option",
         {"entity_id": "select.luma_presence_mode", "option": "replay"}, blocking=True,
@@ -368,7 +381,11 @@ async def test_replay_plays_the_source_night(
 async def test_real_absence_switches_off_lights_left_on(
     hass: HomeAssistant, fake_lights, freezer: FrozenDateTimeFactory
 ) -> None:
-    """While the house is empty, a light left on follows the source night."""
+    """While the house is empty, a light left on follows the source night.
+
+    v0.12.0: with *Keep minimum lights* off, exactly as before; with it on,
+    the light stays on until the plan switches it on and off again.
+    """
     entry = await _setup_replay(hass, freezer, _learned())
     learning = entry.runtime_data.learning
     assert {REASON_ALARM, REASON_AWAY} <= learning.reasons
@@ -383,6 +400,29 @@ async def test_real_absence_switches_off_lights_left_on(
     # ...then on at 21:00 and off at 22:00.
     await _move(hass, freezer, _local(TONIGHT, 21, 0, 30))
     await until(hass, lambda: _is_on(hass, "light.salon"))
+    await _move(hass, freezer, _local(TONIGHT, 22, 0, 30))
+    await until(hass, lambda: not _is_on(hass, "light.salon"))
+
+
+async def test_real_absence_keeps_a_light_left_on_until_the_plan_uses_it(
+    hass: HomeAssistant, fake_lights, freezer: FrozenDateTimeFactory
+) -> None:
+    """v0.12.0, *Keep minimum lights* on: the light left on is not switched
+    off at the start; it follows the source night once the plan uses it."""
+    entry = await _setup_replay(hass, freezer, _learned(), keep_minimum=True)
+    runtime = entry.runtime_data
+    runtime.settings.min_lights = runtime.settings.min_front_lights = 0
+    hass.states.async_set("light.salon", STATE_ON)
+
+    await _move(hass, freezer, runtime.engine.next_event + timedelta(seconds=1))
+    await until(hass, lambda: _is_on(hass, "light.bedroom"))
+    await _move(hass, freezer, _local(TONIGHT, 20, 30))
+    assert _is_on(hass, "light.salon")
+    assert runtime.controller.owner_of("light.salon") == OWNER_SIMULATION
+    assert runtime.player.desired_state("light.salon") == STATE_ON
+    # On at 21:00 (already on), off at 22:00 as on the source night.
+    await _move(hass, freezer, _local(TONIGHT, 21, 0, 30))
+    assert _is_on(hass, "light.salon")
     await _move(hass, freezer, _local(TONIGHT, 22, 0, 30))
     await until(hass, lambda: not _is_on(hass, "light.salon"))
 
