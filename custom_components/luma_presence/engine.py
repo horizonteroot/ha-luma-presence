@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import asyncio
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from datetime import date, datetime, time, timedelta
 import logging
 import random
@@ -31,6 +31,7 @@ from .const import (
     CONF_MORNING_START,
     CONF_REAR_LIGHTS,
     DAYLIGHT_OFF_MAX_S,
+    DECISION_KEEP_DAYS,
     DEFAULT_MORNING_ENABLED,
     DEFAULT_MORNING_LATEST,
     DEFAULT_MORNING_LEARNED_ENABLED,
@@ -59,6 +60,7 @@ from .const import (
     SOURCE_FALLBACK,
     SOURCE_REPLAY,
     START_MORNING,
+    START_SENSOR_UNAVAILABLE,
     START_SUNSET,
     STATUS_IDLE,
     STATUS_SIMULATING,
@@ -68,6 +70,7 @@ from .const import (
     STOP_KEEP_ON,
     STOP_OFF_GRADUAL,
     STOP_OFF_NOW,
+    VALUE_JITTER,
     WAKE_DELAY_MAX_MIN,
     signal_update,
 )
@@ -144,6 +147,8 @@ class SimulationEngine:
         # Why the next (or current) window starts when it does.
         self.next_event_reason: str | None = None
         self.window_reason: str | None = None
+        # Local date of the window found last by _current_window().
+        self._window_day: date | None = None
         # +1 to min_lights tonight in Sun/Time mode when the weather is bad.
         self.weather_boost = 0
 
@@ -152,7 +157,10 @@ class SimulationEngine:
         self._sim_mode: str | None = None
         self._stop_task: asyncio.Task[None] | None = None
         self._unsub_timer: CALLBACK_TYPE | None = None
+        # Random start/end draws of each window date, kept across restarts:
+        # a new draw could move the start past now and stop the simulation.
         self._jitter: dict[date, tuple[float, float]] = {}
+        self._restore_jitter()
         self._enabled_listeners: list[Callable[[], None]] = []
 
     # ------------------------------------------------------------------
@@ -295,6 +303,7 @@ class SimulationEngine:
                 self._sim_task = None
             if self._sim_task is None:
                 self._start_simulation(window)
+            self._keep_start()
             self.next_event_reason = self.window_reason
             self._schedule(window[1], EVENT_END)
         else:
@@ -348,15 +357,57 @@ class SimulationEngine:
         """Random start/end offsets in minutes, fixed per window date."""
         if day not in self._jitter:
             self._jitter[day] = (random.random(), random.random())
+            self._save_jitter()
         start_r, end_r = self._jitter[day]
         start = start_r * MAX_START_JITTER_MIN if self.settings.delayed_start else 0.0
         end = end_r * MAX_END_JITTER_MIN if self.settings.delayed_end else 0.0
         return start, end
 
     def _prune_jitter(self) -> None:
-        limit = dt_util.now().date() - timedelta(days=3)
-        for day in [d for d in self._jitter if d < limit]:
-            del self._jitter[day]
+        limit = dt_util.now().date() - timedelta(days=DECISION_KEEP_DAYS)
+        if old := [d for d in self._jitter if d < limit]:
+            for day in old:
+                del self._jitter[day]
+            self._save_jitter()
+
+    def _restore_jitter(self) -> None:
+        """Take back the saved draws; whatever cannot be read is ignored."""
+        if (saved := self.controller.get_value(VALUE_JITTER)) is None:
+            return
+        unreadable = not isinstance(saved, Mapping)
+        limit = dt_util.now().date() - timedelta(days=DECISION_KEEP_DAYS)
+        for key, value in {} if unreadable else saved.items():
+            try:
+                day = date.fromisoformat(key)
+                start, end = (float(draw) for draw in value)
+                if not (0 <= start <= 1 and 0 <= end <= 1):
+                    raise ValueError(value)
+            except (TypeError, ValueError):
+                unreadable = True
+                continue
+            if day >= limit:
+                self._jitter[day] = (start, end)
+        if unreadable:
+            _LOGGER.warning(
+                "Ignoring saved random start and end times that cannot be read; "
+                "they are drawn again"
+            )
+
+    def _save_jitter(self) -> None:
+        self.controller.set_value(
+            VALUE_JITTER,
+            {day.isoformat(): list(draws) for day, draws in self._jitter.items()},
+        )
+
+    def _keep_start(self) -> None:
+        """A window that started without the darkness sensor stays started."""
+        tracker = self.context.darkness if self.context is not None else None
+        if (
+            tracker is not None
+            and self._window_day is not None
+            and self.window_reason == START_SENSOR_UNAVAILABLE
+        ):
+            tracker.keep_start(self._window_day)
 
     def _evening(
         self, day: date, mode: str | None = None
@@ -428,7 +479,11 @@ class SimulationEngine:
         if sunrise is None:
             return None
         tracker = self.context.darkness if self.context is not None else None
-        if tracker is not None and tracker.available:
+        decided = tracker.morning_decision(day) if tracker is not None else None
+        if decided is not None:
+            # Already ended by daylight: kept, even while the sensor is away.
+            end = decided
+        elif tracker is not None and tracker.available:
             # Until it is light; if it stays dark, up to sunrise + latest.
             end = tracker.morning_end(day, start, sunrise + self._morning_latest)
         else:
@@ -498,9 +553,11 @@ class SimulationEngine:
             return None  # daylight guard: never simulate while it is day
         today = dt_util.as_local(now).date()
         for offset in (-1, 0):
-            for start, end, reason in self._windows(today + timedelta(days=offset), mode, evening_only):
+            day = today + timedelta(days=offset)
+            for start, end, reason in self._windows(day, mode, evening_only):
                 if start <= now < end:
                     self.window_reason = reason
+                    self._window_day = day
                     return start, end
         return None
 

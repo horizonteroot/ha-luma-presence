@@ -159,6 +159,11 @@ MORNING_FIRST_ON_QUANTILE: Final = 0.2
 DEFAULT_BAD_WEATHER_BOOST: Final = 20
 DEFAULT_VERIFY_TIMEOUT: Final = 10
 DARKNESS_CONFIRM: Final = timedelta(minutes=5)
+# Start and end decisions and the random start/end draws are kept across
+# restarts (LightController values) for this many days.
+VALUE_DARKNESS: Final = "darkness"
+VALUE_JITTER: Final = "jitter"
+DECISION_KEEP_DAYS: Final = 3
 BAD_WEATHER_CONDITIONS: Final = frozenset(
     {"rainy", "pouring", "snowy", "snowy-rainy", "lightning", "lightning-rainy", "hail"}
 )

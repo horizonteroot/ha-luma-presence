@@ -2,6 +2,58 @@
 
 Earlier versions are described in the [GitHub releases](https://github.com/horizonteroot/ha-luma-presence/releases).
 
+## 0.12.2
+
+Fixes only: rooms of double relays, a restart in the middle of a simulation, and a Repairs
+issue that said nothing useful.
+
+### Fixed
+
+- **Lights of a child device had no room.** Since Home Assistant 2026.9 an integration can
+  split a device into child devices (Z-Wave JS does it for each channel of a double relay),
+  and a child without an area of its own has the area of its parent. LumaPresence only looked
+  at the entity and its own device, so such a light had no area: it was left out of the
+  learning scope and showed up in the model as a room of its own. The area is now resolved as
+  Home Assistant does: the entity, then its device, then the parent device. The hub or
+  controller a device is connected through is never used. On older Home Assistant versions
+  nothing changes. Events already learned without an area are not rewritten: they are counted
+  in the room the light has today.
+- **The start decided by darkness was lost on a restart.** The evening start and the end of
+  the wake-up were only kept in memory, so restarting Home Assistant or reloading the
+  integration (saving in **Configure** does it) decided them again from scratch. Depending on
+  the moment, the start reason changed from `darkness` to `clamped_latest`, the simulation
+  stopped for about 5 minutes, it stopped and switched its lights off one by one when the
+  illuminance sensor became available a few seconds after the start, or it started again in
+  the morning after daylight had already ended it. Decisions are now saved and restored
+  before the sensor is read, and a restored decision does not move. A start that is still
+  `pending` is never saved.
+- **A window started without the sensor was stopped when the sensor came back.** If the
+  evening window has already started because the illuminance sensor had no reading, the
+  sensor coming back no longer delays the start or stops the simulation. The daylight guard
+  still ends it if the sensor then says it is day.
+- **The random start and end were drawn again on a restart.** With *Random start* on, a
+  restart shortly after the start could draw a later time and stop the simulation until then.
+  The draw of each day is now kept.
+- **Repairs issue for an entity that is only excluded from learning.** Removing an appliance
+  whose status LED was in the learning *Excluded entities* raised a *no longer exists* issue.
+  An entity whose only use is that list raises none now, and stays in the list in case it
+  comes back. If it is also used elsewhere, the issue is raised and still shows every use.
+
+### When updating
+
+- Nothing to configure, and no new options. Restart Home Assistant.
+- **Check the learning preview** (**Configure → Learning preview**) if you have double relays or
+  other devices split into child devices on Home Assistant 2026.9 or later: their `light.*`
+  entities now get the area of the parent device, so some may enter the learning scope for
+  the first time. A status LED exposed as a light on one child device while its switch is on
+  another one is not recognised as an indicator LED (the rule compares the device of both, and
+  widening it would leave out real lights on a double relay): add it to *Excluded entities*.
+  Areas you assigned by hand to work around this keep working and can stay.
+- A *no longer exists* issue for an entity that is only excluded from learning disappears by
+  itself after the update.
+- Saved decisions older than 3 days are dropped. Data saved by 0.12.1 needs no migration, and
+  saved decisions that cannot be read are ignored with a warning in the log.
+
 ## 0.12.1
 
 Many real lights report their new state a few milliseconds after the service call has

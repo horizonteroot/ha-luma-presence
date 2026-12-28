@@ -10,6 +10,10 @@ Smart plugs and relays often expose their status LED as a ``light`` on the
 same device as the plug's ``switch``; those indicator LEDs are left out too.
 Only enabled switches without an entity category count, and a light with
 color or color temperature is never taken for an indicator LED.
+
+The area of an entity is resolved as Home Assistant does: its own area, then
+the area of its device, then (for a child device, such as one channel of a
+double relay) the area of the parent device.
 """
 
 from __future__ import annotations
@@ -96,21 +100,36 @@ def _exclusion_reason(
 
 
 def entity_area_id(hass: HomeAssistant, entity_id: str) -> str | None:
-    """Return the area of an entity, falling back to the area of its device."""
+    """Return the area of an entity: its own, its device's or the parent device's."""
     entry = er.async_get(hass).async_get(entity_id)
     if entry is None:
         return None
-    return _entry_area_id(dr.async_get(hass), entry)
+    return _entry_area_id(hass, dr.async_get(hass), entry)
 
 
 def _entry_area_id(
-    devices: dr.DeviceRegistry, entry: er.RegistryEntry
+    hass: HomeAssistant, devices: dr.DeviceRegistry, entry: er.RegistryEntry
 ) -> str | None:
+    """The only place where the area of an entity is resolved."""
     if entry.area_id:
         return entry.area_id
     if entry.device_id and (device := devices.async_get(entry.device_id)) is not None:
-        return device.area_id
+        return _device_area_id(hass, device)
     return None
+
+
+def _device_area_id(hass: HomeAssistant, device: Any) -> str | None:
+    """Area of a device; a child device without one has the area of its parent.
+
+    Child devices and ``async_get_effective_area_id`` exist since Home
+    Assistant 2026.9; older versions only have the device's own area.
+    ``via_device_id`` is not used: it points to the hub or controller, which
+    is usually in another room.
+    """
+    effective = getattr(dr, "async_get_effective_area_id", None)
+    if effective is not None:
+        return effective(hass, device)
+    return device.area_id
 
 
 def _indoor_areas(hass: HomeAssistant, options: Mapping[str, Any]) -> set[str]:
@@ -150,7 +169,10 @@ def resolve_learning_scope(
     dropped: dict[str, str] = {}
     if indoor:
         for entry in entities:
-            if entry.domain != "light" or _entry_area_id(devices, entry) not in indoor:
+            if (
+                entry.domain != "light"
+                or _entry_area_id(hass, devices, entry) not in indoor
+            ):
                 continue
             if reason := _exclusion_reason(hass, entry, switch_devices, indicators):
                 dropped[entry.entity_id] = reason

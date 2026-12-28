@@ -131,7 +131,8 @@ class LightController:
         self._values = dict(self._data.get("values", {}))
 
     def get_value(self, key: str) -> Any:
-        """A value kept across restarts (master switch origin, alarm override)."""
+        """A value kept across restarts (master switch origin, alarm override,
+        darkness decisions, random start and end draws)."""
         return self._values.get(key)
 
     @callback

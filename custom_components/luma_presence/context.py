@@ -12,7 +12,9 @@
   to the moment it has stayed below the threshold for 5 minutes, clamped
   around sunset, ends the wake-up window when it has been light for 5
   minutes, and tells the daylight guard when it is day. Once decided, a
-  start or end is kept for that evening or morning.
+  start or end is kept for that evening or morning, across restarts and
+  reloads too: decisions are saved (never a pending one) and restored
+  before the sensor is read.
 """
 
 from __future__ import annotations
@@ -60,6 +62,7 @@ from .const import (
     CONF_WEATHER_ENTITY,
     CONF_WORKDAY_SENSOR,
     DARKNESS_CONFIRM,
+    DECISION_KEEP_DAYS,
     DEFAULT_BAD_WEATHER_BOOST,
     DEFAULT_DARKNESS_EARLIEST,
     DEFAULT_DARKNESS_LATEST,
@@ -82,6 +85,15 @@ _LOGGER = logging.getLogger(__name__)
 
 _UNKNOWN = (None, STATE_UNAVAILABLE, STATE_UNKNOWN)
 NOON = time(12, 0)
+# Reasons of a decided evening start; "pending" is never a decision.
+_DECIDED = frozenset(
+    {
+        START_DARKNESS,
+        START_CLAMPED_EARLIEST,
+        START_CLAMPED_LATEST,
+        START_SENSOR_UNAVAILABLE,
+    }
+)
 
 
 def holidays_from_events(events: list[Mapping[str, Any]]) -> set[date]:
@@ -122,8 +134,14 @@ class ContextProvider:
         hass: HomeAssistant,
         config: Mapping[str, Any],
         on_change: Callable[[], None] | None = None,
+        saved: Any = None,
+        save: Callable[[dict[str, Any]], None] | None = None,
     ) -> None:
-        """Initialize the context provider."""
+        """Initialize the context provider.
+
+        `saved` are the darkness decisions kept from before a restart, and
+        `save` stores them whenever a new one is taken.
+        """
         self.hass = hass
         # Workday is preferred over the calendar.
         self._workday: str | None = config.get(CONF_WORKDAY_SENSOR) or None
@@ -149,6 +167,8 @@ class ContextProvider:
                 timedelta(minutes=float(config.get(CONF_DARKNESS_EARLIEST, DEFAULT_DARKNESS_EARLIEST))),
                 timedelta(minutes=float(config.get(CONF_DARKNESS_LATEST, DEFAULT_DARKNESS_LATEST))),
                 on_change,
+                saved,
+                save,
             )
             if sensor
             else None
@@ -375,8 +395,10 @@ class DarknessTracker:
         earliest: timedelta,
         latest: timedelta,
         on_change: Callable[[], None] | None,
+        saved: Any = None,
+        save: Callable[[dict[str, Any]], None] | None = None,
     ) -> None:
-        """Initialize the tracker."""
+        """Initialize the tracker, with the decisions saved before a restart."""
         self.hass = hass
         self.sensor = sensor
         self._threshold = threshold
@@ -390,6 +412,65 @@ class DarknessTracker:
         self._mornings: dict[date, datetime] = {}
         self._unsubs: list[CALLBACK_TYPE] = []
         self._unsub_timer: CALLBACK_TYPE | None = None
+        self._save = save
+        # Before the sensor is read: a restored decision is not taken again.
+        self._restore(saved)
+
+    def _restore(self, saved: Any) -> None:
+        """Take back the saved decisions; whatever cannot be read is ignored."""
+        if saved is None:
+            return
+        unreadable = not isinstance(saved, Mapping)
+        stores: list[Mapping[Any, Any]] = []
+        for key in ("evenings", "mornings"):
+            store = {} if unreadable else saved.get(key, {})
+            if not isinstance(store, Mapping):
+                unreadable, store = True, {}
+            stores.append(store)
+        limit = dt_util.now().date() - timedelta(days=DECISION_KEEP_DAYS)
+        for key, value in stores[0].items():
+            try:
+                day = date.fromisoformat(key)
+                at, reason = value
+                start = _saved_time(at)
+                if reason not in _DECIDED:
+                    raise ValueError(reason)
+            except (TypeError, ValueError):
+                unreadable = True
+                continue
+            if day >= limit:
+                self._evenings[day] = (start, reason)
+        for key, value in stores[1].items():
+            try:
+                day, end = date.fromisoformat(key), _saved_time(value)
+            except (TypeError, ValueError):
+                unreadable = True
+                continue
+            if day >= limit:
+                self._mornings[day] = end
+        if unreadable:
+            _LOGGER.warning(
+                "Ignoring saved darkness decisions that cannot be read; "
+                "they are taken again"
+            )
+
+    def _decided(self) -> None:
+        """A new decision: forget the old ones and save (not on every reading)."""
+        self.prune(dt_util.now().date() - timedelta(days=DECISION_KEEP_DAYS))
+        if self._save is None:
+            return
+        self._save(
+            {
+                "evenings": {
+                    day.isoformat(): [start.isoformat(), reason]
+                    for day, (start, reason) in self._evenings.items()
+                },
+                "mornings": {
+                    day.isoformat(): end.isoformat()
+                    for day, end in self._mornings.items()
+                },
+            }
+        )
 
     @callback
     def async_start(self) -> None:
@@ -477,12 +558,28 @@ class DarknessTracker:
                 reason = START_DARKNESS if confirmed >= lo else START_CLAMPED_EARLIEST
                 if now >= start:
                     self._evenings[day] = (start, reason)
+                    self._decided()
                     return start, reason
                 return start, START_PENDING
         if now >= hi:
             self._evenings[day] = (hi, START_CLAMPED_LATEST)
+            self._decided()
             return hi, START_CLAMPED_LATEST
         return hi, START_PENDING
+
+    def keep_start(self, day: date) -> None:
+        """The evening window of a day has started without the sensor: keep it.
+
+        The start already happened, so the sensor coming back neither delays
+        it nor stops the simulation. The daylight guard still ends it if the
+        sensor then says it is day.
+        """
+        if day in self._evenings or self._available:
+            return
+        sunset = get_astral_event_date(self.hass, SUN_EVENT_SUNSET, day)
+        if sunset is not None and dt_util.utcnow() >= sunset:
+            self._evenings[day] = (sunset, START_SENSOR_UNAVAILABLE)
+            self._decided()
 
     def daylight(self) -> bool:
         """True once it has stayed above the threshold for 5 minutes."""
@@ -506,11 +603,24 @@ class DarknessTracker:
             if light < end:
                 if dt_util.utcnow() >= light:
                     self._mornings[day] = light
+                    self._decided()
                 return light
         return end
+
+    def morning_decision(self, day: date) -> datetime | None:
+        """The decided end of the wake-up window of a day, if there is one."""
+        return self._mornings.get(day)
 
     def prune(self, before: date) -> None:
         """Forget decisions about old days."""
         for store in (self._evenings, self._mornings):
             for day in [d for d in store if d < before]:
                 del store[day]
+
+
+def _saved_time(value: Any) -> datetime:
+    """Read a saved time; ValueError unless it is an aware ISO datetime."""
+    when = dt_util.parse_datetime(value) if isinstance(value, str) else None
+    if when is None or when.tzinfo is None:
+        raise ValueError(value)
+    return dt_util.as_utc(when)

@@ -405,9 +405,17 @@ def async_watch_entities(hass: HomeAssistant, entry: ConfigEntry) -> None:
 
 @callback
 def async_check_entities(hass: HomeAssistant, entry: ConfigEntry) -> list[str]:
-    """One fixable Repairs issue per configured entity that no longer exists."""
+    """One fixable Repairs issue per configured entity that no longer exists.
+
+    An entity that is only excluded from learning raises no issue: nothing
+    depends on it, and it stays excluded in case it comes back. When it is
+    also used elsewhere the issue lists every use, the exclusion included.
+    """
     missing = [
-        entity_id for entity_id in entity_usages(entry) if hass.states.get(entity_id) is None
+        entity_id
+        for entity_id, usages in entity_usages(entry).items()
+        if hass.states.get(entity_id) is None
+        and any(usage.key != CONF_LEARN_EXCLUDE for usage in usages)
     ]
     ir.async_delete_issue(hass, DOMAIN, LEGACY_MISSING_ISSUE.format(entry_id=entry.entry_id))
     prefix = MISSING_ISSUE_PREFIX.format(entry_id=entry.entry_id)

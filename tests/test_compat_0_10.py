@@ -314,4 +314,16 @@ async def test_entry_and_stores_of_0_10_0_load_unchanged(
         assert again["version"] == store["version"], name
         assert again.get("minor_version") == store.get("minor_version"), name
         if name in STORES:
-            assert again["data"] == store["data"], name
+            data = again["data"]
+            if name == "engine":
+                # v0.12.2 keeps the darkness decisions and the random start
+                # and end draws among the values; nothing else changes.
+                data = {
+                    **data,
+                    "values": {
+                        key: value
+                        for key, value in data["values"].items()
+                        if key not in (const.VALUE_DARKNESS, const.VALUE_JITTER)
+                    },
+                }
+            assert data == store["data"], name

@@ -67,6 +67,7 @@ from .const import (
     STOP_BEHAVIORS,
     SUBENTRY_DETERRENCE,
     SUBENTRY_ROUTE,
+    VALUE_DARKNESS,
 )
 from .context import ContextProvider
 from .covers import CoverEngine
@@ -272,7 +273,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: LumaConfigEntry) -> bool
         entry.entry_id,
         float(config.get(CONF_VERIFY_TIMEOUT, DEFAULT_VERIFY_TIMEOUT)),
     )
-    # Loaded now: restoring the master switch reads its saved origin.
+    # Loaded now: restoring the master switch reads its saved origin, and
+    # the engine and the context their saved decisions.
     await controller.async_load()
     monitor = AvailabilityMonitor(
         hass,
@@ -312,10 +314,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: LumaConfigEntry) -> bool
         on_lights=lambda lights: monitor.async_set_role_lights(ROLE_DREAM, lights),
     )
     await dream.async_load()
+    # The darkness decisions saved before a restart are restored here,
+    # before any engine starts and before the sensor is read.
     context = ContextProvider(
         hass,
         config,
         on_change=lambda: _context_changed(),
+        saved=controller.get_value(VALUE_DARKNESS),
+        save=lambda decisions: controller.set_value(VALUE_DARKNESS, decisions),
     )
 
     @callback
