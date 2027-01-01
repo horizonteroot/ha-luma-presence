@@ -39,12 +39,12 @@ Requirements: the Python version the current Home Assistant needs (3.14 at the t
 git clone https://github.com/horizonteroot/ha-luma-presence.git
 cd ha-luma-presence
 python -m venv .venv && source .venv/bin/activate
-pip install pytest-homeassistant-custom-component ruff
+pip install pytest-homeassistant ruff
 ruff check .
 pytest
 ```
 
-Both must pass: the **Tests** workflow runs `ruff check .` and `pytest`, and the **Validate** workflow runs the HACS and hassfest checks on every push and pull request.
+Both must pass: the **Tests** workflow runs `ruff check .` and `pytest`, and the **Validate** workflow runs the Marketplace and hassfest checks on every push and pull request.
 
 ### Code conventions
 

@@ -5,12 +5,12 @@ from __future__ import annotations
 from typing import Any
 
 import pytest
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    async_capture_events,
-)
+from pytest_homeassistant.common import MockConfigEntry, async_capture_events
 
-from homeassistant.components.repairs import models as repairs_models
+from homeassistant.components.repairs import (
+    models as repairs_models,
+    repairs_flow_manager,
+)
 from homeassistant.components.repairs.const import DOMAIN as REPAIRS_DOMAIN
 from homeassistant.config_entries import ConfigSubentryData
 from homeassistant.const import STATE_OFF
@@ -148,7 +148,8 @@ def _issue_id(entry: MockConfigEntry, entity_id: str) -> str:
 async def _repair(hass: HomeAssistant, issue_id: str) -> tuple[Any, dict[str, Any]]:
     """Start the fix flow of an issue."""
     assert await async_setup_component(hass, REPAIRS_DOMAIN, {})
-    manager = hass.data[REPAIRS_DOMAIN]["flow_manager"]
+    manager = repairs_flow_manager(hass)
+    assert manager is not None
     # Recent Home Assistant versions take the issue in the context; older
     # ones (2025.3 to 2026.2 at least) have no RepairsFlowContext and read it
     # from the flow data.

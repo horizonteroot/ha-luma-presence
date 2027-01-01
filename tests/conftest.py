@@ -37,12 +37,6 @@ async def until(
     assert predicate()
 
 
-@pytest.fixture(autouse=True)
-def auto_enable_custom_integrations(enable_custom_integrations):
-    """Enable custom integrations in all tests."""
-    return
-
-
 # Event loop turns between the end of the service call and the new state.
 LIGHT_DELAYS = [0, 3, 30]
 

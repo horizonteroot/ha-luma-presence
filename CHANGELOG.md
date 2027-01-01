@@ -2,6 +2,37 @@
 
 Earlier versions are described in the [GitHub releases](https://github.com/horizonteroot/ha-luma-presence/releases).
 
+## 0.12.3
+
+Ready for Home Assistant 2027.1 and for the Marketplace. The simulation, the learning, the
+alarm control, the deterrence and the card behave exactly as in 0.12.2.
+
+### Changed
+
+- **Marketplace.** Since Home Assistant 2026.11 the Marketplace is part of Home Assistant and
+  replaces HACS. The integration now declares its categories (*Security & safety* and
+  *Lighting*), which the Marketplace filters by, and the README explains how to install it
+  from the Marketplace with one button, and from HACS on Home Assistant 2025.3 to 2026.10.
+- **Validation with no ignored checks.** The repository validation no longer skips the brand
+  check: the icon ships with the integration.
+- **Tests on the Home Assistant people run.** The tests use `pytest-homeassistant`, the
+  official package, which follows the Home Assistant version, and a second job runs them on
+  the latest Home Assistant pre-release as an early warning.
+
+### Fixed
+
+- **Deprecation warning in the log on Home Assistant 2027.1.** LumaPresence imported a
+  constant of the light platform that Home Assistant 2027.1 deprecates and 2028.2 removes, so
+  the log had a warning that named `luma_presence`. It no longer uses it. Indicator LEDs are
+  recognised exactly as before.
+- **Repairs tests on Home Assistant 2027.1.** Six tests read an internal of the Repairs
+  integration that changed in 2027.1 and failed there. Only the tests were wrong: fixing an
+  issue from **Settings → Repairs** always worked.
+
+### When updating
+
+- Nothing to configure, and no new options. Restart Home Assistant.
+
 ## 0.12.2
 
 Fixes only: rooms of double relays, a restart in the middle of a simulation, and a Repairs

@@ -18,7 +18,7 @@ body:
     id: luma_version
     attributes:
       label: LumaPresence version
-      description: "HACS, or Settings → Devices & services → LumaPresence."
+      description: "Marketplace (HACS before Home Assistant 2026.11), or Settings → Devices & services → LumaPresence."
       placeholder: "0.10.0"
     validations:
       required: true

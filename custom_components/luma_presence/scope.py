@@ -22,7 +22,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import Any
 
-from homeassistant.components.light import ATTR_SUPPORTED_COLOR_MODES, ColorMode
+from homeassistant.components.light import ColorMode
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import (
     area_registry as ar,
@@ -43,6 +43,11 @@ from .const import (
     EXCLUDED_HIDDEN,
     EXCLUDED_INDICATOR,
 )
+
+# State and registry attribute with the color modes of a light. Kept here
+# because the constant of the light platform is deprecated and the enum that
+# replaces it does not exist in the oldest supported Home Assistant versions.
+ATTR_SUPPORTED_COLOR_MODES = "supported_color_modes"
 
 _COLOR_MODES = frozenset(
     {

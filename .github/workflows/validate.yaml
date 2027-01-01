@@ -9,13 +9,12 @@ on:
 
 jobs:
   hacs:
-    name: HACS validation
+    name: Marketplace validation
     runs-on: ubuntu-latest
     steps:
       - uses: hacs/action@main
         with:
           category: integration
-          ignore: brands
 
   hassfest:
     name: Hassfest validation

@@ -9,8 +9,10 @@
 # LumaPresence
 
 [![Public beta](https://img.shields.io/badge/status-public%20beta-orange)](#status)
-[![HACS custom repository](https://img.shields.io/badge/HACS-custom-41BDF5)](https://hacs.xyz/docs/faq/custom_repositories/)
 [![Release](https://img.shields.io/github/v/release/horizonteroot/ha-luma-presence)](https://github.com/horizonteroot/ha-luma-presence/releases)
+<!-- ha-marketplace:exclude-start -->
+[![Home Assistant Marketplace](https://img.shields.io/badge/Home%20Assistant-Marketplace-41BDF5)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=horizonteroot&repository=ha-luma-presence&category=integration)
+<!-- ha-marketplace:exclude-end -->
 
 Presence simulation for Home Assistant that makes an empty house look lived in. LumaPresence switches lights on and off in a random but believable way, works alongside your alarm, and learns how your home is really used.
 
@@ -21,19 +23,27 @@ Presence simulation for Home Assistant that makes an empty house look lived in. 
 ## Requirements
 
 - Home Assistant **2025.3** or newer.
-- [HACS](https://hacs.xyz/), to install and update the integration.
 - Lights or switches to simulate. People (`person`) and an alarm panel are optional but recommended: they tell LumaPresence when the house is empty.
+
+<!-- ha-marketplace:exclude-start -->
+To install and update the integration: the Marketplace included in Home Assistant since 2026.11, or [HACS](https://hacs.xyz/) on Home Assistant before 2026.11.
+<!-- ha-marketplace:exclude-end -->
 
 ## Quick start
 
-1. **Install:** in HACS, add `https://github.com/horizonteroot/ha-luma-presence` as a custom repository (category *Integration*), download **LumaPresence** and restart Home Assistant.
-2. **Add the integration:** **Settings → Devices & services → Add integration → LumaPresence**.
-3. **Choose the lights** the simulation may control, and mark the ones visible from the street or the back of the house as front or rear lights.
-4. **People and alarm:** choose the people of the house and your alarm panel, and turn on *Control the simulation with the alarm*.
-5. **Arm and go:** arm the alarm (away or vacation) when you leave. LumaPresence runs at night and stops when you disarm; while you are home, it learns.
-6. **Add the card:** edit a dashboard, **Add card → LumaPresence**. It shows tonight's simulation, the model and the learning, and can control them: see [Lovelace card](#lovelace-card).
+<!-- ha-marketplace:exclude-start -->
+Install LumaPresence first: see [Installation](#installation).
+<!-- ha-marketplace:exclude-end -->
 
-The sections below describe every option. More detail on installation: [Installation (HACS)](#installation-hacs).
+1. **Add the integration:** **Settings → Devices & services → Add integration → LumaPresence**, or use the button below the list.
+2. **Choose the lights** the simulation may control, and mark the ones visible from the street or the back of the house as front or rear lights.
+3. **People and alarm:** choose the people of the house and your alarm panel, and turn on *Control the simulation with the alarm*.
+4. **Arm and go:** arm the alarm (away or vacation) when you leave. LumaPresence runs at night and stops when you disarm; while you are home, it learns.
+5. **Add the card:** edit a dashboard, **Add card → LumaPresence**. It shows tonight's simulation, the model and the learning, and can control them: see [Lovelace card](#lovelace-card).
+
+[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=luma_presence)
+
+The sections below describe every option.
 
 ## Screenshots
 
@@ -94,11 +104,12 @@ gantt
     Bedroom 1 → bathroom                :n2, 2026-10-17 02:55, 3m
 ```
 
-## Installation (HACS)
+<!-- ha-marketplace:exclude-start -->
+## Installation
 
 ```mermaid
 flowchart LR
-    I[1 · Install from HACS<br/>and restart] --> A[2 · Add integration<br/>LumaPresence]
+    I[1 · Install from the<br/>Marketplace] --> A[2 · Add integration<br/>LumaPresence]
     A --> L[3 · Simulation lights<br/>and facades]
     L --> P[4 · Learning scope<br/>and preview]
     P --> H[5 · People and alarm<br/>alarm control on]
@@ -106,9 +117,22 @@ flowchart LR
     R --> D([Done · arm and go])
 ```
 
+### Home Assistant 2026.11 or later: Marketplace
+
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=horizonteroot&repository=ha-luma-presence&category=integration)
+
+1. Use the button above, or go to **Settings → Marketplace → Add from link** and enter `https://github.com/horizonteroot/ha-luma-presence`. LumaPresence is not in the Marketplace catalog yet, so for now this needs a GitHub account connected to the Marketplace.
+2. Install **LumaPresence**. On a first installation, the setup page opens when the installation ends if Home Assistant can load the integration at that moment; restart Home Assistant only if it asks you to.
+3. If the setup page did not open, add the integration as described in [Quick start](#quick-start).
+
+After every update, restart Home Assistant.
+
+### Home Assistant 2025.3 to 2026.10: HACS
+
 1. In HACS, open the ⋮ menu → **Custom repositories**, add `https://github.com/horizonteroot/ha-luma-presence` with category **Integration**.
 2. Download **LumaPresence** and restart Home Assistant.
 3. Go to **Settings → Devices & services → Add integration → LumaPresence**.
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
@@ -677,7 +701,7 @@ The user interface is available in English and Spanish. Contributions for other 
 ## Development
 
 ```bash
-pip install pytest-homeassistant-custom-component ruff
+pip install pytest-homeassistant ruff
 ruff check .
 pytest
 ```

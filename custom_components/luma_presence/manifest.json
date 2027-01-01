@@ -2,6 +2,7 @@
   "domain": "luma_presence",
   "name": "LumaPresence",
   "after_dependencies": ["frontend", "lovelace"],
+  "categories": ["security_safety", "lighting"],
   "codeowners": ["@horizonteroot"],
   "config_flow": true,
   "dependencies": ["http", "websocket_api"],
@@ -10,5 +11,5 @@
   "iot_class": "calculated",
   "issue_tracker": "https://github.com/horizonteroot/ha-luma-presence/issues",
   "requirements": [],
-  "version": "0.12.2"
+  "version": "0.12.3"
 }

@@ -16,10 +16,28 @@ jobs:
         with:
           python-version: "3.14"
       - name: Install dependencies
-        # habluetooth 10 dropped a function the Home Assistant test plugin
-        # still patches, so every test fails at setup with it.
-        run: pip install pytest-homeassistant-custom-component ruff "habluetooth<10"
+        run: pip install pytest-homeassistant pytest-timeout ruff
       - name: Ruff
         run: ruff check .
+      - name: Pytest
+        run: pytest -v --timeout=60
+
+  beta:
+    # Early warning: the newest Home Assistant, pre-releases included (the
+    # pre-release in the version specifier is what lets pip pick them). It
+    # reports without blocking.
+    name: Pytest (Home Assistant beta)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install dependencies
+        run: pip install "pytest-homeassistant>=2027.1.0b0" pytest-timeout
+      - name: Home Assistant version
+        run: pip show homeassistant | grep -i '^version'
       - name: Pytest
         run: pytest -v --timeout=60
